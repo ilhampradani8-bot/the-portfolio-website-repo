@@ -850,12 +850,14 @@ function getQuestionSubtype(q) {
       return 'drill_silogisme';
     }
 
-    // 3. Penalaran Analitis (Urutan, posisi duduk, komparasi bertingkat)
+    // 3. Penalaran Analitis (Urutan, posisi duduk, komparasi bertingkat, lokasi tata letak)
     if (
+      (q.sub_category && q.sub_category.toLowerCase().includes('analitis')) ||
       text.includes('urutan') ||
       text.includes('duduk') ||
       text.includes('berada di sebelah') ||
       text.includes('lebih tinggi dari') ||
+      text.includes('lebih tinggi daripada') ||
       text.includes('lebih tua dari') ||
       text.includes('paling tinggi') ||
       text.includes('paling tua') ||
@@ -864,8 +866,14 @@ function getQuestionSubtype(q) {
       text.includes('posisi') ||
       text.includes('peringkat') ||
       text.includes('lantai gedung') ||
+      text.includes('tata letak') ||
+      text.includes('gedung') ||
       text.includes('paling barat') ||
-      text.includes('paling timur')
+      text.includes('paling timur') ||
+      text.includes('sebelah barat') ||
+      text.includes('sebelah timur') ||
+      text.includes('pernyataan yang salah') ||
+      text.includes('pernyataan yang benar')
     ) {
       return 'drill_analitis';
     }

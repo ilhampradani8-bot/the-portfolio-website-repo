@@ -3,16 +3,9 @@
   "count_2027": 399,
   "count_klasik": 1541,
   "by_category": {
-    "2027": {
-      "TWK": 234,
-      "TIU": 59,
-      "TKP": 106
-    },
-    "2024-2025": {
-      "TWK": 362,
-      "TIU": 528,
-      "TKP": 651
-    }
+    "TWK": 504,
+    "TIU": 590,
+    "TKP": 762
   },
   "questions": [
     {
@@ -2296,7 +2289,7 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Manakah gedung yang letaknya paling timur?",
+      "question": "[Informasi Tata Letak Gedung]\nDiketahui A, B, C, D, dan E adalah nama-nama gedung yang terdapat di sepanjang jalan lurus di sebuah kota. Diketahui tata letak gedung tersebut adalah:\n• Gedung A berada 3,5 km di sebelah barat gedung C.\n• Gedung B berada 5 km di sebelah barat gedung D.\n• Gedung E berada 1,5 km di sebelah timur gedung B.\n• Gedung C berada 2 km di sebelah barat gedung B.\n\nManakah gedung yang letaknya paling timur?",
       "options": {
         "A": "Gedung A",
         "B": "Gedung B",
@@ -2312,14 +2305,15 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "menit"
+      "explanation": "menit",
+      "sub_category": "Penalaran Analitis"
     },
     {
       "id": "tiu-try-out-1-8",
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Manakah pernyataan berikut ini yang benar?",
+      "question": "[Informasi Tata Letak Gedung]\nDiketahui A, B, C, D, dan E adalah nama-nama gedung yang terdapat di sepanjang jalan lurus di sebuah kota. Diketahui tata letak gedung tersebut adalah:\n• Gedung A berada 3,5 km di sebelah barat gedung C.\n• Gedung B berada 5 km di sebelah barat gedung D.\n• Gedung E berada 1,5 km di sebelah timur gedung B.\n• Gedung C berada 2 km di sebelah barat gedung B.\n\nManakah pernyataan berikut ini yang benar?",
       "options": {
         "A": "Gedung E adalah gedung yang letaknya paling timur",
         "B": "Gedung A berada 5,5 km di sebelah\nbarat gedung D",
@@ -2335,22 +2329,23 @@
         "D": 0,
         "E": 5
       },
-      "explanation": "Kita telaah satu per satu pilihan jawaban:\n ⇲ Pilihan jawaban A adalah salah, ge -\ndung yang letaknya paling timur adalah gedung D.\n ⇲ Pilihan jawaban B adalah salah, jarak \ngedung A dengan gedung D adalah \n3,5 km + 2km + 5 km = 10,5 km bukan \n5,5 km.\n ⇲ Pilihan jawaban C adalah salah, jarak \ngedung E dan gedung D adalah 5 km–\n1,5 km yaitu 3,5 km.\n ⇲ Pilihan jawaban D adalah salah, kare -\nna gedung C berada di sebelah barat \ngedung E.\n ⇲ Pilihan jawaban E adalah benar, jarak \ngedung C dan gedung E adalah 2 km \n+ 1,5 km = 3,5 km.\n ▶ Jawaban: E"
+      "explanation": "Kita telaah satu per satu pilihan jawaban:\n ⇲ Pilihan jawaban A adalah salah, ge -\ndung yang letaknya paling timur adalah gedung D.\n ⇲ Pilihan jawaban B adalah salah, jarak \ngedung A dengan gedung D adalah \n3,5 km + 2km + 5 km = 10,5 km bukan \n5,5 km.\n ⇲ Pilihan jawaban C adalah salah, jarak \ngedung E dan gedung D adalah 5 km–\n1,5 km yaitu 3,5 km.\n ⇲ Pilihan jawaban D adalah salah, kare -\nna gedung C berada di sebelah barat \ngedung E.\n ⇲ Pilihan jawaban E adalah benar, jarak \ngedung C dan gedung E adalah 2 km \n+ 1,5 km = 3,5 km.\n ▶ Jawaban: E",
+      "sub_category": "Penalaran Analitis"
     },
     {
       "id": "tiu-try-out-1-9",
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Manakah berikut ini yang merupakan pernyataan yang salah?",
+      "question": "[Informasi Tata Letak Gedung]\nDiketahui A, B, C, D, dan E adalah nama-nama gedung yang terdapat di sepanjang jalan lurus di sebuah kota. Diketahui tata letak gedung tersebut adalah:\n• Gedung A berada 3,5 km di sebelah barat gedung C.\n• Gedung B berada 5 km di sebelah barat gedung D.\n• Gedung E berada 1,5 km di sebelah timur gedung B.\n• Gedung C berada 2 km di sebelah barat gedung B.\n\nManakah berikut ini yang merupakan pernyataan yang salah?",
       "options": {
-        "A": "57",
-        "B": "65",
-        "C": "73",
-        "D": "87",
-        "E": "91"
+        "A": "Gedung yang terletak paling barat adalah gedung A",
+        "B": "Gedung yang urutannya berada di tengah adalah gedung B",
+        "C": "Gedung yang berada di antara gedung A dan gedung B adalah gedung C",
+        "D": "Gedung C terletak tepat di sebelah barat gedung B",
+        "E": "Gedung yang terletak di antara gedung B dan gedung D adalah gedung C"
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
         "A": 5,
         "B": 0,
@@ -2358,7 +2353,8 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Kita telaah satu per satu kebenaran pilihan \njawaban berdasarkan bagan yang telah di-"
+      "explanation": "Bagan urutan posisi gedung dari barat ke timur:\nA (0 km) -- 3,5 km --> C (3,5 km) -- 2 km --> B (5,5 km) -- 1,5 km --> E (7,0 km) -- 3,5 km --> D (10,5 km).\n\nEvaluasi opsi:\n• A: Benar (A paling barat).\n• B: Benar (Urutan gedung: A - C - B - E - D, B tepat di urutan tengah ke-3).\n• C: Benar (C berada di antara A dan B).\n• D: Benar (C berada 2 km langsung di sebelah barat B).\n• E: SALAH, karena gedung yang berada di antara B dan D adalah gedung E, bukan C.\nMaka pernyataan yang salah adalah E.",
+      "sub_category": "Penalaran Analitis"
     },
     {
       "id": "tiu-try-out-1-13",
@@ -6104,7 +6100,7 @@
     {
       "id": "pretest-32",
       "edition": "2027",
-      "category": "TIU",
+      "category": "TKP",
       "subtest": "Tes Intelegensia Umum",
       "question": "Untuk lebih menjaga privasi dan keamanan dalam menggunakan media sosial, yang\nAnda lakukan adalah . . . .",
       "options": {
@@ -6122,7 +6118,8 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Jawaban: D\nPilihlah jawaban yang menggambarkan \nbahwaAnda adalah pribadi yang memiliki \nkarakter kuat dan rasa tanggung jawab.\nPilihan Jawaban Poin Nilai\nD 5\nC 4\nB 3\nA 2\nE 1"
+      "explanation": "Jawaban: D\nPilihlah jawaban yang menggambarkan \nbahwaAnda adalah pribadi yang memiliki \nkarakter kuat dan rasa tanggung jawab.\nPilihan Jawaban Poin Nilai\nD 5\nC 4\nB 3\nA 2\nE 1",
+      "sub_category": "Pelayanan Publik & Jejaring Kerja"
     },
     {
       "id": "pretest-35",
@@ -6150,7 +6147,7 @@
     {
       "id": "pretest-31",
       "edition": "2027",
-      "category": "TIU",
+      "category": "TKP",
       "subtest": "Tes Intelegensia Umum",
       "question": "Pada pertemuan keluarga dalam rangka\nmerayakan hari idulfitri, saya akan . . . .",
       "options": {
@@ -6168,12 +6165,13 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Jawaban: C\nTopik: Sosial budaya\nJadilah orang yang mudah adaptasi dan \nmengutamakan kepentingan umum. Pilihlah jawaban yang mengutamakan Pancasila dan gotong royong.\nPilihan Jawaban Poin Nilai\nC 5\nE 4\nD 3\nB 2\nA 1"
+      "explanation": "Jawaban: C\nTopik: Sosial budaya\nJadilah orang yang mudah adaptasi dan \nmengutamakan kepentingan umum. Pilihlah jawaban yang mengutamakan Pancasila dan gotong royong.\nPilihan Jawaban Poin Nilai\nC 5\nE 4\nD 3\nB 2\nA 1",
+      "sub_category": "Pelayanan Publik & Jejaring Kerja"
     },
     {
       "id": "pretest-33",
       "edition": "2027",
-      "category": "TIU",
+      "category": "TKP",
       "subtest": "Tes Intelegensia Umum",
       "question": "Anda merupakan seorang pak pos yang setiap hari bertugas mengantarkan kiriman\nbarang ke rumah pelanggan. Anda tidak\ntahu isi dari barang yang Anda antar tersebut, tugas Anda hanya mengantarkan ke\nalamat. Suatu hari Anda dikomplain karena\nbarang yang Anda antar keliru. Sikap Anda\n. . . .",
       "options": {
@@ -6191,12 +6189,13 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Jawaban: E\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan bahwa Anda mampu melaksanakan tugas dan \nfungsi sesuai dengan tuntutan jabatan.\nPilihan Jawaban Poin Nilai\nE 5\nC 4\nA 3\nB 2\nD 1"
+      "explanation": "Jawaban: E\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan bahwa Anda mampu melaksanakan tugas dan \nfungsi sesuai dengan tuntutan jabatan.\nPilihan Jawaban Poin Nilai\nE 5\nC 4\nA 3\nB 2\nD 1",
+      "sub_category": "Pelayanan Publik & Jejaring Kerja"
     },
     {
       "id": "pretest-34",
       "edition": "2027",
-      "category": "TIU",
+      "category": "TKP",
       "subtest": "Tes Intelegensia Umum",
       "question": "Anda bekerja sebagai teller di sebuah bank.\nKetika bank sedang ramai, tiba-tiba istri\nAnda datang meminta tolong kepada Anda\nuntuk mengantarkan ke bandara, karena\ntidak ada yang bisa mengantarkannya.. Sikap Anda adalah . . . .",
       "options": {
@@ -6214,7 +6213,8 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Jawab an: C\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan bahwa Anda mampu melaksanakan tugas dan \nfungsi sesuai dengan tuntutan jabatan.\nPilihan Jawaban Poin Nilai\nC 5\nD 4\nE 3\nB 2\nA 1"
+      "explanation": "Jawab an: C\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan bahwa Anda mampu melaksanakan tugas dan \nfungsi sesuai dengan tuntutan jabatan.\nPilihan Jawaban Poin Nilai\nC 5\nD 4\nE 3\nB 2\nA 1",
+      "sub_category": "Pelayanan Publik & Jejaring Kerja"
     },
     {
       "id": "pretest-38",
@@ -32919,7 +32919,7 @@
         "D": "4, 7",
         "B": "6, 8",
         "E": "5, 8",
-        "C": "5, 6 Untuk soal nomor 60 – 62, gunakan informasi berikut! Iwan lebih tinggi daripada amir. Amir lebih tinggi daripada Yudi dan Bandi. Joko lebih tinggi daripada Amir dan Ridwan. Tidak ada yang tingginya sama."
+        "C": "5, 6"
       },
       "answer": "E",
       "points": null,
@@ -32930,7 +32930,7 @@
       "edition": "2024-2025",
       "category": "TIU",
       "subtest": "Materi TIU Klasik",
-      "question": "Jika Iwan tidak lebih tinggi daripada Joko, maka yang tertinggi adalah ...",
+      "question": "[Informasi Perbandingan Tinggi Badan]\nIwan lebih tinggi daripada Amir.\nAmir lebih tinggi daripada Yudi dan Bandi.\nJoko lebih tinggi daripada Amir dan Ridwan.\nTidak ada anak yang memiliki tinggi badan yang sama.\n\nJika Iwan tidak lebih tinggi daripada Joko, maka yang tertinggi adalah ...",
       "options": {
         "A": "Amir",
         "D": "Joko",
@@ -32940,14 +32940,15 @@
       },
       "answer": "D",
       "points": null,
-      "explanation": "Iwan tidak lebih tinggi daripada Joko, maaka Joko lebih tinggi daripada Iwan. Iwan lebih tinggi daripada Amir dan Amir lebih tinggi darpada Yudi dan Budi. Jadi, yang paling tinggi adalah Joko ."
+      "explanation": "Iwan tidak lebih tinggi daripada Joko, maaka Joko lebih tinggi daripada Iwan. Iwan lebih tinggi daripada Amir dan Amir lebih tinggi darpada Yudi dan Budi. Jadi, yang paling tinggi adalah Joko .",
+      "sub_category": "Penalaran Analitis"
     },
     {
       "id": "klasik_skd_set26_062",
       "edition": "2024-2025",
       "category": "TIU",
       "subtest": "Materi TIU Klasik",
-      "question": "Pernyataan yang benar adalah ...",
+      "question": "[Informasi Perbandingan Tinggi Badan]\nIwan lebih tinggi daripada Amir.\nAmir lebih tinggi daripada Yudi dan Bandi.\nJoko lebih tinggi daripada Amir dan Ridwan.\nTidak ada anak yang memiliki tinggi badan yang sama.\n\nPernyataan yang benar adalah ...",
       "options": {
         "A": "Bandi lebih tinggi daripada Ridwan",
         "B": "Ridwan lebih tinggi daripada Yudi",
@@ -32957,7 +32958,8 @@
       },
       "answer": "C",
       "points": null,
-      "explanation": "Keterangan sama dengan nomor atasnya."
+      "explanation": "Keterangan sama dengan nomor atasnya.",
+      "sub_category": "Penalaran Analitis"
     },
     {
       "id": "klasik_skd_set26_063",
