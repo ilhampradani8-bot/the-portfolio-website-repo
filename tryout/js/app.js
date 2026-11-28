@@ -878,8 +878,9 @@ function getQuestionSubtype(q) {
       return 'drill_analitis';
     }
 
-    // 4. Numerik & Berhitung (Aljabar, pecahan, perbandingan, kecepatan, deret angka)
+    // 4. Numerik & Berhitung (Aljabar, pecahan, perbandingan, kecepatan, deret angka, bilangan)
     if (
+      (q.sub_category && (q.sub_category.toLowerCase().includes('numerik') || q.sub_category.toLowerCase().includes('berhitung'))) ||
       text.includes('kecepatan') ||
       text.includes('jarak') ||
       text.includes('deret') ||
@@ -895,6 +896,9 @@ function getQuestionSubtype(q) {
       text.includes('median') ||
       text.includes('modus') ||
       text.includes('nilai dari') ||
+      text.includes('bilangan') ||
+      text.includes('nilainya terkecil') ||
+      text.includes('nilainya terbesar') ||
       text.includes('x =') ||
       text.includes('y =') ||
       text.includes('hitunglah') ||

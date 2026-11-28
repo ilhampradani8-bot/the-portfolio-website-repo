@@ -2868,23 +2868,24 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Manakah di antara bilangan berikut ini\nyang nilainya terkecil?",
+      "question": "Manakah di antara bilangan berikut ini yang nilainya terkecil?",
       "options": {
         "A": "56,33%",
-        "B": "3 0,125",
-        "C": "2\n1\n3\n\n",
-        "D": "3",
-        "E": "14"
+        "B": "$\\sqrt[3]{0,125}$",
+        "C": "$\\left(\\frac{1}{3}\\right)^2$",
+        "D": "$\\sqrt{3}$",
+        "E": "$\\sqrt{\\frac{1}{4}}$"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
-      "explanation": "Kita ubah semua bilangan ke bentuk pe -\ncahan desimal.\n56,3356,33% 0,5633100= =\n3 3 125 50,125 0,51.000 10= = =\n2\n11 0,111139 = ="
+      "explanation": "Ubah seluruh bilangan ke bentuk pecahan desimal untuk membandingkan nilainya:\n• Pilihan A: $56,33\\% = \\frac{56,33}{100} = 0,5633$\n• Pilihan B: $\\sqrt[3]{0,125} = \\sqrt[3]{\\frac{125}{1.000}} = \\frac{5}{10} = 0,5$\n• Pilihan C: $\\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9} \\approx 0,1111$\n• Pilihan D: $\\sqrt{3} \\approx 1,732$ (karena $\\sqrt{1} < \\sqrt{3} < \\sqrt{4}$)\n• Pilihan E: $\\sqrt{\\frac{1}{4}} = \\frac{1}{2} = 0,5$\n\nUrutan nilai dari yang terkecil hingga terbesar:\n$\\left(\\frac{1}{3}\\right)^2 (0,1111) < \\sqrt[3]{0,125} (0,5) = \\sqrt{\\frac{1}{4}} (0,5) < 56,33\\% (0,5633) < \\sqrt{3} (1,732)$\n\nJadi, bilangan yang nilainya terkecil adalah $\\left(\\frac{1}{3}\\right)^2$ (Pilihan C).",
+      "sub_category": "Numerik & Berhitung"
     },
     {
       "id": "tiu-try-out-2-21",
