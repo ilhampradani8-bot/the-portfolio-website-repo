@@ -2266,23 +2266,24 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Semua atlet renang adalah anggota organisasi. Sebagian anggota organisasi adalah\npengusaha. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+      "question": "Semua atlet renang adalah anggota organisasi. Sebagian anggota organisasi adalah pengusaha. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
       "options": {
         "A": "Sebagian pengusaha adalah atlet renang",
-        "B": "⇲ Gedung C berada 2 km di sebelah barat gedung B.",
-        "C": "⇲ Gedung B berada 5 km di sebelah barat gedung",
-        "D": "502\n\n ⇲ Gedung E berada 1,5 km di sebelah timur\ngedung",
-        "E": "Ada pengusaha yang bukan anggota\norganisasi\nSoal nomor 7 hingga 9 didasarkan pada\nketerangan berikut.\nDiketahui A, B, C, D, dan E adalah nama–nama\ngedung yang terdapat di sepanjang jalan lurus\ndi sebuah kota. Diketahui tata letak gedung tersebut adalah:\n ⇲ Gedung A berada 3,5 km di sebelah barat\ngedung"
+        "B": "Sebagian atlet renang adalah pengusaha",
+        "C": "Ada anggota organisasi yang bukan merupakan atlet renang",
+        "D": "Ada anggota organisasi yang bukan merupakan pengusaha",
+        "E": "Ada pengusaha yang bukan anggota organisasi"
       },
-      "answer": "C",
+      "answer": "A",
       "points": {
-        "A": 0,
+        "A": 5,
         "B": 0,
-        "C": 5,
+        "C": 0,
         "D": 0,
         "E": 0
       },
-      "explanation": "hari\n= + =  ▶ Jawaban: C"
+      "explanation": "Gunakan aturan silogisme kategorik tipe 4:\nPremis 1 (P–M): Semua atlet renang adalah anggota organisasi.\nPremis 2 (M–S): Sebagian anggota organisasi adalah pengusaha.\nKesimpulan (S–P): Sebagian pengusaha adalah atlet renang.\n▶ Jawaban: A",
+      "sub_category": "Silogisme & Logika"
     },
     {
       "id": "tiu-try-out-1-7",
@@ -2409,11 +2410,11 @@
       "subtest": "Tes Intelegensia Umum",
       "question": "Sebuah toko beras menerima kiriman beras jenis A setiap 4 hari sekali, beras jenis B\nsetiap 12 hari sekali, dan beras jenis C setiap 6 hari sekali. Jika pada 23 April 2022 toko\ntersebut menerima kiriman ketiga jenis beras secara bersamaan, tanggal berapa toko\ntersebut akan menerima ketiga jenis beras\ntersebut bersamaan lagi?",
       "options": {
-        "A": "8,37",
-        "B": "83,7",
-        "C": "837",
-        "D": "1.170",
-        "E": "11.700"
+        "A": "5 Mei 2022",
+        "B": "6 Mei 2022",
+        "C": "7 Mei 2022",
+        "D": "8 Mei 2022",
+        "E": "9 Mei 2022"
       },
       "answer": "A",
       "points": {
@@ -2438,11 +2439,11 @@
         "D": "Rp40.000,00",
         "E": "Rp53.000,00"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -2461,11 +2462,11 @@
         "D": "Rp4.100.000,00",
         "E": "Rp5.000.000,00"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -2484,10 +2485,10 @@
         "D": "9 orang",
         "E": "10 orang"
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -2553,13 +2554,13 @@
         "D": "1 jam 45 menit",
         "E": "2 jam"
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Kecepatan pengerjaan masing-masing:\n• Kecepatan Ana = 1/3 pekerjaan/jam\n• Kecepatan Bianka = 1/6 pekerjaan/jam\n\nKecepatan gabungan jika bekerja bersama:\nv_gabungan = 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2 pekerjaan/jam.\n\nWaktu yang diperlukan untuk menyelesaikan 1 pekerjaan utuh:\nWaktu = 1 / (1/2) = 2 jam.\n\nJadi, pekerjaan selesai dalam waktu 2 jam.\n▶ Jawaban: E"
     },
@@ -2730,13 +2731,13 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "P , Q, R, S, T adalah lima orang diplomat. P\nhanya dapat berbicara bahasa Inggris dan\nJerman. Q hanya berbicara dalam bahasa\nPrancis, Jepang, dan Cina. R hanya dapat\nberbicara bahasa Jerman. S hanya berbicara dalam bahasa Inggris, Jepang, dan\nCina. T hanya dapat berbicara dalam bahasa Prancis dan Jerman. Pasangan diplomat\nyang harus menggunakan penerjemah dalam berkomunikasi adalah ….",
+      "question": "P , Q, R, S, T adalah lima orang diplomat. P hanya dapat berbicara bahasa Inggris dan Jerman. Q hanya berbicara dalam bahasa Prancis, Jepang, dan Cina. R hanya dapat berbicara bahasa Jerman. S hanya berbicara dalam bahasa Inggris, Jepang, dan Cina. T hanya dapat berbicara dalam bahasa Prancis dan Jerman. Pasangan diplomat yang harus menggunakan penerjemah dalam berkomunikasi adalah ….",
       "options": {
-        "A": "75",
-        "B": "76",
-        "C": "77",
-        "D": "78",
-        "E": "79"
+        "A": "P dan R",
+        "B": "Q dan T",
+        "C": "R dan T",
+        "D": "Q dan S",
+        "E": "Q dan R"
       },
       "answer": "E",
       "points": {
@@ -2746,14 +2747,15 @@
         "D": 0,
         "E": 5
       },
-      "explanation": "P = Inggris Jerman\nQ = Prancis, Jepang, Cina\nR = Jerman\nS = Inggris, Jepang, Cina\nT = Prancis, Jerman\nKemudian, kita telaah pasangan diplomat \nyang ada pada pilihan jawaban, manakah \nyang tidak mempunyai kemampuan ber -\nbahasa yang sama.\n ⇲ P dan R sama–sama dapat berbahasa \nJerman.\n ⇲ R dan T sama-sama dapat berbahasa \nJerman.\n ⇲ Q dan S sama-sama dapat berbahasa \nJepang dan Cina.\n ⇲ Q dan T sama-sama dapat berbahasa \nPrancis.\n516\n \n ⇲ Q dan R tidak mempunyai kemampuan berbahasa yang sama.\n ▶ Jawaban: E"
+      "explanation": "Analisis bahasa yang dikuasai masing-masing diplomat:\n• P: Inggris, Jerman\n• Q: Prancis, Jepang, Cina\n• R: Jerman\n• S: Inggris, Jepang, Cina\n• T: Prancis, Jerman\n\nAnalisis pasangan pilihan:\n- P dan R: Keduanya bisa bahasa Jerman (tanpa penerjemah)\n- Q dan T: Keduanya bisa bahasa Prancis (tanpa penerjemah)\n- R dan T: Keduanya bisa bahasa Jerman (tanpa penerjemah)\n- Q dan S: Keduanya bisa bahasa Jepang dan Cina (tanpa penerjemah)\n- Q dan R: Q (Prancis, Jepang, Cina) dan R (Jerman) tidak memiliki bahasa yang sama, sehingga HARUS menggunakan penerjemah.\n▶ Jawaban: E",
+      "sub_category": "Penalaran Analitis"
     },
     {
       "id": "tiu-try-out-2-12",
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Nilai dari $\\frac{99}{24} + \\frac{39}{19} + \\frac{59}{29} + \\frac{89}{44} = \\dots$",
+      "question": "Nilai dari $\frac{99}{24} + \frac{39}{19} + \frac{59}{29} + \frac{89}{44} = \\dots$",
       "options": {
         "A": "10,23484145",
         "B": "20,12578935",
@@ -2763,13 +2765,14 @@
       },
       "answer": "A",
       "points": {
-        "A": 0,
+        "A": 5,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 5
+        "E": 0
       },
-      "explanation": "Gunakan pendekatan dengan bilangan terdekat:\n242280\\frac{99}{24} + \\frac{39}{19} + \\frac{59}{29} + \\frac{89}{44} \\approx \\frac{100}{25} + \\frac{40}{20} + \\frac{60}{30} + \\frac{90}{45}242280\n242280\\approx 4 + 2 + 2 + 2 = 10242280\nNilai yang paling mendekati 10 pada pilihan jawaban adalah 10,23484145.\n▶ Jawaban: A"
+      "explanation": "Gunakan pendekatan estimasi dengan bilangan bulat/pecahan terdekat:\n• 99/24 ≈ 100/25 = 4\n• 39/19 ≈ 40/20 = 2\n• 59/29 ≈ 60/30 = 2\n• 89/44 ≈ 90/45 = 2\n\nTotal estimasi ≈ 4 + 2 + 2 + 2 = 10.\nNilai yang paling mendekati 10 pada pilihan jawaban adalah 10,23484145.\n▶ Jawaban: A",
+      "sub_category": "Numerik & Berhitung"
     },
     {
       "id": "tiu-try-out-2-13",
@@ -2822,7 +2825,7 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Jika 3p + q = 6r dan p, q, r, adalah bilangan\nbulat positif maka 12r–2q adalah ….",
+      "question": "Jika 3p + q = 6r dan p, q, r, adalah bilangan bulat positif maka 12r – 2q adalah ….",
       "options": {
         "A": "3p",
         "B": "3pq",
@@ -2830,15 +2833,16 @@
         "D": "6pq",
         "E": "6"
       },
-      "answer": "E",
+      "answer": "C",
       "points": {
         "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
-        "E": 5
+        "E": 0
       },
-      "explanation": "jam16 = + = =\n ▶ Jawaban: E\n519"
+      "explanation": "Dari persamaan 3p + q = 6r:\nKalikan kedua ruas dengan 2:\n2 × (3p + q) = 2 × 6r\n6p + 2q = 12r\nPindahkan suku 2q ke ruas kanan:\n6p = 12r - 2q\nSehingga: 12r - 2q = 6p.\n▶ Jawaban: C",
+      "sub_category": "Numerik & Berhitung"
     },
     {
       "id": "tiu-try-out-2-16",
@@ -2853,15 +2857,16 @@
         "D": "–51",
         "E": "–54"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
-      "explanation": "Dalam menentukan suatu variabel yang \nbelum diketahui, caranya adalah dengan \nmemindahkan bilangan ke ruas kanan dan \nvariabel ke ruas kiri.\n313 280\n78\n+2\n+17"
+      "explanation": "Selesaikan persamaan aljabar:\n1.836 : (–n) + 9 = 45\n1.836 : (–n) = 45 - 9\n1.836 : (–n) = 36\n–n = 1.836 : 36\n–n = 51\nn = –51\n▶ Jawaban: D",
+      "sub_category": "Numerik & Berhitung"
     },
     {
       "id": "tiu-try-out-2-18",
@@ -2900,13 +2905,13 @@
         "D": "70",
         "E": "72"
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Diketahui usiaku sekarang = 21 tahun\nBerarti usiaku 4 tahun yang lalu adalah:\n21–4 = 17 tahun \nDiketahui:\nUsia Nenek 4 tahun lalu adalah 4 kali usiaku \npada 4 tahun lalu, berarti:\n4 × 17 = 68 tahun\nUsia Nenek sekarang = 68 + 4 = 72 tahun."
     },
@@ -5424,11 +5429,11 @@
         "D": "Menggantinya dengan ide lain yang\nlebih baik dan dapat diterima oleh semua perwakilan divisi.",
         "E": "Merumuskan ide tersebut secara detail agar rekan-rekan yang lain mengerti\nbahwa gagasan yang Anda sampaikan\nakan berdampak baik bagi kemajuan\nperusahaan."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5470,13 +5475,13 @@
         "D": "Memvideo dan foto selanjutnya diviralkan melalui media sosial agar semua orang paham kondisi di sekitar\ntempat pembuangansampah.",
         "E": "Menelepon pihak berwenang yang\nbertanggung jawab dengan sampah\nini."
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Pelayanan publik\nDalam memecahkan permasalahan yang \nberkaitan dengan pelayanan publik, se -\nsoang harus mengutamakan keramahtamahan dalam bekerja, cepat, sopan, tidak \nmudah marah, tidak mudah kesal, peduli, \nmenerapkan skala prioritas serta fokus \npada kebutuhan dan kepuasan orang lain. \nPilihlah jawaban yang sesuai dengan we -\nwenang dan SOP atau prosedur. Jika terdapat suatu permasalahan yang diluar wewenang, harus dilaporkan pada atasan atau \npihak yang berwenang. \nPilihan Jawaban Poin Nilai\nE 5\nC 4\nD 3\nA 2\nB 1"
     },
@@ -5493,13 +5498,13 @@
         "D": "Meminta suami/istri untuk membeli\nair gallon setiap harinya untuk kebutuhan memasak dan mandi anggota\nkelurga.",
         "E": "Menampung air di malam hari sebagai\ncadangan untuk kebutuhan di pagi\nhari."
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Kreativitas dan inovasi\nPilihlah jawaban yang menunjukkan ke -\nmampuan untuk menciptakan sesuatu ide \natau gagasan yang solutif untuk mengatasi \nsuatu permasalahan yang dihadapi. Ide/gagasan tersebut harapannya dapat terealisasi secara efektif dan efisien.\nPilihan Jawaban Poin Nilai\nE 5\nD 4\nA 3\nC 2\nB 1"
     },
@@ -5515,13 +5520,12 @@
         "C": "Sebagian anak usia dini yang menyukai permen, mempunyai tinggi 110 cm",
         "D": "Sebagian anak usia dini yang mempunyai tinggi 110 cm, tidak menyukai\npermen"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
-        "E": 0
+        "D": 5
       },
       "explanation": "Jawaban: D\nTopik: Pelayanan publik\nDalam memecahkan permasalahan yang \nberkaitan dengan pelayanan publik, se -\nsoang harus mengutamakan keramahtamahan dalam bekerja, cepat, sopan, tidak \nmudah marah, tidak mudah kesal, peduli,"
     },
@@ -5538,11 +5542,11 @@
         "D": "Saya akan membantu, tetapi terlebih\ndahulu saya akan berfikir cukup lama\nuntuk mencarikan solusi yang tepat\natas permasalahan mereka.",
         "E": "Saya bertanya dahulu jika saya mampu saya akan membantu tentunya terlebih dahulu mengerjakan pekerjaan\nsaya."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5561,11 +5565,11 @@
         "D": "Memintanya untuk memikirkan kembali gagasan yang diusulkan.",
         "E": "Keluar dari ruang diskusi dan memberitahukan kepada atasan."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5583,13 +5587,12 @@
         "C": "Paling penting tingkatkan kebersamaan antara tim dan kolega.",
         "D": "Kompetisi menjadi juara itu utama,\nagar menjaga nama baik perusahaan."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
-        "D": 0,
-        "E": 0
+        "D": 0
       },
       "explanation": "Jawaban: B\nTopik: Semangat berprestasi\nPilihlah jawaban yang menunjukkan semangat kompetisi dan menggerakkan usaha \nuntuk sukses. Sebagai peserta lomba Anda \ntentu harus memberikan penampilan ter -\nbaik Anda untuk perusahaan dengan menjadi juara. Hal ini menunjukkan Anda kar -\nyawan yang semangat, penuh semangat \ndalam berkompetisi dan mengerahkan \nusaha semaksimal mungkin.\nPilihan Jawaban Poin Nilai\nB 5\nD 4\nE 3\nC 2\nA 1"
     },
@@ -5606,12 +5609,12 @@
         "D": "Membuat konsep stan pameran yang\nmenarik.",
         "E": "Membuat stan pameran yang besar\nagar semua pengunjung bisa muat di\nstan Anda."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Kreativitas dan inovasi\nPilihlah jawaban yang menunjukkan ke -\nmampuan untuk menciptakan sesuatu ide \natau gagasan yang solutif untuk mengatasi \nsuatu permasalahan yang dihadapi. Ide/gagasan tersebut harapannya dapat terealisasi secara efektif dan efisien.\nPilihan Jawaban Poin Nilai\nD 5\nC 4\nB 3\nA 2\nE 1"
@@ -5629,13 +5632,13 @@
         "D": "Tetap fokus dengan keinginan karena\nAnda menyukainya dan sesuai passion\nAnda.",
         "E": "Memantapkan diri Anda sendiri dan\nfokuslah mengelola bisnis dengan\nbaik."
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Integritas diri \nPilihlah jawaban yang menggambarkan \nbahwa Anda adalah pribadi yang memiliki \nkarakter kuat dan teguh mempertahankan \nprinsip."
     },
@@ -5652,11 +5655,11 @@
         "D": "Antri seperti biasa karena kondisi antrean sangat panjang.",
         "E": "Menyuruh ibu tersebut untuk antre di\ndekat anda."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5675,12 +5678,12 @@
         "D": "Tekun, teliti, dan bekerja sampai semua pekerjaan dapat cepat diselesaikan.",
         "E": "Lebih suka pekerjaan yang memberikan saya kebebasan waktu yang lebih\nfleksibel."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Jejaring kerja\nPilih jawaban yang mencerminkan sikap \nsupel dan terbuka. Wujudkan sikap saling \nmemahami, menghargai, memberi do -"
@@ -5698,10 +5701,10 @@
         "D": "Memberikan kebijakan yang bersifat\ntoleran kepada karyawan.",
         "E": "Bersifat toleran dan menyediakan semua fasilitas ibadah karyawan."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -5721,12 +5724,12 @@
         "D": "Pimpinan sendiri harus memberikan\npembekalan tersebut agar karyawan\nbisa mengembangkan dirinya ke arah\nyang lebih baik.",
         "E": "Pemilik perusahaan harusnya lebih\npeka terhadap karyawan dan memfasilitasi pengembangan diri mereka."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Kemampuan menggerakkan dan \nmengoordinasi orang lain \nPilihlah jawaban yang menunjukkan ke -\nmampuan Anda untuk menggerakkan te -\nman-teman Anda, dan sikap paling bijak \nyang harus Anda tunjukkan. \nPilihan Jawaban Poin Nilai\nD 5\nE 4\nC 3\nB 2\nA 1"
@@ -5744,11 +5747,11 @@
         "D": "Saya akan mencari kebenaran informasi tersebut sebelum memberikan\npendapat.",
         "E": "Saya tanyakan kepada teman-teman\nyang lainnya apakah informasi tersebut benar adanya.\n33"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5767,10 +5770,10 @@
         "D": "Bersedia asalkan dosen Anda selalu\nmau memberikan bimbingan jika nanti menemui permasalahan.",
         "E": "Menerima dan mengikuti perlombaan\ntersebut sebisanya."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -5790,11 +5793,11 @@
         "D": "Mengembalikan tugas tersebut kepada atasan untuk dilimpahkan kepada\nkaryawan lain.",
         "E": "Memikirkan cara yang paling efektif\ndari penyelesaian sebelumnya."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5813,13 +5816,13 @@
         "D": "Meminta untuk bekerja maksimal dan\nloyal terhadap perusahaan.",
         "E": "Mengkomunikasikan sasaran perusahaan dan memotivasi staf saya untuk\nmencapainya."
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Kemampuan menggerakkan dan \nmengodinir orang lain \nPilihlah jawaban yang menunjukkan ke -\nmampuan Anda sebagai pemimpin untuk \nmenggerakkan karyawan dan menyelesaikan masalah. \nPilihan Jawaban Poin Nilai\nE 5\nA 4\nC 3\nD 2\nB 1"
     },
@@ -5836,10 +5839,10 @@
         "D": "Mencari referensi di Google dan jurnal-jurnal online dan memakainya untuk penyelesaian tugas agar hasilnya\nmaksimal.",
         "E": "Meminta bantuan dan pencerahan kepada atasan untuk menjelaskan bagaimana cara mengerjakannya."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -5859,11 +5862,11 @@
         "D": "Menyimpan dokumen di dalam hard\ndisk.",
         "E": "Tetap mempersiapkan seperti biasa\nyang Anda lakukan."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -5904,13 +5907,12 @@
         "C": "Saya bersedia mengorbankan dua hari\nlibur tersebut untuk mengikuti train­\ning",
         "D": "Saya bersedia mengikuti training namun hanya hari Sabtu saja"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
-        "D": 0,
-        "E": 0
+        "C": 5,
+        "D": 0
       },
       "explanation": "Jawaban : C\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan Anda \nmemiliki kompetensi dalam melaksanakan \ntugas dan fungsi secara baik dan benar. \nPilihan Jawaban Poin Nilai\nC 5\nD 4\nE 3\nA 2\nB 1"
     },
@@ -5927,13 +5929,13 @@
         "D": "Bekerja lembur, karena yakin anak\nsaya pasti memaklumi.",
         "E": "Meminta izin pimpinan mengantar\nanak saya kemudian kembali ke kantor\nuntuk bekerja lembur."
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan Anda \nmemiliki kompetensi dalam melaksanakan \ntugas dan fungsi secara baik dan benar. \nPilihan Jawaban Poin Nilai\nE 5\nC 4\nD 3\nB 2\nA 1"
     },
@@ -5950,10 +5952,10 @@
         "D": "Melaporkan kejadian tersebut kepada\npimpinan dan siap menerima hukuman dari pimpinan atas peristiwa tersebut.",
         "E": "Membawa kendaraan tersebut ke\nbengkel atas biaya pribadi dan mengembalikannya dengan diam-diam."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -5973,12 +5975,12 @@
         "D": "Menyadarkan tetangga sekitar mengenai keberagaman agama sebagai\nsuatu hal yang tidak perlu dipermasalahkan.",
         "E": "Menyadarkan tetangga sekitar agar\nmemberikan kesempatan kepada Pak\nRoni dan keluarga untuk tinggal di perumahan tersebut."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Sosial budaya\nJadilah orang yang mudah adaptasi dan \nmengutamakan kepentingan umum. Pilihlah jawaban yang mengutamakan Pancasila dan gotong royong.\nPilihan Jawaban Poin Nilai\nD 5\nE 4\nC 3\nA 2\nB 1"
@@ -5996,12 +5998,12 @@
         "D": "Daftar pustaka",
         "E": "Introduksi"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Integritas diri\nPilihlah jawaban yang menunjukkan per -\nbuatan atau sikap bertanggung jawab, walaupun hal sepele cobalah berhati-hati dalam bertindak. Biasanya berkaitan dengan \npemahaman risiko suatu kondisi. \nPilihan Jawaban Poin Nilai\nD 5\nC 4\nB 3\nE 2\nA 1"
@@ -6042,11 +6044,11 @@
         "D": "Rp4.500,00",
         "E": "Rp5.000,00"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -6253,12 +6255,12 @@
         "D": "Segera berusaha memulai untuk menyelesaikan tugas itu dan berusaha menyelesaikannya sesempurna\nmungkin.",
         "E": "Mempertanyakan dan menegosiasi\nmanajernya karena merasa takut hasilnya tidak maksimal."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban : D \nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan bahwa Anda mampu melaksanakan tugas dan \nfungsi sesuai dengan tuntutan jabatan.\nPilihan Jawaban Poin Nilai\nD 5\nE 4\nB 3\nA 2\nC 1"
@@ -6276,11 +6278,11 @@
         "D": "Melakukan voting untuk mengambil keputusan persiapan pentas seni\nulang tahun perusahaan.",
         "E": "Menunjuk beberapa anggota untuk\nmenampilkan pentas seni yang mengangkat kebudayaan bangsa."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -6299,12 +6301,12 @@
         "D": "Berdiskusi tentang ide dan masukan\nyang dapat diberikan Ahmad kepada\natasan dan perusahaan tentang tugas\ntersebut",
         "E": "Memfasilitasi segala kebutuhan dan\npermintaan Ahmad dalam bertugas"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Profesionalisme\nSeorang atasan bukan hanya memerintahkan penugasan sesuai kehendaknya. Atasan juga harus menggali potensi bawahannya. Karena bisa saja ide yang disampaikan \ndapat menjadi solusi yang baik.\nPilihan Jawaban Poin Nilai\nD 5\nA 4\nC 3\nB 2\nE 1"
@@ -6368,10 +6370,10 @@
         "D": "Mengatakan bahwa komputer Anda\nsedang tidak dapat dipakai.",
         "E": "Menyuruhnya ke rental komputer\nyang terdekat saja."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6414,10 +6416,10 @@
         "D": "Menyampaikan kepada atasan untuk\nmakan dulu kemudian memenuhi\npanggilan atasan untuk datang ke ruanggannya.",
         "E": "Meminta tolong rekan kerja yang lain\nmemenuhi panggilan atasan untuk\ndatang ke ruangannya."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6506,12 +6508,12 @@
         "D": "Tidak ingin terlibat dalam proses rekayasa tersebut.",
         "E": "Hal semacam itu memang sudah menjadi tradisi yang tidak baik di Indonesia."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Profesionalisme\nPilihlah jawaban yang solutif untuk me -\nnunjukkan prefesionalisme dalam bekerja. \nKetika atasan Anda melakukan rekayasa \nlaporan keuangan, maka hendaknya Anda \ntidak terlibat dalam proses rekayasa terse -\nbut. \nPilihan Jawaban Poin Nilai\nD 5\nC 4\nA 3\nB 2\nE 1"
@@ -6598,10 +6600,10 @@
         "D": "Melakukan yang dapat dikerjakan untuk membuat pegawai merasa penting dan dilibatkan.",
         "E": "Mengingatkan pentingnya batas waktu dan tugas kepada atasan."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6621,10 +6623,10 @@
         "D": "Saya takut Pak Adhy tersinggung, jadi\ntak ada alasan untuk saya memberitahunya",
         "E": "Saya berharap semoga Pak Adhy sadar\ndengan sendirinya"
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6644,12 +6646,12 @@
         "D": "Ikut serta dalam menjaga keamanan\nmasyarakat",
         "E": "Berpegang teguh pada pedoman Pancasila"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban : D \nTopik: Integritas diri \nPilihlah jawaban yang menggambarkan \nbahwa Anda tetap bertanggung jawab terhadap pekerjaan. Ketika terjadi suatu per -\nmasalahan, sebaiknya dibicarakan dengan \natasan jika tidak mampu untuk diselesaikan sendiri.\nPilihan Jawaban Poin Nilai\nD 5\nE 4\nA 3\nB 2\nC 1"
@@ -6667,11 +6669,11 @@
         "D": "Seharusnya rekan saya bisa angkat tangan jika ingin menyampaikan gagasannya dalam diskusi.",
         "E": "Teman saya ingin menyampaikan gagasannya juga pada saat saya berbicara."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -6690,10 +6692,10 @@
         "D": "Membuang sampah pada tempatnya.",
         "E": "Membatasi penggunaan limbah plastik dalam kegiatan sehari-hari."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6713,10 +6715,10 @@
         "D": "8",
         "E": "10"
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6736,10 +6738,10 @@
         "D": "Meminta pihak bandara bertanggung\njawab dan mengganti barang Anda.",
         "E": "Mengurus koper yang hilang dengan\nmembayar asuransi perjalanan."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6782,13 +6784,13 @@
         "D": "Membuat presentasi dengan sedikit\ntulisan dan beberapa gambar",
         "E": "Membuat presentasi yang memuat inti\ndari setiap poin yang saya sampaikan"
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Kreativitas dan inovasi\nSebagai pegawai/karyawan harus mampu \nmenciptakan sesuatu yang baru dan mudah dimengerti dan dipresentasikan melalui poin-poin penting agar tidak membuat \norang bosan. Dalam presentasi hendaknya \nmenggunakan bahasa yang baik dan juga \npemilihan kata yang tidak bertele-tele agar \nmudah dipahami serta tidak memuat banyak tulisan.\nPilihan Jawaban Poin Nilai\nE 5\nD 4\nB 3\nC 2\nA 1"
     },
@@ -6805,13 +6807,13 @@
         "D": "Melayani kakek tersebut kemudian\nmemberikan pengertian kepada pelanggan yang lain",
         "E": "Memberikan pengertian kepada yang\nlain dan melayani kakek tersebut"
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban: E\nTopik: Pelayanan publik.\nSeorang pegawai/karyawan harus memberikan pelayanan yang baik, cepat dan \nberorientasi kepuasaan pelanggan. Dalam \nkasus di atas kita boleh mendahulukan kakek tersebut, dengan menjelaskan kepada \nyang lain terlebih dahulu agar mereka juga \nmerasa dihargai, pada pelayanan wanita \nhamil, lansia, ibu menyusui mendapatkan \nprioritas utama pelayanan.\nPilihan Jawaban Poin Nilai\nE 5\nD 4\nC 3\nA 2\nB 1"
     },
@@ -6828,12 +6830,12 @@
         "D": "Memilah kegiatan yang dapat mengurangi jumlah kertas karena saya harus\ninovatif",
         "E": "Memberi dukungan kepada pemerintah bahwa perusahaaan siap mendukung pengurangan penggunaan\nkertas"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Sosial budaya\nIndikator tertib terhadap aturan yang telah \nditetapkan adalah mendukung program \ntersebut dengan implementasi di perusahaan. Dalam soal terdapat kebijakan pub -\nlik maka opsi jawaban yang paling tepat \nadalah pilihan jawaban D, yaitu memilah \nkegiatan yang dapat mengurangi jumlah \nkertas. Sebagai pimpinan haruslah inovatif, \ndengan melakukan hal ini kita telah mendukung program pemerintah dan tidak \nsemua aktivitas bisa menghilangkan penggunaan kertas.\nPilihan Jawaban Poin Nilai\nD 5\nE 4\nC 3\nB 2\nA 1"
@@ -6849,12 +6851,12 @@
         "B": "Benda yang bukan logam bukan merupakan benda padat",
         "C": "Beberapa benda padat tidak dapat\nmemuai",
         "D": "Beberapa benda yang memuai adalah\nbenda padat",
-        "E": "Beberapa benda yang padat dapat\nmemuai.\nSoal nomor 7 hingga 9 didasarkan pada\nketerangan berikut:\nDiketahui A, B, C, D, dan E adalah nama–nama\ngedung yang terdapat di sepanjang jalan lurus\ndi sebuah kota. Diketahui tata letak gedung tersebut antara lain:\n ⇲ Gedung A berada 250 m di sebelah utara\ngedung E\n ⇲ Gedung B berada 150 m di sebelah selatan\ngedung D\n ⇲ Gedung E berada 500 m di sebelah utara\ngedung B\n ⇲ Gedung C berada 200 m di sebelah utara\ngedung A"
+        "E": "Beberapa benda yang padat dapat memuai."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6920,11 +6922,11 @@
         "D": "Mengecek keadaan teman tersebut\ndan memintanya menaikkan tempo\nkerjanya agar tidak tertinggal dengan\ntim lain.",
         "E": "Mengecek keadaan teman tersebut\nterus-menerus dan menyemangati\nanggota tim lain untuk terus semangat dan tidak masalah jika kerja tim\npaling lambat."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -6943,10 +6945,10 @@
         "D": "Menolak tawaran tersebut namun mohon kebijakan pimpinan jika ada kesempatan lain Anda dapat diikutkan.",
         "E": "Menerima tawaran tersebut dan dengan berat hati meninggalkan keluarga."
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
@@ -6966,12 +6968,12 @@
         "D": "Menyarankan untuk mencari beasiswa.",
         "E": "Mencarikan biaya sekolah dengan\nberhutang."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban : D \nTopik: Orientasi kepada orang lain \nPilihlah jawaban yang menggambarkan \nbahwa Anda mampu menolong orang lain \ndalam situasi tertentu atau masalah tertentu seperti membantu memecahkan masalahnya. \nPilihan Jawaban Poin Nilai\nD 5\nA 4\nE 3\nB 2\nC 1"
@@ -6989,11 +6991,11 @@
         "D": "Berusaha untuk bekerja lebih giat dengan harapan bisa mendapatkan fasilitas rumah dari kantor.",
         "E": "Menerima hal ini sebagai risiko dari\npekerjaan yang saya ambil dan berusaha untuk tetap bisa merasa nyaman\ntinggal di daerah pinggiran."
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
@@ -7035,12 +7037,12 @@
         "D": "Berani berkata tegas dengan menegurnya agar bertanggung jawab.",
         "E": "Tidak cepat percaya dengannya jika\ndiserahkan tugas lagi untuk ke depannya."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Kemampuan menggerakkan dan \nmengoordinasikan orang lain \nPilihlah jawaban yang menunjukkan ke -\nmampuan Anda sebagai pemimpin untuk \nmenggerakkan karyawan/pegawai dan \nmenyelesaikan masalah. \nPilihan Jawaban Poin Nilai\nD 5\nC 4\nA 3\nB 2\nE 1"
@@ -7058,13 +7060,13 @@
         "D": "Meminta atasan untuk menyumbang\npara korban bencana alam",
         "E": "Mengajak teman kantor atau siapa\nsaja untuk menyumbang para korban\nbencana alam."
       },
-      "answer": "A",
+      "answer": "E",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
         "D": 0,
-        "E": 0
+        "E": 5
       },
       "explanation": "Jawaban : E \nTopik: Orientasi kepada orang lain \nPilihlah jawaban yang menggambarkan \nbahwa Anda memiliki kepedulian terhadap \npermasalahan orang lain karena manusia \ntidak dapat hidup sendiri. Oleh karena itu, \nhendaknya selalu membantu orang yang \nmengalami kesulitan agar kebahagiaan hidup menigkat.\nPilihan Jawaban Poin Nilai\nE 5\nB 4\nC 3\nD 2\nA 1"
     },
@@ -7103,13 +7105,12 @@
         "C": "Membiarkan peserta aksi menyampaikan argumentasi.",
         "D": "Memanggil beberapa perwakilan dari\npeserta aksi untuk berdialog."
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
-        "E": 0
+        "D": 5
       },
       "explanation": "Jawaban: D\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan Anda \nmemiliki kompetensi dalam melaksanakan \ntugas dan fungsi secara baik dan benar. \nDalam soal dengan topik profesionalisme \nbiasanya disebutkan subjek dari pekerjaannya misalnya ketua keamanan, konsultan \nsumber daya manusia dan lain-lain. Pada \nsoal tersebut, mengajak perwakilan untuk \nberdialog merupakan pilihan yang tepat \nuntuk meredam aksi demonstrasi yang merupakan tugas dan fungsi ketua keamanan.\nPilihan Jawaban Poin Nilai\nD 5\nE 4\nB 3\nC 2\nA 1"
     },
@@ -28352,7 +28353,7 @@
         "B": "The Global Warming Conferency",
         "C": "Konferensi Greenpeace",
         "D": "Protocol Tokyo",
-        "E": "Konferensi Lingkungan di Bali Bacaan untuk soal 32-33 “Secara ekonomis, kelayakan pendanaan proyek ini masih dalam tahap pembicaraan antara pemerintah Jepang dan Indonesia,” kata Sutiyoso. “Padahal studi kelayakan bidang teknik untuk proyek “Subway” di Jakarta sudah selesai."
+        "E": "Konferensi Lingkungan di Bali"
       },
       "answer": "D",
       "points": null,
@@ -28363,7 +28364,7 @@
       "edition": "2024-2025",
       "category": "TIU",
       "subtest": "Materi TIU Klasik",
-      "question": "Di dalam teks tersebut tidak ada pernyataan ...",
+      "question": "[Kutipan Teks Bacaan Soal 32-33]\n“Secara ekonomis, kelayakan pendanaan proyek ini masih dalam tahap pembicaraan antara pemerintah Jepang dan Indonesia,” kata Sutiyoso. “Padahal studi kelayakan bidang teknik untuk proyek Subway di Jakarta sudah selesai.”\n\nDi dalam teks tersebut tidak ada pernyataan ...",
       "options": {
         "A": "Proyek subway itu akan didanai oleh negara asing",
         "B": "Studi kelayakan untuk proyek itu sudah rampung",
@@ -28380,7 +28381,7 @@
       "edition": "2024-2025",
       "category": "TIU",
       "subtest": "Materi TIU Klasik",
-      "question": "Yang dimaksud dengan proyek subway berhubungan dengan ...",
+      "question": "[Kutipan Teks Bacaan Soal 32-33]\n“Secara ekonomis, kelayakan pendanaan proyek ini masih dalam tahap pembicaraan antara pemerintah Jepang dan Indonesia,” kata Sutiyoso. “Padahal studi kelayakan bidang teknik untuk proyek Subway di Jakarta sudah selesai.”\n\nYang dimaksud dengan proyek subway berhubungan dengan ...",
       "options": {
         "A": "Jalan raya",
         "B": "Lalu lintas",
@@ -35824,7 +35825,7 @@
         "B": "Huang Ti",
         "C": "Han Kao Tsu",
         "D": "Han Wu Ti",
-        "E": "Wu Ti Bacaan untuk soal nomor 32 – 33 Jumlah penduduk dalam suatu negara merupakan salah satu potensi dasar yang dapat dimanfaatkan dalam pembangunan. Potensi tersebut akan menjadi kekuatan dalam pelaksanaan pembangunan, apalagi kualitas penduduknya baik. Hal ini antara lain tercermin pada tingginya tingkat kesehatan jasmani dan rohani, tingkat pendidikan dan keterampilan, serta daya nalar penduduk negara tersebut. Disamping itu, kekuuatan pembangunan tersebut akan menjadi optimal apabila penduduk dapat berpartisipasi secara penuh dalam pelaksanaan pembangunan sesuai dengan kapasitas dan kemampuan individu dan kemampuan kelompok. Perkembangan jumlah penduduk indonesia menurut jenis kelamin pada tahun 2000, 2005, dan 2010 menunjukkan bahwa lebih dari separuh jumlah pendududuk Indonesia merupakan wanita. Dengan jumlah penduduk yang besar tersebut, partisipasi dan peranannya dapat didayagunakan serta dioptimalkan dalam derap pembangunan. Bukan mustahil hasil pembangunan yang telah dicapai pada saat ini masih dapat ditingkatkan lagi."
+        "E": "Wu Ti"
       },
       "answer": "B",
       "points": null,
@@ -35835,7 +35836,7 @@
       "edition": "2024-2025",
       "category": "TIU",
       "subtest": "Materi TIU Klasik",
-      "question": "Pikiran utama kalimat terakhir kutipan diatas adalah ...",
+      "question": "[Kutipan Teks Bacaan Soal 32-33]\n“Jumlah penduduk dalam suatu negara merupakan salah satu potensi dasar yang dapat dimanfaatkan dalam pembangunan. Potensi tersebut akan menjadi kekuatan dalam pelaksanaan pembangunan, apalagi kualitas penduduknya baik. Hal ini antara lain tercermin pada tingginya tingkat kesehatan jasmani dan rohani, tingkat pendidikan dan keterampilan, serta daya nalar penduduk negara tersebut. Di samping itu, kekuatan pembangunan tersebut akan menjadi optimal apabila penduduk dapat berpartisipasi secara penuh dalam pelaksanaan pembangunan sesuai dengan kapasitas dan kemampuan individu dan kemampuan kelompok. Perkembangan jumlah penduduk Indonesia menurut jenis kelamin pada tahun 2000, 2005, dan 2010 menunjukkan bahwa lebih dari separuh jumlah penduduk Indonesia merupakan wanita. Dengan jumlah penduduk yang besar tersebut, partisipasi dan peranannya dapat didayagunakan serta dioptimalkan dalam derap pembangunan. Bukan mustahil hasil pembangunan yang telah dicapai pada saat ini masih dapat ditingkatkan lagi.”\n\nPikiran utama kalimat terakhir kutipan diatas adalah ...",
       "options": {
         "A": "Partisipasi dan peranannya",
         "B": "Dapat didayagunakan dan dioptimalkan",
@@ -35852,7 +35853,7 @@
       "edition": "2024-2025",
       "category": "TIU",
       "subtest": "Materi TIU Klasik",
-      "question": "“Nya” pada kata peranannya dalam kalimat terakhir kutipan diatas menunjuk pada ...",
+      "question": "[Kutipan Teks Bacaan Soal 32-33]\n“Jumlah penduduk dalam suatu negara merupakan salah satu potensi dasar yang dapat dimanfaatkan dalam pembangunan. Potensi tersebut akan menjadi kekuatan dalam pelaksanaan pembangunan, apalagi kualitas penduduknya baik. Hal ini antara lain tercermin pada tingginya tingkat kesehatan jasmani dan rohani, tingkat pendidikan dan keterampilan, serta daya nalar penduduk negara tersebut. Di samping itu, kekuatan pembangunan tersebut akan menjadi optimal apabila penduduk dapat berpartisipasi secara penuh dalam pelaksanaan pembangunan sesuai dengan kapasitas dan kemampuan individu dan kemampuan kelompok. Perkembangan jumlah penduduk Indonesia menurut jenis kelamin pada tahun 2000, 2005, dan 2010 menunjukkan bahwa lebih dari separuh jumlah penduduk Indonesia merupakan wanita. Dengan jumlah penduduk yang besar tersebut, partisipasi dan peranannya dapat didayagunakan serta dioptimalkan dalam derap pembangunan. Bukan mustahil hasil pembangunan yang telah dicapai pada saat ini masih dapat ditingkatkan lagi.”\n\n“Nya” pada kata peranannya dalam kalimat terakhir kutipan diatas menunjuk pada ...",
       "options": {
         "A": "Perkembangan penduduk",
         "B": "Jumlah penduduk",

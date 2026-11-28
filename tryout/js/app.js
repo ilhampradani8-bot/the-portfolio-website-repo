@@ -820,6 +820,19 @@ function getQuestionSubtype(q) {
   const rawQ = q.question || '';
   const text = (rawQ + ' ' + (q.explanation || '')).toLowerCase();
 
+  // 0. Prioritaskan sub_category resmi dari database jika tersedia
+  if (q.sub_category) {
+    const sub = q.sub_category.toLowerCase();
+    if (sub.includes('figural') || sub.includes('pola gambar')) return 'drill_figural';
+    if (sub.includes('silogisme') || sub.includes('logika premis')) return 'drill_silogisme';
+    if (sub.includes('analitis') || sub.includes('posisi') || sub.includes('urutan posisi')) return 'drill_analitis';
+    if (sub.includes('numerik') || sub.includes('berhitung') || sub.includes('aljabar') || sub.includes('pecahan') || sub.includes('deret')) return 'drill_numerik';
+    if (sub.includes('verbal') || sub.includes('analogi') || sub.includes('sinonim') || sub.includes('antonim')) return 'drill_verbal';
+    if (sub.includes('integritas') || sub.includes('bela negara') || sub.includes('korupsi')) return 'drill_integritas';
+    if (sub.includes('pilar') || sub.includes('uud') || sub.includes('nasionalisme')) return 'drill_pilar_negara';
+    if (sub.includes('karakteristik') || sub.includes('tkp')) return 'drill_tkp';
+  }
+
   if (cat === 'TIU') {
     // 0. Figural jika memiliki gambar diagram atau kata kunci pola visual
     if (q.image || (q.id && (q.id.includes('fig') || q.id.includes('to1-28') || q.id.includes('to1-29') || q.id.includes('to1-30') || q.id.includes('to2-28') || q.id.includes('to2-29') || q.id.includes('to2-30')))) {
@@ -1430,7 +1443,7 @@ function renderCurrentQuestion() {
         ${optKey}
       </div>
       <div class="text-base sm:text-lg leading-relaxed pt-1 text-slate-800 dark:text-slate-200">
-        ${optText}
+        ${escapeHtml(optText)}
       </div>
     `;
 
@@ -1453,19 +1466,38 @@ function renderCurrentQuestion() {
 }
 
 function renderMathSafe(element) {
-  if (!element || typeof renderMathInElement !== 'function') return;
-  try {
-    renderMathInElement(element, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false },
-        { left: '\\(', right: '\\)', display: false },
-        { left: '\\[', right: '\\]', display: true }
-      ],
-      throwOnError: false
-    });
-  } catch (err) {
-    console.warn('KaTeX rendering error:', err);
+  if (!element) return;
+  if (typeof renderMathInElement === 'function') {
+    try {
+      renderMathInElement(element, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+      return;
+    } catch (err) {
+      console.warn('KaTeX rendering error:', err);
+    }
+  } else {
+    setTimeout(() => {
+      if (typeof renderMathInElement === 'function' && element) {
+        try {
+          renderMathInElement(element, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }, 300);
   }
 }
 
@@ -2062,7 +2094,7 @@ function renderReviewList() {
       </div>
 
       <div class="text-slate-800 dark:text-slate-100 text-base leading-relaxed whitespace-pre-line select-text">
-        ${q.question}
+        ${escapeHtml(q.question)}
       </div>
       ${q.image ? `
         <div class="my-3 p-4 bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-center items-center shadow-xs overflow-hidden">
@@ -2097,7 +2129,7 @@ function renderReviewList() {
             <div class="p-3.5 rounded-xl border flex items-center justify-between gap-3 ${optBg}">
               <div class="flex items-center gap-3">
                 <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center bg-white dark:bg-slate-700 shadow-sm">${optKey}</span>
-                <span>${q.options[optKey]}</span>
+                <span>${escapeHtml(q.options[optKey])}</span>
               </div>
               <div>${badge}</div>
             </div>
@@ -2110,7 +2142,7 @@ function renderReviewList() {
           <i class="ph-bold ph-lightbulb text-amber-500 text-sm"></i> Pembahasan Resmi:
         </div>
         <p class="leading-relaxed whitespace-pre-line opacity-95">
-          ${q.explanation || 'Pembahasan resmi terdapat pada dokumen bank materi CPNS Paten.'}
+          ${escapeHtml(q.explanation || 'Pembahasan resmi terdapat pada dokumen bank materi CPNS Paten.')}
         </p>
       </div>
     `;
