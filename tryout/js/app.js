@@ -1400,7 +1400,7 @@ function renderCurrentQuestion() {
     qTextEl.innerHTML = `
       <div class="mb-3 text-slate-800 dark:text-slate-100 font-bold leading-relaxed">${escapeHtml(q.question || 'Perhatikan gambar berikut:')}</div>
       <div class="my-4 p-4 bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-center items-center shadow-xs overflow-hidden">
-        <img src="${q.image}" alt="Diagram Soal Figural CAT CPNS" class="max-h-72 sm:max-h-96 max-w-full w-auto object-contain rounded-xl select-none" loading="eager">
+        <img src="${q.image}?v=2027_v3" alt="Diagram Soal Figural CAT CPNS" class="max-h-72 sm:max-h-96 max-w-full w-auto object-contain rounded-xl select-none" loading="eager">
         <span class="text-[11px] text-slate-400 mt-2 font-medium">Diagram Pola Soal & Opsi Pilihan Jawaban</span>
       </div>
     `;
@@ -2098,7 +2098,7 @@ function renderReviewList() {
       </div>
       ${q.image ? `
         <div class="my-3 p-4 bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-center items-center shadow-xs overflow-hidden">
-          <img src="${q.image}" alt="Diagram Soal Figural" class="max-h-72 sm:max-h-80 max-w-full object-contain rounded-xl select-none" loading="lazy">
+          <img src="${q.image}?v=2027_v3" alt="Diagram Soal Figural" class="max-h-72 sm:max-h-80 max-w-full object-contain rounded-xl select-none" loading="lazy">
           <span class="text-[11px] text-slate-400 mt-2 font-medium">Diagram Soal & Pola Jawaban</span>
         </div>
       ` : ''}
