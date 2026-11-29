@@ -1840,14 +1840,15 @@ function finishExam() {
 }
 
 function calculateResultsWithOfficialRules(saveSession = true) {
-  let twkScore = 0, twkCorrect = 0, twkWrong = 0;
-  let tiuScore = 0, tiuCorrect = 0, tiuWrong = 0;
+  let twkScore = 0, twkCorrect = 0, twkWrong = 0, twkCount = 0;
+  let tiuScore = 0, tiuCorrect = 0, tiuWrong = 0, tiuCount = 0;
   let tkpScore = 0, tkpCount = 0, tkpTopChoice = 0;
 
   currentExam.questions.forEach(q => {
     const userAns = currentExam.answers[q.id];
 
     if (q.category === 'TWK') {
+      twkCount++;
       if (userAns && userAns === q.answer) {
         twkScore += 5;
         twkCorrect++;
@@ -1855,6 +1856,7 @@ function calculateResultsWithOfficialRules(saveSession = true) {
         twkWrong++;
       }
     } else if (q.category === 'TIU') {
+      tiuCount++;
       if (userAns && userAns === q.answer) {
         tiuScore += 5;
         tiuCorrect++;
@@ -1874,6 +1876,28 @@ function calculateResultsWithOfficialRules(saveSession = true) {
   });
 
   const totalScore = twkScore + tiuScore + tkpScore;
+  const totalQuestions = currentExam.questions.length;
+
+  const isPracticeOnly = ['twk_only', 'tiu_only', 'tkp_only'].includes(currentExam.packetType) ||
+                         (currentExam.packetType && currentExam.packetType.startsWith('drill_')) ||
+                         (twkCount === 0 || tiuCount === 0 || tkpCount === 0) ||
+                         totalQuestions < 110;
+
+  let packetReadableName = 'Simulasi Lengkap SKD CAT (Standar BKN)';
+  if (currentExam.packetType === 'twk_only') packetReadableName = 'Latihan Khusus TWK';
+  else if (currentExam.packetType === 'tiu_only') packetReadableName = 'Latihan Khusus TIU';
+  else if (currentExam.packetType === 'tkp_only') packetReadableName = 'Latihan Khusus TKP';
+  else if (currentExam.packetType === 'posttest') packetReadableName = 'Paket Post-Test Paten';
+  else if (currentExam.packetType === 'prediksi') packetReadableName = 'Prediksi Soal Baru 2027';
+  else if (currentExam.packetType === 'drill_numerik') packetReadableName = 'Latihan Terarah: Numerik & Berhitung';
+  else if (currentExam.packetType === 'drill_silogisme') packetReadableName = 'Latihan Terarah: Silogisme & Logika';
+  else if (currentExam.packetType === 'drill_figural') packetReadableName = 'Latihan Terarah: Penalaran Figural';
+  else if (currentExam.packetType === 'drill_verbal') packetReadableName = 'Latihan Terarah: Verbal & Analogi';
+  else if (currentExam.packetType === 'drill_analitis') packetReadableName = 'Latihan Terarah: Penalaran Analitis';
+  else if (currentExam.packetType === 'drill_pilar_negara') packetReadableName = 'Latihan Terarah: Pilar Negara & Integritas';
+  else if (currentExam.packetType === 'drill_integritas') packetReadableName = 'Latihan Terarah: Bela Negara & Integritas';
+  else if (currentExam.packetType === 'drill_tkp') packetReadableName = 'Latihan Terarah: Aspek TKP';
+  else if (isPracticeOnly) packetReadableName = 'Latihan Mandiri Terarah';
 
   // RULE CHECKING BASED ON SELECTED FORMASI
   let isAllPassed = false;
@@ -1881,82 +1905,222 @@ function calculateResultsWithOfficialRules(saveSession = true) {
   let tiuPass = false;
   let tkpPass = false;
 
-  if (userProfile.formasi === 'DISABILITAS') {
-    // KepmenPAN-RB Khusus Penyandang Disabilitas:
-    // 1. Nilai Kumulatif SKD paling rendah 286
-    // 2. Nilai TIU paling rendah 60
-    tiuPass = tiuScore >= 60;
-    twkPass = true; // Tidak ada batas minimal TWK terpisah
-    tkpPass = true; // Tidak ada batas minimal TKP terpisah
-    isAllPassed = (totalScore >= 286) && (tiuScore >= 60);
+  const twkMax = isPracticeOnly ? (twkCount * 5) : 150;
+  const tiuMax = isPracticeOnly ? (tiuCount * 5) : 175;
+  const tkpMax = isPracticeOnly ? (tkpCount * 5) : 225;
+  const maxPossibleScore = isPracticeOnly ? (twkMax + tiuMax + tkpMax) : 550;
+  const accuracy = Math.round((totalScore / (maxPossibleScore || 1)) * 100);
 
-    document.getElementById('twk-passing-grade-info').innerHTML = 'Formasi Disabilitas: <em>Kumulatif SKD ≥ 286</em>';
-    document.getElementById('tiu-passing-grade-info').innerHTML = 'Ambang Batas Disabilitas: <strong>60</strong>';
-    document.getElementById('tkp-passing-grade-info').innerHTML = 'Formasi Disabilitas: <em>Kumulatif SKD ≥ 286</em>';
-  } else if (userProfile.formasi === 'CUMLAUDE') {
-    // Formasi Cumlaude: Kumulatif >= 311, TIU >= 85
-    tiuPass = tiuScore >= 85;
-    twkPass = true;
-    tkpPass = true;
-    isAllPassed = (totalScore >= 311) && (tiuScore >= 85);
-  } else if (userProfile.formasi === 'PAPUA_3T') {
-    // Formasi 3T/Papua: Kumulatif >= 286, TIU >= 60
-    tiuPass = tiuScore >= 60;
-    twkPass = true;
-    tkpPass = true;
-    isAllPassed = (totalScore >= 286) && (tiuScore >= 60);
+  if (!isPracticeOnly) {
+    if (userProfile.formasi === 'DISABILITAS') {
+      tiuPass = tiuScore >= 60;
+      twkPass = true;
+      tkpPass = true;
+      isAllPassed = (totalScore >= 286) && (tiuScore >= 60);
+    } else if (userProfile.formasi === 'CUMLAUDE') {
+      tiuPass = tiuScore >= 85;
+      twkPass = true;
+      tkpPass = true;
+      isAllPassed = (totalScore >= 311) && (tiuScore >= 85);
+    } else if (userProfile.formasi === 'PAPUA_3T') {
+      tiuPass = tiuScore >= 60;
+      twkPass = true;
+      tkpPass = true;
+      isAllPassed = (totalScore >= 286) && (tiuScore >= 60);
+    } else {
+      twkPass = twkScore >= 65;
+      tiuPass = tiuScore >= 80;
+      tkpPass = tkpScore >= 166;
+      isAllPassed = twkPass && tiuPass && tkpPass;
+    }
   } else {
-    // Formasi Umum Standar: TWK >= 65, TIU >= 80, TKP >= 166
-    twkPass = twkScore >= 65;
-    tiuPass = tiuScore >= 80;
-    tkpPass = tkpScore >= 166;
-    isAllPassed = twkPass && tiuPass && tkpPass;
+    // Mode Latihan Mandiri tidak ada status "Gagal Passing Grade", selalu tuntas
+    isAllPassed = true;
+    twkPass = true;
+    tiuPass = true;
+    tkpPass = true;
   }
 
-  // Update UI Elements
+  // Update Total Score UI Elements
   document.getElementById('result-total-score').textContent = totalScore;
-  document.getElementById('twk-score-value').textContent = twkScore;
-  document.getElementById('twk-correct-count').textContent = twkCorrect;
-  document.getElementById('twk-wrong-count').textContent = twkWrong;
-  document.getElementById('twk-progress-bar').style.width = `${Math.min(100, (twkScore / 150) * 100)}%`;
+  const maxScoreSubEl = document.getElementById('result-max-score-sub');
+  if (maxScoreSubEl) {
+    maxScoreSubEl.textContent = isPracticeOnly
+      ? `dari Skor Maksimal ${maxPossibleScore} (Akurasi ${accuracy}%)`
+      : 'dari Skor Maksimal 550';
+  }
 
-  document.getElementById('tiu-score-value').textContent = tiuScore;
-  document.getElementById('tiu-correct-count').textContent = tiuCorrect;
-  document.getElementById('tiu-wrong-count').textContent = tiuWrong;
-  document.getElementById('tiu-progress-bar').style.width = `${Math.min(100, (tiuScore / 175) * 100)}%`;
+  // Subtest Breakdown Cards Visibility & Data
+  const twkCard = document.getElementById('twk-result-card');
+  const tiuCard = document.getElementById('tiu-result-card');
+  const tkpCard = document.getElementById('tkp-result-card');
+  const cardsGrid = document.getElementById('subtest-cards-grid');
 
-  document.getElementById('tkp-score-value').textContent = tkpScore;
-  document.getElementById('tkp-top-count').textContent = tkpTopChoice;
-  document.getElementById('tkp-avg-point').textContent = tkpCount > 0 ? (tkpScore / tkpCount).toFixed(1) : '0';
-  document.getElementById('tkp-progress-bar').style.width = `${Math.min(100, (tkpScore / 225) * 100)}%`;
+  let visibleCount = 0;
 
-  setSubtestBadge('twk-status-badge', twkPass);
-  setSubtestBadge('tiu-status-badge', tiuPass);
-  setSubtestBadge('tkp-status-badge', tkpPass);
+  // TWK Card
+  if (twkCount > 0) {
+    visibleCount++;
+    if (twkCard) twkCard.classList.remove('hidden');
+    document.getElementById('twk-score-value').textContent = twkScore;
+    document.getElementById('twk-correct-count').textContent = twkCorrect;
+    document.getElementById('twk-wrong-count').textContent = twkWrong;
 
+    const elTwkMax = document.getElementById('twk-score-max');
+    if (elTwkMax) elTwkMax.textContent = `/ ${twkMax}`;
+    document.getElementById('twk-progress-bar').style.width = `${Math.min(100, (twkScore / (twkMax || 1)) * 100)}%`;
+
+    const elTwkPassInfo = document.getElementById('twk-passing-grade-info');
+    const elTwkBadge = document.getElementById('twk-status-badge');
+
+    if (isPracticeOnly) {
+      const twkAcc = Math.round((twkCorrect / (twkCount || 1)) * 100);
+      if (elTwkPassInfo) elTwkPassInfo.innerHTML = `Akurasi: <strong>${twkAcc}%</strong> • Terjawab: <strong>${twkCount} Soal</strong>`;
+      if (elTwkBadge) {
+        elTwkBadge.className = 'text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1';
+        elTwkBadge.innerHTML = `<i class="ph-bold ph-check-circle"></i> Selesai (${twkCorrect}/${twkCount})`;
+      }
+    } else {
+      if (elTwkPassInfo) {
+        elTwkPassInfo.innerHTML = userProfile.formasi === 'DISABILITAS'
+          ? 'Formasi Disabilitas: <em>Kumulatif SKD ≥ 286</em>'
+          : 'Passing Grade Minimal: <strong>65</strong>';
+      }
+      setSubtestBadge('twk-status-badge', twkPass);
+    }
+  } else {
+    if (twkCard) twkCard.classList.add('hidden');
+  }
+
+  // TIU Card
+  if (tiuCount > 0) {
+    visibleCount++;
+    if (tiuCard) tiuCard.classList.remove('hidden');
+    document.getElementById('tiu-score-value').textContent = tiuScore;
+    document.getElementById('tiu-correct-count').textContent = tiuCorrect;
+    document.getElementById('tiu-wrong-count').textContent = tiuWrong;
+
+    const elTiuMax = document.getElementById('tiu-score-max');
+    if (elTiuMax) elTiuMax.textContent = `/ ${tiuMax}`;
+    document.getElementById('tiu-progress-bar').style.width = `${Math.min(100, (tiuScore / (tiuMax || 1)) * 100)}%`;
+
+    const elTiuPassInfo = document.getElementById('tiu-passing-grade-info');
+    const elTiuBadge = document.getElementById('tiu-status-badge');
+
+    if (isPracticeOnly) {
+      const tiuAcc = Math.round((tiuCorrect / (tiuCount || 1)) * 100);
+      if (elTiuPassInfo) elTiuPassInfo.innerHTML = `Akurasi: <strong>${tiuAcc}%</strong> • Terjawab: <strong>${tiuCount} Soal</strong>`;
+      if (elTiuBadge) {
+        elTiuBadge.className = 'text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1';
+        elTiuBadge.innerHTML = `<i class="ph-bold ph-check-circle"></i> Selesai (${tiuCorrect}/${tiuCount})`;
+      }
+    } else {
+      if (elTiuPassInfo) {
+        elTiuPassInfo.innerHTML = userProfile.formasi === 'DISABILITAS'
+          ? 'Ambang Batas Disabilitas: <strong>60</strong>'
+          : (userProfile.formasi === 'CUMLAUDE' ? 'Ambang Batas Cumlaude: <strong>85</strong>' : 'Passing Grade Minimal: <strong>80</strong>');
+      }
+      setSubtestBadge('tiu-status-badge', tiuPass);
+    }
+  } else {
+    if (tiuCard) tiuCard.classList.add('hidden');
+  }
+
+  // TKP Card
+  if (tkpCount > 0) {
+    visibleCount++;
+    if (tkpCard) tkpCard.classList.remove('hidden');
+    document.getElementById('tkp-score-value').textContent = tkpScore;
+    document.getElementById('tkp-top-count').textContent = tkpTopChoice;
+    document.getElementById('tkp-avg-point').textContent = tkpCount > 0 ? (tkpScore / tkpCount).toFixed(1) : '0';
+
+    const elTkpMax = document.getElementById('tkp-score-max');
+    if (elTkpMax) elTkpMax.textContent = `/ ${tkpMax}`;
+    document.getElementById('tkp-progress-bar').style.width = `${Math.min(100, (tkpScore / (tkpMax || 1)) * 100)}%`;
+
+    const elTkpPassInfo = document.getElementById('tkp-passing-grade-info');
+    const elTkpBadge = document.getElementById('tkp-status-badge');
+
+    if (isPracticeOnly) {
+      const tkpAvg = tkpCount > 0 ? (tkpScore / tkpCount).toFixed(1) : '0';
+      if (elTkpPassInfo) elTkpPassInfo.innerHTML = `Rata-rata: <strong>${tkpAvg} / 5.0</strong> • Poin 5: <strong>${tkpTopChoice} Soal</strong>`;
+      if (elTkpBadge) {
+        elTkpBadge.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1';
+        elTkpBadge.innerHTML = `<i class="ph-bold ph-check-circle"></i> Selesai (${tkpCount} Soal)`;
+      }
+    } else {
+      if (elTkpPassInfo) {
+        elTkpPassInfo.innerHTML = userProfile.formasi === 'DISABILITAS'
+          ? 'Formasi Disabilitas: <em>Kumulatif SKD ≥ 286</em>'
+          : 'Passing Grade Minimal: <strong>166</strong>';
+      }
+      setSubtestBadge('tkp-status-badge', tkpPass);
+    }
+  } else {
+    if (tkpCard) tkpCard.classList.add('hidden');
+  }
+
+  // Adjust Grid Layout
+  if (cardsGrid) {
+    if (visibleCount === 1) {
+      cardsGrid.className = 'grid grid-cols-1 max-w-md mx-auto gap-6';
+    } else if (visibleCount === 2) {
+      cardsGrid.className = 'grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto gap-6';
+    } else {
+      cardsGrid.className = 'grid grid-cols-1 md:grid-cols-3 gap-6';
+    }
+  }
+
+  // Result Banner Styling
   const resultCard = document.getElementById('result-status-card');
   const badgeEl = document.getElementById('result-badge');
   const headEl = document.getElementById('result-headline');
   const subEl = document.getElementById('result-subtext');
 
-  if (isAllPassed) {
-    resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-green-700';
-    badgeEl.textContent = 'LULUS PASSING GRADE SKD';
-    headEl.textContent = `Selamat, ${userProfile.name}! Anda Memenuhi Syarat.`;
-    subEl.textContent = userProfile.formasi === 'DISABILITAS'
-      ? `Skor kumulatif Anda (${totalScore} ≥ 286) dan nilai TIU (${tiuScore} ≥ 60) berhasil memenuhi ambang batas formasi disabilitas resmi BKN!`
-      : 'Seluruh komponen TWK (≥65), TIU (≥80), dan TKP (≥166) Anda berhasil memenuhi ambang batas. Anda berhak melaju ke tahapan SKB!';
-    
-    if (typeof confetti === 'function') {
-      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+  if (isPracticeOnly) {
+    // Mode Latihan Mandiri / Drill
+    if (accuracy >= 80) {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-indigo-700 via-blue-700 to-emerald-700';
+      badgeEl.innerHTML = '<i class="ph-bold ph-book-open text-sm"></i> LATIHAN TERARAH SELESAI';
+      headEl.textContent = `Luar Biasa, ${userProfile.name}! Pemahaman Sangat Baik.`;
+      if (saveSession && typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      }
+    } else if (accuracy >= 60) {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900';
+      badgeEl.innerHTML = '<i class="ph-bold ph-book-open text-sm"></i> LATIHAN TERARAH SELESAI';
+      headEl.textContent = `Kerja Bagus, ${userProfile.name}! Tingkatkan Lagi.`;
+      if (saveSession && typeof confetti === 'function') {
+        confetti({ particleCount: 50, spread: 50, origin: { y: 0.6 } });
+      }
+    } else {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-amber-600 via-orange-600 to-slate-900';
+      badgeEl.innerHTML = '<i class="ph-bold ph-book-open text-sm"></i> LATIHAN TERARAH SELESAI';
+      headEl.textContent = `Latihan Selesai, ${userProfile.name}!`;
     }
+
+    subEl.innerHTML = `Anda telah menyelesaikan latihan <strong>${packetReadableName}</strong> (${totalQuestions} butir soal) dengan skor <strong>${totalScore}</strong> dari maksimal <strong>${maxPossibleScore}</strong> (Akurasi: <strong>${accuracy}%</strong>). Silakan evaluasi pembahasan di bawah untuk memperdalam materi.`;
   } else {
-    resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-rose-700 via-rose-600 to-orange-700';
-    badgeEl.textContent = 'BELUM MEMENUHI PASSING GRADE';
-    headEl.textContent = `Jangan Menyerah, ${userProfile.name}!`;
-    subEl.textContent = userProfile.formasi === 'DISABILITAS'
-      ? `Berdasarkan aturan formasi khusus disabilitas, skor kumulatif minimal adalah 286 dan TIU minimal 60. Pelajari kembali pembahasan di bawah.`
-      : 'Sesuai aturan BKN, seluruh subtes harus melampaui passing grade sekaligus. Silakan pelajari kembali analisis pembahasan soal.';
+    // Full CAT SKD BKN Simulation
+    if (isAllPassed) {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-green-700';
+      badgeEl.innerHTML = '<i class="ph-bold ph-check-circle text-sm"></i> LULUS PASSING GRADE SKD';
+      headEl.textContent = `Selamat, ${userProfile.name}! Anda Memenuhi Syarat.`;
+      subEl.textContent = userProfile.formasi === 'DISABILITAS'
+        ? `Skor kumulatif Anda (${totalScore} ≥ 286) dan nilai TIU (${tiuScore} ≥ 60) berhasil memenuhi ambang batas formasi disabilitas resmi BKN!`
+        : 'Seluruh komponen TWK (≥65), TIU (≥80), dan TKP (≥166) Anda berhasil memenuhi ambang batas. Anda berhak melaju ke tahapan SKB!';
+      
+      if (saveSession && typeof confetti === 'function') {
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      }
+    } else {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-rose-700 via-rose-600 to-orange-700';
+      badgeEl.innerHTML = '<i class="ph-bold ph-x-circle text-sm"></i> BELUM MEMENUHI PASSING GRADE';
+      headEl.textContent = `Jangan Menyerah, ${userProfile.name}!`;
+      subEl.textContent = userProfile.formasi === 'DISABILITAS'
+        ? `Berdasarkan aturan formasi khusus disabilitas, skor kumulatif minimal adalah 286 dan TIU minimal 60. Pelajari kembali pembahasan di bawah.`
+        : 'Sesuai aturan BKN, seluruh subtes harus melampaui passing grade sekaligus. Silakan pelajari kembali analisis pembahasan soal.';
+    }
   }
 
   // 15C. UPDATE USER PROGRESS & MASTERY TRACKING
@@ -1981,20 +2145,6 @@ function calculateResultsWithOfficialRules(saveSession = true) {
     }
   });
 
-  let packetReadableName = 'Simulasi Lengkap SKD CAT (Standar BKN)';
-  if (currentExam.packetType === 'twk_only') packetReadableName = 'Tryout Khusus TWK';
-  else if (currentExam.packetType === 'tiu_only') packetReadableName = 'Tryout Khusus TIU';
-  else if (currentExam.packetType === 'tkp_only') packetReadableName = 'Tryout Khusus TKP';
-  else if (currentExam.packetType === 'posttest') packetReadableName = 'Paket Post-Test Paten';
-  else if (currentExam.packetType === 'prediksi') packetReadableName = 'Prediksi Soal Baru 2027';
-  else if (currentExam.packetType === 'drill_numerik') packetReadableName = 'Latihan Terarah: Numerik & Berhitung';
-  else if (currentExam.packetType === 'drill_silogisme') packetReadableName = 'Latihan Terarah: Silogisme & Logika';
-  else if (currentExam.packetType === 'drill_figural') packetReadableName = 'Latihan Terarah: Penalaran Figural';
-  else if (currentExam.packetType === 'drill_verbal') packetReadableName = 'Latihan Terarah: Verbal & Analogi';
-  else if (currentExam.packetType === 'drill_analitis') packetReadableName = 'Latihan Terarah: Penalaran Analitis';
-  else if (currentExam.packetType === 'drill_pilar_negara') packetReadableName = 'Latihan Terarah: Pilar Negara & Integritas';
-  else if (currentExam.packetType === 'drill_integritas') packetReadableName = 'Latihan Terarah: Bela Negara & Integritas';
-
   const sessionRecord = {
     id: 'ses_' + Date.now(),
     date: new Date().toISOString(),
@@ -2008,6 +2158,7 @@ function calculateResultsWithOfficialRules(saveSession = true) {
     tiuScore,
     tkpScore,
     isAllPassed,
+    isPractice: isPracticeOnly,
     formasi: userProfile.formasi,
     wrongQuestionIds: wrongQuestionIds,
     correctQuestionIds: correctQuestionIds,
@@ -2016,8 +2167,6 @@ function calculateResultsWithOfficialRules(saveSession = true) {
     ragu: { ...currentExam.ragu },
     timeSpent: { ...(currentExam.timeSpent || {}) }
   };
-
-  const isPracticeOnly = ['twk_only', 'tiu_only', 'tkp_only'].includes(currentExam.packetType) || currentExam.packetType.startsWith('drill_');
 
   const decisionCard = document.getElementById('practice-save-decision-card');
 
@@ -2928,8 +3077,8 @@ function renderSessionHistory() {
   if (userDisplay) userDisplay.textContent = userId;
 
   const history = userProgress.history || [];
-  const passedCount = history.filter(h => h.isAllPassed).length;
-  const failedCount = history.filter(h => !h.isAllPassed).length;
+  const passedCount = history.filter(h => h.isAllPassed || h.isPractice).length;
+  const failedCount = history.filter(h => !h.isAllPassed && !h.isPractice && !(h.totalQuestions < 110)).length;
 
   if (countAll) countAll.textContent = history.length;
   if (countPassed) countPassed.textContent = passedCount;
@@ -2961,8 +3110,8 @@ function renderSessionHistory() {
   if (!container) return;
 
   const filtered = history.filter(h => {
-    if (activeHistoryFilter === 'PASSED') return h.isAllPassed;
-    if (activeHistoryFilter === 'FAILED') return !h.isAllPassed;
+    if (activeHistoryFilter === 'PASSED') return h.isAllPassed || h.isPractice;
+    if (activeHistoryFilter === 'FAILED') return !h.isAllPassed && !h.isPractice && !(h.totalQuestions < 110);
     return true;
   });
 
@@ -2983,9 +3132,16 @@ function renderSessionHistory() {
       dateStyle: 'medium',
       timeStyle: 'short'
     });
-    const statusBadge = ses.isAllPassed
-      ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] flex items-center gap-1"><i class="ph-bold ph-check-circle"></i> LULUS PASSING GRADE</span>`
-      : `<span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-[11px] flex items-center gap-1"><i class="ph-bold ph-x-circle"></i> BELUM MEMENUHI</span>`;
+    const isPracticeSes = ['twk_only', 'tiu_only', 'tkp_only'].includes(ses.packetType) || 
+                          (ses.packetType && ses.packetType.startsWith('drill_')) || 
+                          (ses.totalQuestions && ses.totalQuestions < 110) ||
+                          !!ses.isPractice;
+
+    const statusBadge = isPracticeSes
+      ? `<span class="px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold text-[11px] flex items-center gap-1"><i class="ph-bold ph-book-open"></i> LATIHAN SELESAI</span>`
+      : (ses.isAllPassed
+        ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] flex items-center gap-1"><i class="ph-bold ph-check-circle"></i> LULUS PASSING GRADE</span>`
+        : `<span class="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-[11px] flex items-center gap-1"><i class="ph-bold ph-x-circle"></i> BELUM MEMENUHI</span>`);
 
     const wrongCount = (ses.wrongQuestionIds && Array.isArray(ses.wrongQuestionIds)) ? ses.wrongQuestionIds.length : 0;
 
@@ -2999,9 +3155,15 @@ function renderSessionHistory() {
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
             <span>Total Skor: <strong class="text-blue-600 text-sm font-black">${ses.totalScore}</strong></span>
-            <span>TWK: <strong>${ses.twkScore}</strong></span>
-            <span>TIU: <strong>${ses.tiuScore}</strong></span>
-            <span>TKP: <strong>${ses.tkpScore}</strong></span>
+            ${!isPracticeSes ? `
+              <span>TWK: <strong>${ses.twkScore}</strong></span>
+              <span>TIU: <strong>${ses.tiuScore}</strong></span>
+              <span>TKP: <strong>${ses.tkpScore}</strong></span>
+            ` : `
+              ${ses.twkScore > 0 ? `<span>TWK: <strong>${ses.twkScore}</strong></span>` : ''}
+              ${ses.tiuScore > 0 ? `<span>TIU: <strong>${ses.tiuScore}</strong></span>` : ''}
+              ${ses.tkpScore > 0 ? `<span>TKP: <strong>${ses.tkpScore}</strong></span>` : ''}
+            `}
             <span>• Soal: ${ses.totalQuestions || 110} Butir</span>
             <span>• Durasi: ${ses.durationMinutes === 'Waktu Bebas' ? 'Waktu Bebas' : ses.durationMinutes + 'm'}</span>
           </div>
@@ -3150,67 +3312,99 @@ function viewPastSessionResult(historyIndex) {
   window.lastReviewedSessionTime = !isNaN(sesDateObj.getTime()) ? sesDateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB' : '';
 
   // OVERRIDE DENGAN SKOR ASLI TERCATAT DARI SESI (Agar 100% akurat untuk sesi baru maupun lawas)
+  const isPracticeSes = ['twk_only', 'tiu_only', 'tkp_only'].includes(ses.packetType) || 
+                        (ses.packetType && ses.packetType.startsWith('drill_')) || 
+                        (ses.totalQuestions && ses.totalQuestions < 110) ||
+                        !!ses.isPractice;
+
   const totalScore = ses.totalScore !== undefined ? ses.totalScore : 0;
   const twkScore = ses.twkScore !== undefined ? ses.twkScore : 0;
   const tiuScore = ses.tiuScore !== undefined ? ses.tiuScore : 0;
   const tkpScore = ses.tkpScore !== undefined ? ses.tkpScore : 0;
-  const isAllPassed = !!ses.isAllPassed;
 
   document.getElementById('result-total-score').textContent = totalScore;
-  document.getElementById('twk-score-value').textContent = twkScore;
-  document.getElementById('tiu-score-value').textContent = tiuScore;
-  document.getElementById('tkp-score-value').textContent = tkpScore;
-
-  // Hitung Benar / Salah / TKP Rata-rata yang konsisten dengan skor jika sesi lawas tidak ada rekaman mentah
-  const twkCorrect = Math.round(twkScore / 5);
-  const twkWrong = Math.max(0, 30 - twkCorrect);
-  const tiuCorrect = Math.round(tiuScore / 5);
-  const tiuWrong = Math.max(0, 35 - tiuCorrect);
-  const tkpCount = 45;
-  const tkpAvg = tkpScore > 0 ? (tkpScore / tkpCount).toFixed(1) : '0';
-  const tkpTop = Math.max(0, Math.round((tkpScore - 135) / 2)); // Estimasi logis poin 5
-
-  const elTwkCorrect = document.getElementById('twk-correct-count');
-  const elTwkWrong = document.getElementById('twk-wrong-count');
-  const elTiuCorrect = document.getElementById('tiu-correct-count');
-  const elTiuWrong = document.getElementById('tiu-wrong-count');
-  const elTkpTop = document.getElementById('tkp-top-count');
-  const elTkpAvg = document.getElementById('tkp-avg-point');
-
-  if (elTwkCorrect) elTwkCorrect.textContent = twkCorrect;
-  if (elTwkWrong) elTwkWrong.textContent = twkWrong;
-  if (elTiuCorrect) elTiuCorrect.textContent = tiuCorrect;
-  if (elTiuWrong) elTiuWrong.textContent = tiuWrong;
-  if (elTkpTop) elTkpTop.textContent = tkpTop;
-  if (elTkpAvg) elTkpAvg.textContent = `${tkpAvg} / 5.0`;
-
-  document.getElementById('twk-progress-bar').style.width = `${Math.min(100, (twkScore / 150) * 100)}%`;
-  document.getElementById('tiu-progress-bar').style.width = `${Math.min(100, (tiuScore / 175) * 100)}%`;
-  document.getElementById('tkp-progress-bar').style.width = `${Math.min(100, (tkpScore / 225) * 100)}%`;
-
-  const twkPass = twkScore >= 65;
-  const tiuPass = tiuScore >= (userProfile.formasi === 'DISABILITAS' ? 60 : 80);
-  const tkpPass = tkpScore >= 166;
-
-  setSubtestBadge('twk-status-badge', twkPass);
-  setSubtestBadge('tiu-status-badge', tiuPass);
-  setSubtestBadge('tkp-status-badge', tkpPass);
-
   const resultCard = document.getElementById('result-status-card');
   const badgeEl = document.getElementById('result-badge');
   const headEl = document.getElementById('result-headline');
   const subEl = document.getElementById('result-subtext');
 
-  if (isAllPassed) {
-    resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-green-700';
-    badgeEl.textContent = 'LULUS PASSING GRADE SKD';
-    headEl.textContent = `Selamat, ${userProfile.name}! Anda Memenuhi Syarat.`;
-    subEl.textContent = `Skor kumulatif Anda: ${totalScore} (TWK: ${twkScore}, TIU: ${tiuScore}, TKP: ${tkpScore}). Status: LULUS PASSING GRADE.`;
+  if (isPracticeSes) {
+    const totalQ = ses.totalQuestions || sessionQuestions.length || 15;
+    const maxScore = totalQ * 5;
+    const acc = Math.round((totalScore / (maxScore || 1)) * 100);
+    const subLabel = document.getElementById('result-max-score-sub');
+    if (subLabel) subLabel.textContent = `dari Skor Maksimal ${maxScore} (Akurasi ${acc}%)`;
+
+    if (acc >= 80) {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-indigo-700 via-blue-700 to-emerald-700';
+      badgeEl.innerHTML = '<i class="ph-bold ph-book-open text-sm"></i> LATIHAN TERARAH SELESAI';
+      headEl.textContent = `Hasil Sesi: ${ses.packetName || ses.packetType}`;
+    } else if (acc >= 60) {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900';
+      badgeEl.innerHTML = '<i class="ph-bold ph-book-open text-sm"></i> LATIHAN TERARAH SELESAI';
+      headEl.textContent = `Hasil Sesi: ${ses.packetName || ses.packetType}`;
+    } else {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-amber-600 via-orange-600 to-slate-900';
+      badgeEl.innerHTML = '<i class="ph-bold ph-book-open text-sm"></i> LATIHAN TERARAH SELESAI';
+      headEl.textContent = `Hasil Sesi: ${ses.packetName || ses.packetType}`;
+    }
+    subEl.innerHTML = `Skor perolehan latihan Anda: <strong>${totalScore}</strong> dari maksimal <strong>${maxScore}</strong> (Akurasi: <strong>${acc}%</strong> • ${totalQ} Butir Soal).`;
   } else {
-    resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-rose-700 via-rose-600 to-orange-700';
-    badgeEl.textContent = 'BELUM MEMENUHI PASSING GRADE';
-    headEl.textContent = `Hasil Sesi: ${ses.packetName || ses.packetType}`;
-    subEl.textContent = `Skor kumulatif Anda: ${totalScore} (TWK: ${twkScore}, TIU: ${tiuScore}, TKP: ${tkpScore}).`;
+    // Mode Simulasi Resmi BKN
+    const isAllPassed = !!ses.isAllPassed;
+    const subLabel = document.getElementById('result-max-score-sub');
+    if (subLabel) subLabel.textContent = 'dari Skor Maksimal 550';
+
+    document.getElementById('twk-score-value').textContent = twkScore;
+    document.getElementById('tiu-score-value').textContent = tiuScore;
+    document.getElementById('tkp-score-value').textContent = tkpScore;
+
+    // Hitung Benar / Salah / TKP Rata-rata yang konsisten dengan skor jika sesi lawas tidak ada rekaman mentah
+    const twkCorrect = Math.round(twkScore / 5);
+    const twkWrong = Math.max(0, 30 - twkCorrect);
+    const tiuCorrect = Math.round(tiuScore / 5);
+    const tiuWrong = Math.max(0, 35 - tiuCorrect);
+    const tkpCount = 45;
+    const tkpAvg = tkpScore > 0 ? (tkpScore / tkpCount).toFixed(1) : '0';
+    const tkpTop = Math.max(0, Math.round((tkpScore - 135) / 2));
+
+    const elTwkCorrect = document.getElementById('twk-correct-count');
+    const elTwkWrong = document.getElementById('twk-wrong-count');
+    const elTiuCorrect = document.getElementById('tiu-correct-count');
+    const elTiuWrong = document.getElementById('tiu-wrong-count');
+    const elTkpTop = document.getElementById('tkp-top-count');
+    const elTkpAvg = document.getElementById('tkp-avg-point');
+
+    if (elTwkCorrect) elTwkCorrect.textContent = twkCorrect;
+    if (elTwkWrong) elTwkWrong.textContent = twkWrong;
+    if (elTiuCorrect) elTiuCorrect.textContent = tiuCorrect;
+    if (elTiuWrong) elTiuWrong.textContent = tiuWrong;
+    if (elTkpTop) elTkpTop.textContent = tkpTop;
+    if (elTkpAvg) elTkpAvg.textContent = `${tkpAvg} / 5.0`;
+
+    document.getElementById('twk-progress-bar').style.width = `${Math.min(100, (twkScore / 150) * 100)}%`;
+    document.getElementById('tiu-progress-bar').style.width = `${Math.min(100, (tiuScore / 175) * 100)}%`;
+    document.getElementById('tkp-progress-bar').style.width = `${Math.min(100, (tkpScore / 225) * 100)}%`;
+
+    const twkPass = twkScore >= 65;
+    const tiuPass = tiuScore >= (userProfile.formasi === 'DISABILITAS' ? 60 : 80);
+    const tkpPass = tkpScore >= 166;
+
+    setSubtestBadge('twk-status-badge', twkPass);
+    setSubtestBadge('tiu-status-badge', tiuPass);
+    setSubtestBadge('tkp-status-badge', tkpPass);
+
+    if (isAllPassed) {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-green-700';
+      badgeEl.innerHTML = '<i class="ph-bold ph-check-circle text-sm"></i> LULUS PASSING GRADE SKD';
+      headEl.textContent = `Selamat, ${userProfile.name}! Anda Memenuhi Syarat.`;
+      subEl.textContent = `Skor kumulatif Anda: ${totalScore} (TWK: ${twkScore}, TIU: ${tiuScore}, TKP: ${tkpScore}). Status: LULUS PASSING GRADE.`;
+    } else {
+      resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-rose-700 via-rose-600 to-orange-700';
+      badgeEl.innerHTML = '<i class="ph-bold ph-x-circle text-sm"></i> BELUM MEMENUHI PASSING GRADE';
+      headEl.textContent = `Hasil Sesi: ${ses.packetName || ses.packetType}`;
+      subEl.textContent = `Skor kumulatif Anda: ${totalScore} (TWK: ${twkScore}, TIU: ${tiuScore}, TKP: ${tkpScore}).`;
+    }
   }
 
   // Tampilkan container review pembahasan
