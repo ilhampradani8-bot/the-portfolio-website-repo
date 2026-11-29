@@ -20,9 +20,12 @@
 /documents/*
   Cache-Control: public, max-age=31536000, immutable
 
-# JavaScript and CSS - 7 days cache with stale-while-revalidate
+# JavaScript, CSS, and Component Partials - cache with stale-while-revalidate
 /js/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/include/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 # JSON Data files - strictly noindex to protect questions from search engines
 /data/*

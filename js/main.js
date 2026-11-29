@@ -190,22 +190,40 @@ async function loadComponent(id, file) {
     const el = document.getElementById(id);
     if (!el) return;
     try {
-        // Strip .html when served over HTTP/HTTPS to prevent Cloudflare Pages 308 clean-URL redirect (Google Search Console error)
+        // Fast Stale-While-Revalidate cache check for instantaneous header/footer paint
+        const cacheKey = `comp_${file}`;
+        let cachedHtml = null;
+        try { cachedHtml = sessionStorage.getItem(cacheKey); } catch (e) {}
+
+        if (cachedHtml && !el.hasChildNodes()) {
+            el.innerHTML = cachedHtml;
+            updateLangUI();
+            if (window.applyTranslations) applyTranslations();
+            if (window.lucide) lucide.createIcons();
+            if (id === 'header-placeholder') {
+                window.setLoadingProgress(15);
+            }
+        }
+
+        // Strip .html when served over HTTP/HTTPS to prevent Cloudflare Pages 308 clean-URL redirect
         let targetFile = file;
         if (targetFile.endsWith('.html') && typeof window !== 'undefined' && window.location && window.location.protocol.startsWith('http')) {
             targetFile = targetFile.replace(/\.html$/, '');
         }
-        let res = await fetch(targetFile, { cache: 'no-cache' });
-        // Fallback to original file if clean URL returns 404 (e.g. static local server)
+        let res = await fetch(targetFile);
         if (!res.ok && targetFile !== file) {
-            res = await fetch(file, { cache: 'no-cache' });
+            res = await fetch(file);
         }
         if (res.ok) {
-            el.innerHTML = await res.text();
-            updateLangUI();
-            await applyTranslations();
-            if (window.lucide) {
-                lucide.createIcons();
+            const html = await res.text();
+            if (html !== cachedHtml) {
+                el.innerHTML = html;
+                try { sessionStorage.setItem(cacheKey, html); } catch (e) {}
+                updateLangUI();
+                await applyTranslations();
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
             }
             if (id === 'header-placeholder') {
                 window.setLoadingProgress(15);

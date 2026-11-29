@@ -1395,10 +1395,17 @@ function runInitApp() {
     try { initClassicScrollSpy(); } catch (e) { console.warn(e); }
     try { initScrollAnimations(); } catch (e) { console.warn(e); }
 
-    // 3. Data Loaders
-    try { loadArtikel(); } catch (e) { console.warn(e); }
-    try { loadPortofolio(); } catch (e) { console.warn(e); }
-    try { loadPenelitian(); } catch (e) { console.warn("Penelitian load error:", e); }
+    // 3. Data Loaders (Scheduled asynchronously so initial page paint & hero parallax are silky smooth)
+    const scheduleDataLoader = (fn, delay = 80) => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(() => { try { fn(); } catch (e) { console.warn(e); } }, { timeout: 2000 });
+        } else {
+            setTimeout(() => { try { fn(); } catch (e) { console.warn(e); } }, delay);
+        }
+    };
+    scheduleDataLoader(loadArtikel, 60);
+    scheduleDataLoader(loadPortofolio, 100);
+    scheduleDataLoader(loadPenelitian, 140);
 
     // 4. Journal Scroll Navigation
     try {
