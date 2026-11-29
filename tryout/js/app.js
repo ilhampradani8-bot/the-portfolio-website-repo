@@ -1149,6 +1149,40 @@ function selectQuestionsForCategory(category, requiredCount, options = {}) {
   return selected;
 }
 
+
+function selectBalancedTIUQuestions(requiredCount, options = {}) {
+  if (!bankData || !bankData.questions) return [];
+
+  if (options.subtype && options.subtype !== 'ALL') {
+    return selectQuestionsForCategory('TIU', requiredCount, options);
+  }
+
+  // Target proporsional CAT BKN (35 soal): Figural max 4, sisanya berimbang
+  const ratio = requiredCount / 35;
+  const targetFigural = Math.min(4, Math.max(1, Math.round(4 * ratio)));
+  const targetNumerik = Math.max(2, Math.round(11 * ratio));
+  const targetSilogisme = Math.max(2, Math.round(8 * ratio));
+  const targetAnalitis = Math.max(1, Math.round(4 * ratio));
+  const targetVerbal = Math.max(2, requiredCount - (targetFigural + targetNumerik + targetSilogisme + targetAnalitis));
+
+  const figuralQs = selectQuestionsForCategory('TIU', targetFigural, { ...options, subtype: 'drill_figural' });
+  const numerikQs = selectQuestionsForCategory('TIU', targetNumerik, { ...options, subtype: 'drill_numerik' });
+  const silogismeQs = selectQuestionsForCategory('TIU', targetSilogisme, { ...options, subtype: 'drill_silogisme' });
+  const analitisQs = selectQuestionsForCategory('TIU', targetAnalitis, { ...options, subtype: 'drill_analitis' });
+  const verbalQs = selectQuestionsForCategory('TIU', targetVerbal, { ...options, subtype: 'drill_verbal' });
+
+  let combined = [...verbalQs, ...numerikQs, ...silogismeQs, ...analitisQs, ...figuralQs];
+
+  if (combined.length < requiredCount) {
+    const remainingNeeded = requiredCount - combined.length;
+    const fallbackPool = selectQuestionsForCategory('TIU', requiredCount + 10, options);
+    const fillers = fallbackPool.filter(q => !combined.some(c => c.id === q.id)).slice(0, remainingNeeded);
+    combined = [...combined, ...fillers];
+  }
+
+  return combined.slice(0, requiredCount);
+}
+
 // 7. START EXAM / PAKET UJIAN DENGAN PARAMETER KUSTOM & PRE-EXAM LOGIC
 function startExam(packetType, customOptions = {}) {
   if (!bankData || !bankData.questions) {
@@ -1214,7 +1248,7 @@ function startExam(packetType, customOptions = {}) {
       }
 
       const twkQuestions = selectQuestionsForCategory('TWK', twkCount, { remedialOnly, editionMode, includeMastered, subtype });
-      const tiuQuestions = selectQuestionsForCategory('TIU', tiuCount, { remedialOnly, editionMode, includeMastered, subtype });
+      const tiuQuestions = (packetType === 'tiu_only' && subtype !== 'ALL') ? selectQuestionsForCategory('TIU', tiuCount, { remedialOnly, editionMode, includeMastered, subtype }) : selectBalancedTIUQuestions(tiuCount, { remedialOnly, editionMode, includeMastered, subtype });
       const tkpQuestions = selectQuestionsForCategory('TKP', tkpCount, { remedialOnly, editionMode, includeMastered, subtype });
 
       questions = [...twkQuestions, ...tiuQuestions, ...tkpQuestions];
@@ -1946,7 +1980,10 @@ function calculateResultsWithOfficialRules() {
     isAllPassed,
     formasi: userProfile.formasi,
     wrongQuestionIds: wrongQuestionIds,
-    correctQuestionIds: correctQuestionIds
+    correctQuestionIds: correctQuestionIds,
+    questionIds: currentExam.questions.map(q => q.id),
+    answers: { ...currentExam.answers },
+    ragu: { ...currentExam.ragu }
   };
 
   const isPracticeOnly = ['twk_only', 'tiu_only', 'tkp_only'].includes(currentExam.packetType) || currentExam.packetType.startsWith('drill_');
@@ -2904,6 +2941,10 @@ function renderSessionHistory() {
         </div>
 
         <div class="flex items-center gap-2">
+          <button onclick="viewPastSessionResult(${originalIdx})" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 font-bold text-xs border border-blue-200 dark:border-blue-800/60 transition flex items-center gap-1.5 shadow-sm">
+            <i class="ph-bold ph-chart-line-up text-xs"></i>
+            <span>Lihat Hasil</span>
+          </button>
           <button onclick="retestSession('${ses.packetType}')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5 shadow-sm">
             <i class="ph-bold ph-arrows-clockwise text-xs"></i>
             <span>Uji Ulang</span>
@@ -2945,6 +2986,41 @@ function remedialSession(historyIndex) {
   if (wrongCount > 0) {
     setPreExamQCount(Math.min(wrongCount, 110));
   }
+}
+
+
+function viewPastSessionResult(historyIndex) {
+  if (!userProgress.history || !userProgress.history[historyIndex]) return;
+  const ses = userProgress.history[historyIndex];
+
+  let sessionQuestions = [];
+  if (ses.questionIds && Array.isArray(ses.questionIds) && bankData && bankData.questions) {
+    const qMap = new Map(bankData.questions.map(q => [q.id, q]));
+    sessionQuestions = ses.questionIds.map(id => qMap.get(id)).filter(Boolean);
+  }
+
+  if (sessionQuestions.length === 0 && bankData && bankData.questions) {
+    sessionQuestions = bankData.questions.slice(0, ses.totalQuestions || 110);
+  }
+
+  currentExam = {
+    packetType: ses.packetType,
+    customOptions: {},
+    questions: sessionQuestions,
+    currentIndex: 0,
+    answers: ses.answers || {},
+    ragu: ses.ragu || {},
+    isUntimed: !!ses.isUntimed,
+    durationSeconds: (ses.durationMinutes === 'Waktu Bebas' ? 0 : (ses.durationMinutes || 100)) * 60,
+    secondsLeft: 0,
+    timerInterval: null,
+    isFinished: true,
+    isPaused: false,
+    startTime: new Date(ses.date).getTime()
+  };
+
+  calculateResultsWithOfficialRules();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function deleteSession(index) {
