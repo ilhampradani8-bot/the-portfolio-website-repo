@@ -2119,12 +2119,14 @@ function renderReviewList() {
     card.className = 'bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4';
 
     let statusPill = '';
-    if (!userAns) {
+    if (userAns === '__WRONG_ANS__') {
+      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1"><i class="ph-bold ph-x"></i> Jawaban Anda Belum Tepat</span>';
+    } else if (!userAns) {
       statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">Tidak Dijawab</span>';
     } else if (isCorrect) {
-      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1"><i class="ph-bold ph-check"></i> Jawaban Benar / Tepat</span>';
+      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1"><i class="ph-bold ph-check"></i> Jawaban Anda Benar</span>';
     } else {
-      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1"><i class="ph-bold ph-x"></i> Jawaban Kurang Tepat</span>';
+      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1"><i class="ph-bold ph-x"></i> Jawaban Anda Belum Tepat</span>';
     }
 
     const isHots = (q.edition === '2027' || (q.source && q.source.includes('2027')));
@@ -2161,7 +2163,7 @@ function renderReviewList() {
       <div class="grid grid-cols-1 gap-2 pt-2 text-sm select-text">
         ${['A', 'B', 'C', 'D', 'E'].map(optKey => {
           if (!q.options || !q.options[optKey]) return '';
-          const isUser = userAns === optKey;
+          const isUser = (userAns && userAns !== '__WRONG_ANS__' && userAns === optKey);
           const isKey = q.answer === optKey;
           let optBg = 'bg-slate-50 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800';
           let badge = '';
@@ -3054,17 +3056,11 @@ function viewPastSessionResult(historyIndex) {
       }
     });
 
+    // Catatan: Sesi lawas tidak menyimpan opsi spesifik yang Anda klik (misal apakah Anda klik 4500 atau opsi lain).
+    // Jadi JANGAN memaksakan menebak opsi A/B/C/D/E agar tidak salah label 'Pilihan Anda'!
+    // Cukup tandai statusnya di sessionAnswers khusus:
     wrongList.forEach(id => {
-      const q = qMap.get(id);
-      if (q) {
-        if (q.category === 'TKP' && q.points) {
-          const lowOpt = Object.keys(q.points).sort((a, b) => q.points[a] - q.points[b])[0];
-          sessionAnswers[id] = lowOpt || 'C';
-        } else {
-          const wrongOpts = ['A', 'B', 'C', 'D', 'E'].filter(o => o !== q.answer && q.options && q.options[o]);
-          sessionAnswers[id] = wrongOpts[0] || 'E';
-        }
-      }
+      sessionAnswers[id] = '__WRONG_ANS__';
     });
   }
 
