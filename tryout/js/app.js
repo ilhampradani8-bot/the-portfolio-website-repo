@@ -1233,6 +1233,10 @@ function selectBalancedTIUQuestions(requiredCount, options = {}) {
 
 // 7. START EXAM / PAKET UJIAN DENGAN PARAMETER KUSTOM & PRE-EXAM LOGIC
 function startExam(packetType, customOptions = {}) {
+  if (currentExam && currentExam.timerInterval) {
+    clearInterval(currentExam.timerInterval);
+    currentExam.timerInterval = null;
+  }
   if (!bankData || !bankData.questions) {
     alert('Bank soal sedang disiapkan, tunggu 2 detik lalu klik kembali.');
     return;
@@ -1330,13 +1334,16 @@ function startExam(packetType, customOptions = {}) {
 
 // 8. TIMER ENGINE (MENDUKUNG WAKTU BEBAS / UNTIMED)
 function startTimer() {
-  if (currentExam.timerInterval) clearInterval(currentExam.timerInterval);
+  if (currentExam.timerInterval) {
+    clearInterval(currentExam.timerInterval);
+    currentExam.timerInterval = null;
+  }
 
   const timerDisplay = document.getElementById('exam-timer');
 
   // MODE WAKTU BEBAS (LATIHAN SANTAI TANPA BATAS WAKTU)
   if (currentExam.isUntimed) {
-    let elapsed = 0;
+    let elapsed = currentExam.secondsLeft || 0;
     const updateUntimed = () => {
       const mins = Math.floor(elapsed / 60);
       const secs = elapsed % 60;
@@ -1347,18 +1354,25 @@ function startTimer() {
     };
 
     updateUntimed();
-    currentExam.timerInterval = setInterval(() => {
+    const untimedId = setInterval(() => {
+      if (currentExam.isFinished) {
+        clearInterval(untimedId);
+        return;
+      }
       if (currentExam.isPaused) return;
       elapsed++;
+      currentExam.secondsLeft = elapsed;
       updateUntimed();
     }, 1000);
+    currentExam.timerInterval = untimedId;
     return;
   }
 
   // MODE HITUNG MUNDUR RESMI CAT BKN
   const updateDisplay = () => {
-    const mins = Math.floor(currentExam.secondsLeft / 60);
-    const secs = currentExam.secondsLeft % 60;
+    const safeSeconds = Math.max(0, currentExam.secondsLeft);
+    const mins = Math.floor(safeSeconds / 60);
+    const secs = safeSeconds % 60;
     const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     if (timerDisplay) timerDisplay.textContent = str;
 
@@ -1370,20 +1384,35 @@ function startTimer() {
   };
 
   updateDisplay();
-  currentExam.timerInterval = setInterval(() => {
+  const timerId = setInterval(() => {
+    if (currentExam.isFinished) {
+      clearInterval(timerId);
+      return;
+    }
     if (currentExam.isPaused) return;
 
     currentExam.secondsLeft--;
     saveSessionToStorage();
 
     if (currentExam.secondsLeft <= 0) {
-      clearInterval(currentExam.timerInterval);
+      // Hentikan interval seketika & pasang flag isFinished SEBELUM alert() agar tidak loop berulang
+      clearInterval(timerId);
+      if (currentExam.timerInterval) {
+        clearInterval(currentExam.timerInterval);
+        currentExam.timerInterval = null;
+      }
+      if (currentExam.isFinished) return;
+      currentExam.isFinished = true;
+      localStorage.removeItem('cat_ongoing_session');
+
       alert('⏰ Waktu Ujian Telah Habis! Sistem akan mengumpulkan lembar jawaban Anda otomatis.');
       finishExam();
+      return;
     } else {
       updateDisplay();
     }
   }, 1000);
+  currentExam.timerInterval = timerId;
 }
 
 // 9. JEDA & KELUAR DARI HALAMAN PENGUJIAN
@@ -2559,9 +2588,12 @@ function checkOngoingSession() {
       } else {
         localStorage.removeItem('cat_ongoing_session');
       }
+    } else {
+      localStorage.removeItem('cat_ongoing_session');
     }
   } catch (e) {
     console.error('Session resume error:', e);
+    localStorage.removeItem('cat_ongoing_session');
   }
 }
 
