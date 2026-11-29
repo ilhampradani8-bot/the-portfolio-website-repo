@@ -2120,11 +2120,11 @@ function renderReviewList() {
 
     let statusPill = '';
     if (userAns === '__WRONG_ANS__') {
-      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1"><i class="ph-bold ph-x"></i> Jawaban Anda Belum Tepat</span>';
+      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1"><i class="ph-bold ph-x"></i> Soal Ini Anda Jawab Salah</span>';
     } else if (!userAns) {
       statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">Tidak Dijawab</span>';
     } else if (isCorrect) {
-      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1"><i class="ph-bold ph-check"></i> Jawaban Anda Benar</span>';
+      statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1"><i class="ph-bold ph-check"></i> Soal Ini Anda Jawab Benar</span>';
     } else {
       statusPill = '<span class="text-xs px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 font-bold flex items-center gap-1"><i class="ph-bold ph-x"></i> Jawaban Anda Belum Tepat</span>';
     }
@@ -2204,6 +2204,13 @@ function renderReviewList() {
           `;
         }).join('')}
       </div>
+
+      ${userAns === '__WRONG_ANS__' ? `
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
+          <i class="ph-bold ph-info text-amber-500 text-sm"></i>
+          <span>Pada sesi historis ini, lembar jawaban Anda tercatat salah pada nomor ini. Kunci jawaban yang benar adalah opsi berlabel hijau di atas.</span>
+        </div>
+      ` : ''}
 
       <div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs text-slate-700 dark:text-slate-300 space-y-1.5 select-text">
         <div class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
