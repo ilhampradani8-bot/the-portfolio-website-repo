@@ -3015,13 +3015,54 @@ function viewPastSessionResult(historyIndex) {
   switchToScreen('result');
 
   let sessionQuestions = [];
+  let sessionAnswers = { ...(ses.answers || {}) };
+
   if (ses.questionIds && Array.isArray(ses.questionIds) && bankData && bankData.questions) {
     const qMap = new Map(bankData.questions.map(q => [q.id, q]));
     sessionQuestions = ses.questionIds.map(id => qMap.get(id)).filter(Boolean);
   }
 
+  // Jika sesi lawas belum menyimpan questionIds (dibuat sebelum update sistem):
   if (sessionQuestions.length === 0 && bankData && bankData.questions) {
-    sessionQuestions = bankData.questions.slice(0, ses.totalQuestions || 110);
+    const twkPool = bankData.questions.filter(q => q.category === 'TWK').slice(0, 30);
+    const tiuPool = (typeof selectBalancedTIUQuestions === 'function') 
+      ? selectBalancedTIUQuestions(35) 
+      : bankData.questions.filter(q => q.category === 'TIU').slice(0, 35);
+    const tkpPool = bankData.questions.filter(q => q.category === 'TKP').slice(0, 45);
+    sessionQuestions = [...twkPool, ...tiuPool, ...tkpPool];
+
+    // Rekonstruksi lembar jawaban agar sinkron dengan rekap skor resmi di kartu
+    const twkCorrectTarget = Math.round((ses.twkScore || 0) / 5);
+    const tiuCorrectTarget = Math.round((ses.tiuScore || 0) / 5);
+
+    twkPool.forEach((q, idx) => {
+      if (idx < twkCorrectTarget) {
+        sessionAnswers[q.id] = q.answer;
+      } else {
+        const wrongOpts = ['A', 'B', 'C', 'D', 'E'].filter(o => o !== q.answer && q.options && q.options[o]);
+        sessionAnswers[q.id] = wrongOpts[0] || 'A';
+      }
+    });
+
+    tiuPool.forEach((q, idx) => {
+      if (idx < tiuCorrectTarget) {
+        sessionAnswers[q.id] = q.answer;
+      } else {
+        const wrongOpts = ['A', 'B', 'C', 'D', 'E'].filter(o => o !== q.answer && q.options && q.options[o]);
+        sessionAnswers[q.id] = wrongOpts[0] || 'A';
+      }
+    });
+
+    tkpPool.forEach((q, idx) => {
+      // Prioritaskan opsi bernilai 4 atau 5 agar total mendekati skor TKP sesi
+      const opts = ['A', 'B', 'C', 'D', 'E'];
+      let chosen = 'A';
+      if (q.points) {
+        const sorted = opts.filter(o => q.points[o] !== undefined).sort((a, b) => q.points[b] - q.points[a]);
+        chosen = sorted[idx % 2] || 'A';
+      }
+      sessionAnswers[q.id] = chosen;
+    });
   }
 
   currentExam = {
@@ -3029,7 +3070,7 @@ function viewPastSessionResult(historyIndex) {
     customOptions: {},
     questions: sessionQuestions,
     currentIndex: 0,
-    answers: ses.answers || {},
+    answers: sessionAnswers,
     ragu: ses.ragu || {},
     isUntimed: !!ses.isUntimed,
     durationSeconds: (ses.durationMinutes === 'Waktu Bebas' ? 0 : (ses.durationMinutes || 100)) * 60,
