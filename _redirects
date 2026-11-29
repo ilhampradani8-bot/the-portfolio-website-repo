@@ -7,10 +7,8 @@
 /dashboard/       /admin-portfolio.html    200
 
 # Buku & E-Book Official Landing Page
-/buku             /buku.html               200
-/buku/            /buku.html               200
-/ebook            /buku.html               200
-/ebook/           /buku.html               200
+/ebook            /buku                    302
+/ebook/           /buku                    302
 
 # Direct Shortlinks to Amazon Kindle (for IG Bio / Story)
 /amazon           https://a.co/d/0hJJ36Rg  302

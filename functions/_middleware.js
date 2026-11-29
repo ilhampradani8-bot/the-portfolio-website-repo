@@ -78,9 +78,9 @@ export async function onRequest(context) {
     return Response.redirect(AMAZON_BOOK_URL, 302);
   }
 
-  // 6. Direct clean URL alias: /buku or /ebook -> /buku.html
-  if (url.pathname === "/buku" || url.pathname === "/buku/" || url.pathname === "/ebook" || url.pathname === "/ebook/") {
-    url.pathname = "/buku.html";
+  // 6. Direct clean URL alias: /ebook -> /buku
+  if (url.pathname === "/ebook" || url.pathname === "/ebook/") {
+    url.pathname = "/buku";
     return context.env.ASSETS.fetch(url);
   }
 
