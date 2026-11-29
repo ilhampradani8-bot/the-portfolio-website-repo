@@ -97,19 +97,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderSessionHistory();
   loadLeaderboard();
 
-  // Listen to hash changes for direct page routing
-  window.addEventListener('hashchange', handleHashNavigation);
-  handleHashNavigation();
+  // Listen to popstate and route navigation without #
+  window.addEventListener('popstate', handleCleanRouteNavigation);
+  window.addEventListener('hashchange', handleCleanRouteNavigation);
+  handleCleanRouteNavigation();
 });
 
-function handleHashNavigation() {
-  let cleanRoute = window.location.hash.replace(/^[#/]+/, '').toLowerCase();
-  if (!cleanRoute) {
-    const parts = window.location.pathname.split('/').filter(Boolean);
-    const lastPart = parts[parts.length - 1] || '';
-    if (['simulasi', 'peringkat', 'riwayat', 'analitik', 'pengaturan'].includes(lastPart)) {
-      cleanRoute = lastPart;
-    }
+function handleCleanRouteNavigation() {
+  let cleanRoute = '';
+
+  // 1. Cek dari pathname (contoh: /riwayat atau /tryout/riwayat)
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const lastPart = (pathParts[pathParts.length - 1] || '').toLowerCase();
+  if (['simulasi', 'peringkat', 'riwayat', 'analitik', 'pengaturan', 'konfirmasi'].includes(lastPart)) {
+    cleanRoute = lastPart;
+  }
+
+  // 2. Fallback jika masih ada hash lawas di bookmark
+  if (!cleanRoute && window.location.hash) {
+    cleanRoute = window.location.hash.replace(/^[#/]+/, '').toLowerCase();
   }
 
   if (cleanRoute === 'konfirmasi') {
@@ -190,7 +196,11 @@ function switchView(viewName) {
 
   // Update URL hash without jumping
   if (window.location.hash.replace('#', '') !== viewName) {
-    try { history.replaceState(null, '', `#${viewName}`); } catch (e) {}
+    try {
+    const isSubdomain = window.location.hostname.startsWith('tryout.');
+    const newPath = isSubdomain ? `/${viewName}` : `/tryout/${viewName}`;
+    history.replaceState(null, '', newPath);
+  } catch (e) {}
   }
 
   // Trigger data reload if entering dynamic views
@@ -2415,7 +2425,10 @@ function switchToScreen(screenName) {
     if (navTabs) navTabs.classList.remove('hidden');
     if (btnMobileMenu) btnMobileMenu.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.replaceState(null, '', '#konfirmasi');
+    try {
+      const isSubdomain = window.location.hostname.startsWith('tryout.');
+      history.replaceState(null, '', isSubdomain ? '/konfirmasi' : '/tryout/konfirmasi');
+    } catch (e) {}
   } else if (screenName === 'exam') {
     exam.classList.remove('hidden');
     headerStatus.classList.remove('hidden');
@@ -2756,7 +2769,10 @@ function openPreExamModal(packetType) {
 
 function closePreExamModal() {
   switchToScreen('lobby');
-  history.replaceState(null, '', '#simulasi');
+  try {
+    const isSubdomain = window.location.hostname.startsWith('tryout.');
+    history.replaceState(null, '', isSubdomain ? '/simulasi' : '/tryout/simulasi');
+  } catch (e) {}
 }
 
 function toggleUntimedMode(checkbox) {

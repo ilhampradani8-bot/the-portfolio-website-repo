@@ -20,6 +20,13 @@ export async function onRequest(context) {
       url.pathname = "/tryout/index.html";
       return context.env.ASSETS.fetch(url);
     }
+    // Clean URLs for tabs without #
+    const cleanTabs = ["/simulasi", "/peringkat", "/riwayat", "/analitik", "/pengaturan", "/konfirmasi", "/hasil"];
+    if (cleanTabs.includes(url.pathname) || cleanTabs.some(t => url.pathname === t + "/")) {
+      url.pathname = "/tryout/index.html";
+      return context.env.ASSETS.fetch(url);
+    }
+
     // If relative assets accessed from root on tryout subdomain
     if (!url.pathname.startsWith("/tryout/")) {
       url.pathname = "/tryout" + url.pathname;
