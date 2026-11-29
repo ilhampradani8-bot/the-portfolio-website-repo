@@ -235,7 +235,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-light);
             color: #2d3748;
-            scroll-behavior: smooth;
+            scroll-behavior: auto !important;
         }
 
         .mono {
@@ -291,6 +291,7 @@
         html.lenis,
         html.lenis body {
             height: auto;
+            scroll-behavior: auto !important;
         }
 
         .lenis.lenis-smooth {
@@ -307,6 +308,13 @@
 
         .lenis.lenis-smooth iframe {
             pointer-events: none;
+        }
+
+        /* Hardware GPU Acceleration for 3D Parallax & Motion Layers */
+        .cloud1, .cloud2, .cloud3, .hero-person, .parallax-text-initial {
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
         }
 
         /* Mode Standar / Classic Flow (Tanpa Parallax & Tanpa Tumpukan Sticky) */
@@ -4802,8 +4810,8 @@
     <!-- SCRIPTS -->
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="js/main.js?v=20261125_header_footer_fix_v2"></script>
-    <script src="js/index.js?v=20261125_header_footer_fix_v2"></script>
+    <script src="js/main.js?v=20261129_perf_60fps_v1"></script>
+    <script src="js/index.js?v=20261129_perf_60fps_v1"></script>
 
         <!-- Inline Immediate Fallback Helpers for Product & Services Deck -->
     <script>
@@ -4898,13 +4906,11 @@
                 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
                 gsap.config({ force3D: true });
 
-                // Connect GSAP ScrollTrigger to Lenis if active
-                if (window.lenis) {
+                // Connect GSAP ScrollTrigger to Lenis cleanly (Unified Single Ticker, Zero RAF conflict)
+                if (window.lenis && typeof window.attachLenisToGsap === 'function') {
+                    window.attachLenisToGsap(gsap, ScrollTrigger);
+                } else if (window.lenis) {
                     window.lenis.on('scroll', ScrollTrigger.update);
-                    gsap.ticker.add((time) => {
-                        window.lenis.raf(time * 1000);
-                    });
-                    gsap.ticker.lagSmoothing(0);
                 }
 
                 const mm = gsap.matchMedia();
@@ -4934,7 +4940,7 @@
                             trigger: '.parallax-wrapper',
                             start: 'top top',
                             end: 'bottom top',
-                            scrub: 0.5,
+                            scrub: true,
                             pin: false,
                             pinSpacing: false
                         }

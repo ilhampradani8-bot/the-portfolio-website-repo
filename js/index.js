@@ -608,11 +608,30 @@ function initClassicScrollSpy() {
 
     let isScrolledPast60 = false;
     let scrollTicking = false;
+    let lastActiveSectionId = '';
+
+    // Cache section metrics to eliminate layout thrashing during scroll
+    let sectionMetrics = [];
+    const measureSections = () => {
+        sectionMetrics = [];
+        for (let i = 0; i < sections.length; i++) {
+            const sec = sections[i];
+            sectionMetrics.push({
+                id: sec.getAttribute('id') || '',
+                top: sec.offsetTop,
+                height: sec.offsetHeight,
+                index: i
+            });
+        }
+    };
+    measureSections();
+    window.addEventListener('resize', measureSections, { passive: true });
+    window.addEventListener('load', measureSections, { passive: true });
 
     const onScroll = () => {
         const scrollTop = window.scrollY || window.pageYOffset;
 
-        // Navbar glass shadow elevation (handled by #top-navbar-glass-bg)
+        // Navbar glass shadow elevation
         if (navbar) {
             const isScrolled = scrollTop >= 60;
             if (isScrolled !== isScrolledPast60) {
@@ -620,42 +639,42 @@ function initClassicScrollSpy() {
             }
         }
 
-        // Section Spy
+        // Section Spy (Read from cached metrics - 0 DOM reflow)
         const scrollPosition = scrollTop + 160;
         let currentSectionId = '';
-        for (let i = 0; i < sections.length; i++) {
-            const sec = sections[i];
-            const top = sec.offsetTop;
-            const height = sec.offsetHeight;
-            if (scrollPosition >= top && scrollPosition < top + height) {
-                currentSectionId = sec.getAttribute('id') || '';
+        let activeIdx = 0;
+        for (let i = 0; i < sectionMetrics.length; i++) {
+            const sec = sectionMetrics[i];
+            if (scrollPosition >= sec.top && scrollPosition < sec.top + sec.height) {
+                currentSectionId = sec.id;
+                activeIdx = sec.index;
                 break;
             }
         }
 
-        if (currentSectionId) {
+        // Only mutate DOM when active section genuinely changes
+        if (currentSectionId && currentSectionId !== lastActiveSectionId) {
+            lastActiveSectionId = currentSectionId;
+
+            if (typeof window.updateActiveDotByIndex === 'function') {
+                window.updateActiveDotByIndex(activeIdx);
+            }
+
             if (mainTrigger) {
-                const isMainActive = ['services', 'partnership', 'teacher', 'portofolio', 'reviews', 'daftar-jurnal', 'awards'].includes(currentSectionId);
-                if (isMainActive) {
-                    mainTrigger.classList.add('text-blue-600', 'font-black');
-                } else {
-                    mainTrigger.classList.remove('text-blue-600', 'font-black');
-                }
+                const isMainActive = ['services', 'partnership', 'teacher', 'portofolio', 'reviews', 'daftar-jurnal', 'buku', 'awards'].includes(currentSectionId);
+                mainTrigger.classList.toggle('text-blue-600', isMainActive);
+                mainTrigger.classList.toggle('font-black', isMainActive);
             }
             if (contactTrigger) {
-                if (currentSectionId === 'contact') {
-                    contactTrigger.classList.add('text-blue-600', 'font-black');
-                } else {
-                    contactTrigger.classList.remove('text-blue-600', 'font-black');
-                }
+                const isContactActive = currentSectionId === 'contact';
+                contactTrigger.classList.toggle('text-blue-600', isContactActive);
+                contactTrigger.classList.toggle('font-black', isContactActive);
             }
             navLinks.forEach(link => {
                 const secId = link.getAttribute('data-section');
-                if (secId === currentSectionId) {
-                    link.classList.add('text-blue-600', 'font-extrabold');
-                } else {
-                    link.classList.remove('text-blue-600', 'font-extrabold');
-                }
+                const isActive = secId === currentSectionId;
+                link.classList.toggle('text-blue-600', isActive);
+                link.classList.toggle('font-extrabold', isActive);
             });
         }
 
@@ -1064,19 +1083,25 @@ function initSideCarousel() {
         };
     });
 
-    // Touch Swipe handling on carousel
+    // Touch Swipe handling on carousel (Horizontal gestures only, leaving vertical scroll 100% natural)
+    let touchStartX = 0;
+    let touchEndX = 0;
     let touchStartY = 0;
     let touchEndY = 0;
 
     if (container) {
         container.ontouchstart = (e) => {
+            touchStartX = e.changedTouches[0].screenX;
             touchStartY = e.changedTouches[0].screenY;
         };
         container.ontouchend = (e) => {
+            touchEndX = e.changedTouches[0].screenX;
             touchEndY = e.changedTouches[0].screenY;
-            const diff = touchStartY - touchEndY;
-            if (Math.abs(diff) > 40) {
-                if (diff > 0) {
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+            // Only trigger carousel change if horizontal gesture is dominant over vertical scroll
+            if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+                if (diffX > 0) {
                     updateCarousel(currentCarouselIndex + 1);
                 } else {
                     updateCarousel(currentCarouselIndex - 1);
@@ -1084,23 +1109,8 @@ function initSideCarousel() {
             }
         };
 
-        // Mouse wheel over carousel container
-        let wheelTimeout = null;
-        container.onwheel = (e) => {
-            if (Math.abs(e.deltaY) > 20) {
-                e.preventDefault();
-                if (!wheelTimeout && !isCarouselAnimating) {
-                    if (e.deltaY > 0) {
-                        updateCarousel(currentCarouselIndex + 1);
-                    } else {
-                        updateCarousel(currentCarouselIndex - 1);
-                    }
-                    wheelTimeout = setTimeout(() => {
-                        wheelTimeout = null;
-                    }, 500);
-                }
-            }
-        };
+        // Do NOT trap mouse wheel vertically so page scrolling is never frozen or delayed
+        container.onwheel = null;
     }
 
     // Direct initial update without lock
