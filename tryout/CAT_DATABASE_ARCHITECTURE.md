@@ -1,10 +1,11 @@
-# 🛡️ DOKUMENTASI ARSITEKTUR DATABASE & SISTEM RIWAYAT CAT CPNS 2027
+# 🛡️ DOKUMENTASI ARSITEKTUR DATABASE & LOGIKA SISTEM CAT CPNS 2027
 
-> **DOKUMEN INTEGRITAS SISTEM & KEAMANAN DATA**  
-> *Tanggal Pencatatan*: 29 November 2026  
+> **DOKUMEN INTEGRITAS SISTEM, LOGIKA EVALUASI & KEAMANAN DATA**  
+> *Pembaruan Terakhir*: 29 November 2026  
 > *Sistem*: Simulasi Mandiri CAT CPNS 2027 (Standar BKN)  
 > *URL Produksi*: https://tryout.ilhampradani.me/  
-> *Database Backend*: Cloudflare D1 SQL Serverless  
+> *Database Backend*: Cloudflare D1 SQL Serverless (`4287e278-9c81-4854-8c34-0227cd404964`)  
+> *Pages Functions*: `/functions/api/cpns.js` & `/functions/_middleware.js`  
 
 ---
 
@@ -16,7 +17,7 @@
      - TIU: 590 butir (Edisi 2027: 62 butir, Edisi Klasik: 528 butir)
      - TKP: 762 butir
    - **LARANGAN KERAS**: Tidak boleh ada agent AI, skrip, atau proses yang mengubah, menghapus, atau menimpa dataset bank soal ini tanpa persetujuan eksplisit dari pemilik sistem (User).
-   - Seluruh perubahan penyeimbangan soal (seperti figural maksimal 4 soal) **WAJIB** dilakukan hanya di logika aplikasi peramban (`app.js`), bukan mengubah isi file JSON database.
+   - Seluruh perubahan penyeimbangan soal (seperti figural maksimal 4 soal seimbang dengan numerik, silogisme, analitis, verbal) **WAJIB** dilakukan hanya di logika aplikasi peramban (`app.js` -> `selectBalancedTIUQuestions`), bukan mengubah isi file JSON database.
 
 ---
 
@@ -28,79 +29,106 @@ Tabel utama di Cloudflare D1 (`4287e278-9c81-4854-8c34-0227cd404964`):
   - `seen_questions` (TEXT JSON): Array ID soal yang pernah dilihat/dikerjakan.
   - `mastered_questions` (TEXT JSON): Array ID soal yang sudah dijawab benar.
   - `wrong_questions` (TEXT JSON): Array ID soal yang dijawab salah (untuk mode remedial).
-  - `history` (TEXT JSON): Array rekaman setiap sesi ujian yang diselesaikan.
-  - `settings` (TEXT JSON): Konfigurasi preferensi ujian pengguna.
+  - `history` (TEXT JSON): Array rekaman setiap sesi ujian yang diselesaikan (tersimpan permanen dengan jawaban lengkap, waktu, dan ID soal).
+  - `settings` (TEXT JSON): Konfigurasi preferensi ujian, nama lengkap peserta (`name`, `displayName`), instansi, avatar, dan privasi peringkat.
   - `updated_at` (DATETIME): Timestamp update terakhir.
 
 ---
 
 ## 3. Struktur Rekaman Sesi Riwayat (Session Record Contract)
 
-Setiap sesi ujian yang disimpan ke database D1 dan `localStorage` memiliki kontrak struktur data lengkap sebagai berikut:
+Setiap sesi ujian yang disimpan ke database D1 dan `localStorage` memiliki kontrak struktur data lengkap untuk keperluan evaluasi mendalam:
 
 ```json
 {
-  "id": "ses_1732870445295",
-  "date": "2026-11-29T08:54:05.295Z",
-  "packetType": "full_simulation",
-  "packetName": "Simulasi Lengkap SKD CAT (Standar BKN)",
-  "totalQuestions": 87,
-  "durationMinutes": 100,
-  "isUntimed": false,
-  "totalScore": 262,
-  "twkScore": 50,
-  "tiuScore": 25,
-  "tkpScore": 187,
-  "isAllPassed": false,
+  "id": "ses_1795954164899",
+  "date": "2026-11-29T12:09:24.899Z",
+  "packetType": "twk_only",
+  "packetName": "Tryout Khusus TWK",
+  "totalQuestions": 15,
+  "durationMinutes": "Waktu Bebas",
+  "isUntimed": true,
+  "totalScore": 45,
+  "twkScore": 45,
+  "tiuScore": 0,
+  "tkpScore": 0,
+  "isAllPassed": true,
+  "isPractice": true,
   "formasi": "UMUM",
   "wrongQuestionIds": [
-    "twk-try-out-1-24", "twk-try-out-2-23", "tiu-try-out-1-29", "tkp-try-out-1-27", "..."
+    "twk-try-out-1-22", "twk-try-out-2-4", "twk-try-out-2-7"
   ],
   "correctQuestionIds": [
-    "twk-try-out-2-11", "tiu-try-out-1-28", "tkp-try-out-1-4", "..."
+    "twk-try-out-2-30", "twk-try-out-1-11", "twk-try-out-2-1"
   ],
   "questionIds": [
-    "twk-try-out-1-24", "..."
+    "twk-try-out-2-30", "twk-try-out-1-11", "twk-try-out-2-1", "..."
   ],
   "answers": {
-    "twk-try-out-1-24": "B",
-    "tiu-try-out-1-29": "C"
+    "twk-try-out-2-30": "B",
+    "twk-try-out-1-22": "B"
   },
-  "ragu": {}
+  "ragu": {},
+  "timeSpent": {
+    "twk-try-out-2-30": 45,
+    "twk-try-out-1-22": 32
+  }
 }
 ```
 
----
-
-## 4. Mekanisme Rekonstruksi Pembahasan Riwayat (`viewPastSessionResult`)
-
-1. **Mode Sesi Baru (Sesi dengan `questionIds` & `answers`)**:
-   - Sistem memetakan langsung `questionIds` ke database soal (`qMap.get(id)`).
-   - Urutan nomor 1 sampai N, jawaban peserta, dan status benar/salah 100% identik dengan apa yang dikerjakan saat ujian berlangsung.
-2. **Mode Sesi Lawas (Sesi hanya dengan `wrongQuestionIds` & `correctQuestionIds`)**:
-   - Sistem menggabungkan seluruh ID asli dari `correctQuestionIds` dan `wrongQuestionIds`.
-   - Mengelompokkan dan mengurutkan secara teratur:
-     - Nomor 1 s/d 30: **TWK**
-     - Nomor 31 s/d 42 (atau 65): **TIU**
-     - Nomor 43 s/d 87 (atau 110): **TKP**
-   - Menandai secara presisi mana butir yang Benar (hijau) dan mana butir yang Salah (merah) sesuai rekaman resmi database D1.
-   - Mengunci skor kumulatif (Total, TWK, TIU, TKP) agar selalu akurat dengan nilai yang tercetak pada sertifikat/rapor.
-3. **Pencegahan Kebocoran Sesi Baru (`saveSession = false`)**:
-   - Saat melihat pembahasan dari menu riwayat, sistem mengirimkan sinyal `calculateResultsWithOfficialRules(false)` agar **TIDAK membuat sesi skor 0 baru** di riwayat.
+> **Catatan Permanensi Data**: Seluruh data evaluasi (kunci jawaban peserta `answers`, daftar ID soal `questionIds`, rekam waktu per butir `timeSpent`) **tersimpan 100% permanen** di Cloudflare D1 dan tidak hilang saat berpindah sesi atau menutup peramban.
 
 ---
 
-## 5. Ringkasan Kasus Sesi Skor 262 (Audit Bukti Database)
+## 4. Logika Perbedaan Tampilan: Latihan Mandiri / Drill vs Simulasi Lengkap CAT BKN
 
-- **Akun**: `algojodua2@gmail.com`
-- **Total Skor**: 262 (TWK: 50, TIU: 25, TKP: 187)
-- **Komposisi Soal Asli di D1**:
-  - TWK: 30 Soal (10 Benar $\times$ 5 = 50, 20 Salah)
-  - TIU: 12 Soal (5 Benar $\times$ 5 = 25, 7 Salah)
-  - TKP: 45 Soal (33 Opsi Poin Tinggi $\rightarrow$ 187)
-  - Total Butir: **87 Soal Asli**.
-- **Status Pembahasan Saat Ini**:
-  - Seluruh 87 soal asli ini sudah terhubung ke lembar pembahasan dengan kunci jawaban, penjelasan resmi, dan status benar/salah yang presisi.
+Untuk mencegah salah vonis "Belum Memenuhi Passing Grade" pada latihan parsial/subtes:
+
+| Aspek | Simulasi Lengkap CAT (110 Soal) | Latihan Soal Biasa / Mode Drill |
+| :--- | :--- | :--- |
+| **Status Badge** | `LULUS PASSING GRADE SKD` / `BELUM MEMENUHI` | `<i class="ph-bold ph-book-open"></i> LATIHAN TERARAH SELESAI` |
+| **Warna Banner** | Hijau (Lolos) / Merah Kontras (Belum) | Gradien Biru-Indigo Modern & Positif |
+| **Pesan / Headline** | Ambang Batas Minimal PermenPAN-RB | `Kerja Bagus, [Nama]!` / `Latihan Selesai` *(Apresiasi capaian belajar)* |
+| **Penyebut Skor** | `dari Skor Maksimal 550` | `dari Skor Maksimal [X] (Akurasi [Y]%)` *(contoh: 15 soal TWK = Skor 45/75, Akurasi 60%)* |
+| **Kartu Subtes** | Wajib menampilkan 3 kartu (TWK, TIU, TKP) | **Hanya menampilkan subtes yang dikerjakan**. Kartu subtes yang tidak diuji disembunyikan otomatis |
+| **Label Kartu Subtes** | `Passing Grade Minimal: 65 / 80 / 166` | Menampilkan **Tingkat Akurasi** & **Rasio Soal Benar/Total** |
+| **Histori & Riwayat** | Dihitung lolos/gagal passing grade BKN | Ditandai sebagai `LATIHAN SELESAI` *(tidak merusak filter atau dianggap gagal)* |
 
 ---
-*Dokumen ini wajib dijadikan acuan oleh seluruh agen yang memelihara proyek CPNS CAT agar sistem tetap stabil, aman, dan data peserta tidak pernah hilang.*
+
+## 5. Logika Nama Peserta Realtime di Papan Peringkat (Anti-Stale & Anti-Kebocoran)
+
+1. **Privasi Email Mutlak**:
+   - API Backend (`functions/api/cpns.js`) menyensor semua email yang mengandung `@` (contoh: `algojodua2@gmail.com` menjadi `alg***2`).
+   - Tidak ada email mentah yang diekspos ke publik atau payload JSON leaderboard.
+2. **Realtime Nama Peserta**:
+   - Jika pengguna mengubah nama peserta di menu **Pengaturan / Profil** (misalnya dari nama default atau nama lama menjadi nama lengkap asli):
+     - Logika `saveProfileModal()` langsung memperbarui objek `userProfile.name` dan `userProfile.displayName`.
+     - Logika `renderLeaderboard()` langsung memeriksa baris aktif `isCurrent` dan memprioritaskan `userProfile.name` secara **REALTIME** di tabel peringkat dengan badge `[Anda]`.
+     - Data segera dikirim ke Cloudflare D1 via `POST /api/cpns?action=sync_progress` ke kolom `settings` sehingga tersimpan permanen di cloud.
+   - Mode Anonim: Pengguna dapat mencentang "Sembunyikan Profil di Papan Peringkat" agar tampil sebagai *"Peserta Anonim (Disamarkan)"*.
+
+---
+
+## 6. Fitur Evaluasi Pembahasan Komparatif (Dual-View Badges & Time Tracker)
+
+1. **Dual Comparison Badges**:
+   - Pada lembar pembahasan (`renderReviewList`), setiap butir menampilkan dua badge pembanding yang jelas:
+     - Badge **`[Pilihan Anda: Opsi X]`**: Berwarna Merah (jika salah) atau Biru (jika benar).
+     - Badge **`[Kunci Benar: Opsi Y]`**: Berwarna Hijau Terang.
+   - Memudahkan peserta melihat langsung letak kekeliruan dibanding jawaban yang semestinya.
+2. **Pelacak Waktu Pengerjaan per Soal (`timeSpent`)**:
+   - Menghitung durasi detik yang dihabiskan peserta pada tiap butir soal secara presisi.
+   - Ditampilkan dengan badge `[⏱️ X dtk]` pada review sesi aktif, atau `[🕒 Sesi HH:MM WIB]` pada peninjauan riwayat masa lampau.
+
+---
+
+## 7. Clean URL Routing (Tanpa `#`) via Cloudflare Pages Middleware
+
+- Routing modern tanpa hash fragment dikelola oleh `functions/_middleware.js`:
+  - Path: `/simulasi`, `/peringkat`, `/riwayat`, `/analitik`, `/pengaturan`, `/konfirmasi`, `/hasil`
+  - Seluruh path tersebut dialihkan ke `/tryout/index.html` dengan status internal 200 tanpa reload halaman, sementara API `/api/*` langsung diteruskan ke Cloudflare Pages Functions.
+
+---
+
+*Dokumen ini adalah kontrak resmi arsitektur aplikasi CAT CPNS 2027. Setiap AI Agent wajib membaca dan mematuhi dokumen ini untuk menjaga integritas data dan kestabilan sistem.*

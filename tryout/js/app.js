@@ -574,6 +574,7 @@ function saveProfileModal() {
   const inputName = document.getElementById('modal-input-name');
   if (inputName && inputName.value.trim()) {
     userProfile.name = inputName.value.trim();
+    userProfile.displayName = userProfile.name;
   }
 
   const inputInstansi = document.getElementById('modal-input-instansi');
@@ -594,8 +595,25 @@ function saveProfileModal() {
   localStorage.setItem('cat_user_profile', JSON.stringify(userProfile));
   updateProfileHeader();
   closeProfileModal();
-  saveProgressToBackend();
-  loadLeaderboard();
+
+  // Update leaderboardData REALTIME di memori seketika itu juga tanpa menunggu refresh!
+  if (Array.isArray(leaderboardData)) {
+    leaderboardData.forEach(item => {
+      const isMatch = (userProfile.email && (item.user_id === userProfile.email || item.userId === userProfile.email || (item.user_id && item.user_id.startsWith(userProfile.email.substring(0, 3))))) ||
+                      (!userProfile.email && item.name === userProfile.name);
+      if (isMatch) {
+        item.name = userProfile.name;
+        item.instansi = userProfile.instansi || item.instansi;
+        item.isAnonymous = !!userProfile.hideFromLeaderboard;
+      }
+    });
+    renderLeaderboard();
+  }
+
+  // Sinkronisasi permanen ke Cloudflare D1
+  saveProgressToBackend().then(() => {
+    loadLeaderboard();
+  });
 
   alert(`Profil berhasil disimpan!\nNama: ${userProfile.name}\nInstansi: ${userProfile.instansi || '-'}\nPapan Peringkat: ${userProfile.hideFromLeaderboard ? 'Disamarkan (Anonim)' : 'Publik'}\nJalur: ${userProfile.formasi === 'DISABILITAS' ? 'Penyandang Disabilitas (130 Menit + TTS)' : 'Formasi ' + userProfile.formasi}`);
 }
@@ -653,7 +671,10 @@ function handleGoogleCredentialResponse(response) {
     const jwt = response.credential;
     const payload = decodeJwtResponse(jwt);
     if (payload) {
-      userProfile.name = payload.name || userProfile.name;
+      // Pertahankan nama yang sudah diatur oleh pengguna, jangan timpa jika sudah diatur kustom
+      if (!userProfile.name || userProfile.name === 'Calon ASN Hebat' || userProfile.name === 'Calon ASN') {
+        userProfile.name = payload.name || 'Calon ASN';
+      }
       userProfile.email = payload.email || '';
       userProfile.avatar = payload.picture || '';
       userProfile.isGoogleAuth = true;
@@ -2736,6 +2757,17 @@ async function syncUserProgressWithBackend() {
         }
         if (d.settings && Object.keys(d.settings).length > 0) {
           examSettings = { ...examSettings, ...d.settings };
+          if (d.settings.name && (!userProfile.name || userProfile.name === 'Calon ASN' || userProfile.name === 'Calon ASN Hebat')) {
+            userProfile.name = d.settings.name;
+          }
+          if (d.settings.instansi && !userProfile.instansi) {
+            userProfile.instansi = d.settings.instansi;
+          }
+          if (d.settings.hideFromLeaderboard !== undefined) {
+            userProfile.hideFromLeaderboard = !!d.settings.hideFromLeaderboard;
+          }
+          localStorage.setItem('cat_user_profile', JSON.stringify(userProfile));
+          updateProfileHeader();
         }
         if (Array.isArray(d.history) && d.history.length > 0) {
           userProgress.history = d.history;
@@ -3532,12 +3564,21 @@ function renderLeaderboard() {
       rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-700 text-white font-extrabold text-xs shadow-sm ring-1 ring-amber-600">3</span>`;
     }
 
-    const isCurrent = (userProfile.email && user.userId === userProfile.email) ||
+    const isCurrent = (userProfile.email && (user.userId === userProfile.email || user.user_id === userProfile.email || (user.user_id && userProfile.email && (user.user_id === userProfile.email.split('@')[0].substring(0, 3) + '***' + userProfile.email.split('@')[0].slice(-1) || user.user_id.startsWith(userProfile.email.substring(0, 3)))))) ||
                       (!userProfile.email && user.name === userProfile.name);
 
-    let avatarHtml = `<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 flex items-center justify-center font-bold text-xs">${(user.name || 'U').substring(0, 2).toUpperCase()}</div>`;
-    if (user.avatar) {
-      avatarHtml = `<img src="${user.avatar}" alt="Avatar" class="w-8 h-8 rounded-full object-cover">`;
+    // REALTIME PARTICIPANT NAME: Selalu prioritaskan nama aktif peserta saat ini
+    let displayName = isCurrent ? (userProfile.name || user.name) : user.name;
+    if (user.isAnonymous && !isCurrent) {
+      displayName = 'Peserta Anonim (Disamarkan)';
+    } else if (displayName && displayName.includes('@')) {
+      displayName = displayName.split('@')[0].substring(0, 3) + '***';
+    }
+
+    let avatarSrc = isCurrent ? (userProfile.avatar || user.avatar) : user.avatar;
+    let avatarHtml = `<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 flex items-center justify-center font-bold text-xs">${(displayName || 'U').substring(0, 2).toUpperCase()}</div>`;
+    if (avatarSrc) {
+      avatarHtml = `<img src="${avatarSrc}" alt="Avatar" class="w-8 h-8 rounded-full object-cover">`;
     }
 
     const formasiTag = user.formasi === 'DISABILITAS'
@@ -3552,7 +3593,7 @@ function renderLeaderboard() {
             ${avatarHtml}
             <div>
               <div class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <span>${escapeHtml(user.name && user.name.includes('@') ? user.name.split('@')[0].substring(0, 3) + '***' : user.name)}</span>
+                <span>${escapeHtml(displayName)}</span>
                 ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white font-bold">Anda</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-400 flex items-center gap-2">

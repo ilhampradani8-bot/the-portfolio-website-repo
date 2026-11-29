@@ -310,10 +310,6 @@ export async function onRequestGet(context) {
             }
             return namePart.substring(0, 3) + "***" + namePart.charAt(namePart.length - 1);
           }
-          // Jika username mirip email atau terlampau panjang
-          if (str.length > 4 && /\d{2,}$/.test(str)) {
-            return str.substring(0, 3) + "***" + str.slice(-1);
-          }
           return str;
         }
 
