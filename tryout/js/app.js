@@ -65,7 +65,13 @@ function loadLocalSettingsAndProgress() {
       userProgress.seenQuestions = p.seenQuestions || {};
       userProgress.masteredQuestions = p.masteredQuestions || {};
       userProgress.wrongQuestions = p.wrongQuestions || {};
-      userProgress.history = p.history || [];
+      userProgress.history = (p.history || []).filter(h => {
+        // Otomatis bersihkan sesi ghost (skor 0 palsu yang terbuat dari klik review tadi)
+        if (h.totalScore === 0 && (!h.answers || Object.keys(h.answers).length === 0) && (!h.correctQuestionIds || h.correctQuestionIds.length === 0)) {
+          return false;
+        }
+        return true;
+      });
     }
   } catch (err) {
     console.warn('Failed loading local progress:', err);
@@ -1820,7 +1826,7 @@ function finishExam() {
   calculateResultsWithOfficialRules();
 }
 
-function calculateResultsWithOfficialRules() {
+function calculateResultsWithOfficialRules(saveSession = true) {
   let twkScore = 0, twkCorrect = 0, twkWrong = 0;
   let tiuScore = 0, tiuCorrect = 0, tiuWrong = 0;
   let tkpScore = 0, tkpCount = 0, tkpTopChoice = 0;
@@ -1999,7 +2005,12 @@ function calculateResultsWithOfficialRules() {
 
   const isPracticeOnly = ['twk_only', 'tiu_only', 'tkp_only'].includes(currentExam.packetType) || currentExam.packetType.startsWith('drill_');
 
-  if (isPracticeOnly) {
+  const decisionCard = document.getElementById('practice-save-decision-card');
+
+  if (!saveSession) {
+    // Mode Hanya Lihat Riwayat: Jangan buat / simpan sesi baru ke riwayat
+    if (decisionCard) decisionCard.classList.add('hidden');
+  } else if (isPracticeOnly) {
     // Sesi Latihan Mandiri: Beri pilihan simpan atau buang
     pendingPracticeSession = {
       record: sessionRecord,
@@ -2007,14 +2018,10 @@ function calculateResultsWithOfficialRules() {
       correctQuestionIds,
       wrongQuestionIds
     };
-
-    const decisionCard = document.getElementById('practice-save-decision-card');
     if (decisionCard) decisionCard.classList.remove('hidden');
   } else {
-    // Sesi Tryout Resmi (Simulasi CAT, Posttest, Prediksi): Auto-save langsung
-    const decisionCard = document.getElementById('practice-save-decision-card');
+    // Sesi Tryout Resmi Baru: Auto-save langsung
     if (decisionCard) decisionCard.classList.add('hidden');
-
     commitSessionProgress(sessionRecord, currentExam.questions, correctQuestionIds, wrongQuestionIds);
   }
 
@@ -3034,7 +3041,7 @@ function viewPastSessionResult(historyIndex) {
   };
 
   // Jika sesi memiliki answers lengkap, hitung ulang untuk merender review list
-  calculateResultsWithOfficialRules();
+  calculateResultsWithOfficialRules(false);
 
   // OVERRIDE DENGAN SKOR ASLI TERCATAT DARI SESI (Agar 100% akurat untuk sesi baru maupun lawas)
   const totalScore = ses.totalScore !== undefined ? ses.totalScore : 0;
