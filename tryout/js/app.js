@@ -92,7 +92,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupKeyboardNavigation();
   initGoogleAuth();
   await loadBankData();
-  checkOngoingSession();
   updateFormasiUI();
   renderSessionHistory();
   loadLeaderboard();
@@ -101,9 +100,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.addEventListener('popstate', handleCleanRouteNavigation);
   window.addEventListener('hashchange', handleCleanRouteNavigation);
   handleCleanRouteNavigation();
+
+  // Cek resume sesi setelah routing selesai diinisialisasi
+  // Jika peserta klik OK, layar langsung dialihkan dan tetap pada screen-exam
+  checkOngoingSession();
 });
 
 function handleCleanRouteNavigation() {
+  // Jika sedang berada dalam sesi ujian yang aktif, jangan paksa kembali ke lobby
+  if (currentExam && !currentExam.isFinished && currentExam.questions && currentExam.questions.length > 0) {
+    const examScreen = document.getElementById('screen-exam');
+    if (examScreen && !examScreen.classList.contains('hidden')) {
+      return;
+    }
+  }
+
   let cleanRoute = '';
 
   // 1. Cek dari pathname (contoh: /riwayat atau /tryout/riwayat)
@@ -2589,13 +2600,52 @@ function saveSessionToStorage() {
   if (currentExam.isFinished) return;
   const session = {
     packetType: currentExam.packetType,
-    answers: currentExam.answers,
-    ragu: currentExam.ragu,
-    currentIndex: currentExam.currentIndex,
+    customOptions: currentExam.customOptions || {},
+    answers: currentExam.answers || {},
+    ragu: currentExam.ragu || {},
+    timeSpent: currentExam.timeSpent || {},
+    currentIndex: currentExam.currentIndex || 0,
+    isUntimed: !!currentExam.isUntimed,
+    durationSeconds: currentExam.durationSeconds,
     secondsLeft: currentExam.secondsLeft,
-    questionsIds: currentExam.questions.map(q => q.id)
+    questionsIds: currentExam.questions ? currentExam.questions.map(q => q.id) : []
   };
   localStorage.setItem('cat_ongoing_session', JSON.stringify(session));
+}
+
+function resumeOngoingSession(s) {
+  if (!bankData || !bankData.questions) return false;
+  const qMap = new Map(bankData.questions.map(q => [q.id, q]));
+  const questions = (s.questionsIds || []).map(id => qMap.get(id)).filter(Boolean);
+  if (questions.length === 0) {
+    localStorage.removeItem('cat_ongoing_session');
+    return false;
+  }
+
+  currentExam = {
+    packetType: s.packetType || 'full_simulation',
+    customOptions: s.customOptions || {},
+    questions: questions,
+    currentIndex: (s.currentIndex >= 0 && s.currentIndex < questions.length) ? s.currentIndex : 0,
+    answers: s.answers || {},
+    ragu: s.ragu || {},
+    timeSpent: s.timeSpent || {},
+    lastQuestionTimestamp: Date.now(),
+    isUntimed: !!s.isUntimed,
+    durationSeconds: s.durationSeconds || (s.isUntimed ? 0 : 100 * 60),
+    secondsLeft: (s.secondsLeft !== undefined) ? s.secondsLeft : (s.isUntimed ? 0 : 100 * 60),
+    timerInterval: null,
+    isFinished: false,
+    isPaused: false,
+    startTime: Date.now()
+  };
+
+  switchToScreen('exam');
+  renderCurrentQuestion();
+  renderNavigation();
+  startTimer();
+  updateProgressStats();
+  return true;
 }
 
 function checkOngoingSession() {
@@ -2604,14 +2654,15 @@ function checkOngoingSession() {
 
   try {
     const s = JSON.parse(saved);
-    if (s && s.secondsLeft > 0 && s.questionsIds && s.questionsIds.length > 0) {
+    const hasValidQuestions = s && Array.isArray(s.questionsIds) && s.questionsIds.length > 0;
+    const isStillActive = s && (s.isUntimed || s.secondsLeft > 0);
+
+    if (hasValidQuestions && isStillActive) {
       if (confirm('Ditemukan sesi ujian tryout sebelumnya yang dijeda. Apakah Anda ingin melanjutkan pengerjaan?')) {
-        startExam(s.packetType);
-        currentExam.answers = s.answers || {};
-        currentExam.ragu = s.ragu || {};
-        currentExam.currentIndex = s.currentIndex || 0;
-        currentExam.secondsLeft = s.secondsLeft;
-        renderCurrentQuestion();
+        const success = resumeOngoingSession(s);
+        if (success) {
+          return;
+        }
       } else {
         localStorage.removeItem('cat_ongoing_session');
       }
