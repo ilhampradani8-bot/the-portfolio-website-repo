@@ -1304,15 +1304,27 @@ function startExam(packetType, customOptions = {}) {
       let tiuCount = 35;
       let tkpCount = 45;
 
-      if (targetQCount !== 110) {
+      if (packetType === 'tiu_only') {
+        tiuCount = targetQCount || 35;
+        twkCount = 0;
+        tkpCount = 0;
+      } else if (packetType === 'twk_only') {
+        twkCount = targetQCount || 30;
+        tiuCount = 0;
+        tkpCount = 0;
+      } else if (packetType === 'tkp_only') {
+        tkpCount = targetQCount || 45;
+        twkCount = 0;
+        tiuCount = 0;
+      } else if (targetQCount !== 110) {
         twkCount = Math.max(1, Math.round(targetQCount * (30 / 110)));
         tiuCount = Math.max(1, Math.round(targetQCount * (35 / 110)));
         tkpCount = Math.max(1, targetQCount - twkCount - tiuCount);
       }
 
-      const twkQuestions = selectQuestionsForCategory('TWK', twkCount, { remedialOnly, editionMode, includeMastered, subtype });
-      const tiuQuestions = (packetType === 'tiu_only' && subtype !== 'ALL') ? selectQuestionsForCategory('TIU', tiuCount, { remedialOnly, editionMode, includeMastered, subtype }) : selectBalancedTIUQuestions(tiuCount, { remedialOnly, editionMode, includeMastered, subtype });
-      const tkpQuestions = selectQuestionsForCategory('TKP', tkpCount, { remedialOnly, editionMode, includeMastered, subtype });
+      const twkQuestions = (twkCount > 0) ? selectQuestionsForCategory('TWK', twkCount, { remedialOnly, editionMode, includeMastered, subtype }) : [];
+      const tiuQuestions = (tiuCount > 0) ? ((packetType === 'tiu_only' && subtype !== 'ALL') ? selectQuestionsForCategory('TIU', tiuCount, { remedialOnly, editionMode, includeMastered, subtype }) : selectBalancedTIUQuestions(tiuCount, { remedialOnly, editionMode, includeMastered, subtype })) : [];
+      const tkpQuestions = (tkpCount > 0) ? selectQuestionsForCategory('TKP', tkpCount, { remedialOnly, editionMode, includeMastered, subtype }) : [];
 
       questions = [...twkQuestions, ...tiuQuestions, ...tkpQuestions];
     }
@@ -1920,11 +1932,20 @@ function finishExam() {
   } catch (err) {
     console.warn('Record time spent error:', err);
   }
-  if (currentExam.timerInterval) clearInterval(currentExam.timerInterval);
+  if (currentExam.timerInterval) {
+    clearInterval(currentExam.timerInterval);
+    currentExam.timerInterval = null;
+  }
   currentExam.isFinished = true;
   localStorage.removeItem('cat_ongoing_session');
 
-  calculateResultsWithOfficialRules();
+  try {
+    calculateResultsWithOfficialRules();
+  } catch (err) {
+    console.error('Fatal calculation error in finishExam:', err);
+    // Fallback: pastikan layar tetap beralih ke result apapun yang terjadi
+    switchToScreen('result');
+  }
 }
 
 function calculateResultsWithOfficialRules(saveSession = true) {
@@ -2261,17 +2282,9 @@ function calculateResultsWithOfficialRules(saveSession = true) {
   if (!saveSession) {
     // Mode Hanya Lihat Riwayat: Jangan buat / simpan sesi baru ke riwayat
     if (decisionCard) decisionCard.classList.add('hidden');
-  } else if (isPracticeOnly) {
-    // Sesi Latihan Mandiri: Beri pilihan simpan atau buang
-    pendingPracticeSession = {
-      record: sessionRecord,
-      questions: currentExam.questions,
-      correctQuestionIds,
-      wrongQuestionIds
-    };
-    if (decisionCard) decisionCard.classList.remove('hidden');
   } else {
-    // Sesi Tryout Resmi Baru: Auto-save langsung
+    // SEMUA SESI (baik Tryout CAT resmi maupun Latihan Mandiri/TIU) LANGSUNG OTOMATIS TERSIMPAN KE RIWAYAT & MASTERY TRACKING!
+    // Tidak perlu lagi menunggu user menekan tombol terpisah di card decision
     if (decisionCard) decisionCard.classList.add('hidden');
     commitSessionProgress(sessionRecord, currentExam.questions, correctQuestionIds, wrongQuestionIds);
   }
@@ -2279,7 +2292,7 @@ function calculateResultsWithOfficialRules(saveSession = true) {
   switchToScreen('result');
 }
 
-let pendingPracticeSession = null;
+var pendingPracticeSession = null;
 
 function commitSessionProgress(sessionRecord, questions, correctIds, wrongIds) {
   questions.forEach(q => {
