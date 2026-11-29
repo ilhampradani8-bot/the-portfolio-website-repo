@@ -2170,15 +2170,26 @@ function renderReviewList() {
 
           if (q.category === 'TKP') {
             const pt = (q.points && q.points[optKey]) !== undefined ? q.points[optKey] : '-';
-            badge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${pt} Poin</span>`;
-            if (isUser) optBg = 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 font-semibold';
+            let ptBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${pt} Poin</span>`;
+            if (isUser) {
+              optBg = 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 font-semibold text-blue-950 dark:text-blue-200';
+              badge = `<div class="flex items-center gap-1.5"><span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white shadow-xs">Pilihan Anda</span>${ptBadge}</div>`;
+            } else {
+              badge = ptBadge;
+            }
           } else {
-            if (isKey) {
+            if (isKey && isUser) {
+              // Jawaban Benar yang dipilih pengguna
+              optBg = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+              badge = `<div class="flex items-center gap-1.5"><span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white shadow-xs">Pilihan Anda</span><span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-300">Kunci Benar</span></div>`;
+            } else if (isKey) {
+              // Kunci Benar (pengguna tidak memilih ini atau salah)
               optBg = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
               badge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-300">Kunci Benar</span>`;
-            } else if (isUser && !isKey) {
-              optBg = 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 text-rose-900 dark:text-rose-200';
-              badge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-300">Pilihan Anda</span>`;
+            } else if (isUser) {
+              // Jawaban Salah yang dipilih pengguna
+              optBg = 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 text-rose-900 dark:text-rose-200 font-semibold';
+              badge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white shadow-xs">Pilihan Anda</span>`;
             }
           }
 
