@@ -252,43 +252,22 @@ window.setTheme = function(theme) {
     if (theme === 'light') document.body.classList.add('light-theme');
 })();
 
-// Lenis Smooth Scroll Initialization (Unified High-Performance Engine)
+// Lenis Smooth Scroll Initialization
 if (typeof Lenis !== 'undefined') {
     const lenis = new Lenis({
-        duration: 0.9,
+        duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 1.0,
-        touchMultiplier: 1.2,
+        touchMultiplier: 1.5,
     });
     window.lenis = lenis;
 
-    // Single RAF loop that yields when GSAP ticker takes over (prevents dual-RAF jitter)
-    let rafId = null;
     function raf(time) {
-        if (!window.__lenis_ticker_attached) {
-            lenis.raf(time);
-            rafId = requestAnimationFrame(raf);
-        }
+        lenis.raf(time);
+        requestAnimationFrame(raf);
     }
-    rafId = requestAnimationFrame(raf);
-
-    // Global coordinator for GSAP ScrollTrigger
-    window.attachLenisToGsap = function(gsapInstance, scrollTriggerInstance) {
-        if (window.__lenis_ticker_attached || !gsapInstance) return;
-        window.__lenis_ticker_attached = true;
-        if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-        }
-        if (scrollTriggerInstance) {
-            lenis.on('scroll', scrollTriggerInstance.update);
-        }
-        gsapInstance.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
-        gsapInstance.ticker.lagSmoothing(500, 33);
-    };
+    requestAnimationFrame(raf);
 }
 
 // Global Event Delegation for Anchor Navigation & Dropdown Controls
