@@ -3055,6 +3055,29 @@ function viewPastSessionResult(historyIndex) {
   document.getElementById('tiu-score-value').textContent = tiuScore;
   document.getElementById('tkp-score-value').textContent = tkpScore;
 
+  // Hitung Benar / Salah / TKP Rata-rata yang konsisten dengan skor jika sesi lawas tidak ada rekaman mentah
+  const twkCorrect = Math.round(twkScore / 5);
+  const twkWrong = Math.max(0, 30 - twkCorrect);
+  const tiuCorrect = Math.round(tiuScore / 5);
+  const tiuWrong = Math.max(0, 35 - tiuCorrect);
+  const tkpCount = 45;
+  const tkpAvg = tkpScore > 0 ? (tkpScore / tkpCount).toFixed(1) : '0';
+  const tkpTop = Math.max(0, Math.round((tkpScore - 135) / 2)); // Estimasi logis poin 5
+
+  const elTwkCorrect = document.getElementById('twk-correct-count');
+  const elTwkWrong = document.getElementById('twk-wrong-count');
+  const elTiuCorrect = document.getElementById('tiu-correct-count');
+  const elTiuWrong = document.getElementById('tiu-wrong-count');
+  const elTkpTop = document.getElementById('tkp-top-count');
+  const elTkpAvg = document.getElementById('tkp-avg-point');
+
+  if (elTwkCorrect) elTwkCorrect.textContent = twkCorrect;
+  if (elTwkWrong) elTwkWrong.textContent = twkWrong;
+  if (elTiuCorrect) elTiuCorrect.textContent = tiuCorrect;
+  if (elTiuWrong) elTiuWrong.textContent = tiuWrong;
+  if (elTkpTop) elTkpTop.textContent = tkpTop;
+  if (elTkpAvg) elTkpAvg.textContent = `${tkpAvg} / 5.0`;
+
   document.getElementById('twk-progress-bar').style.width = `${Math.min(100, (twkScore / 150) * 100)}%`;
   document.getElementById('tiu-progress-bar').style.width = `${Math.min(100, (tiuScore / 175) * 100)}%`;
   document.getElementById('tkp-progress-bar').style.width = `${Math.min(100, (tkpScore / 225) * 100)}%`;
