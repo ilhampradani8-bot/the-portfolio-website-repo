@@ -297,13 +297,37 @@ export async function onRequestGet(context) {
         if (!best) return;
 
         const isHidden = !!settings.hideFromLeaderboard;
-        let displayName = settings.displayName || settings.name || row.user_id;
-        if (displayName.includes("@")) {
-          displayName = displayName.split("@")[0];
+        let displayName = settings.displayName || settings.name || "";
+
+        // Fungsi penyensor email untuk melindungi privasi pengguna (Anti-Kebocoran Data)
+        function maskNameOrEmail(str) {
+          if (!str) return "Peserta CPNS";
+          if (str.includes("@")) {
+            const parts = str.split("@");
+            const namePart = parts[0];
+            if (namePart.length <= 3) {
+              return namePart.charAt(0) + "***";
+            }
+            return namePart.substring(0, 3) + "***" + namePart.charAt(namePart.length - 1);
+          }
+          // Jika username mirip email atau terlampau panjang
+          if (str.length > 4 && /\d{2,}$/.test(str)) {
+            return str.substring(0, 3) + "***" + str.slice(-1);
+          }
+          return str;
         }
 
+        if (!displayName || displayName === row.user_id) {
+          displayName = maskNameOrEmail(row.user_id);
+        } else if (displayName.includes("@")) {
+          displayName = maskNameOrEmail(displayName);
+        }
+
+        // Samarkan user_id agar email tidak terekspos di response JSON
+        const safeUserId = isHidden ? "anonymous" : maskNameOrEmail(row.user_id);
+
         entries.push({
-          user_id: isHidden ? "anonymous" : row.user_id,
+          user_id: safeUserId,
           name: isHidden ? "Peserta Anonim (Disamarkan)" : displayName,
           avatar: isHidden ? "" : (settings.avatar || ""),
           instansi: settings.instansi || best.formasi || "Formasi Umum",

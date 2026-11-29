@@ -1289,6 +1289,8 @@ function startExam(packetType, customOptions = {}) {
     currentIndex: 0,
     answers: {},
     ragu: {},
+    timeSpent: {},
+    lastQuestionTimestamp: Date.now(),
     isUntimed: isUntimed,
     durationSeconds: isUntimed ? 0 : durationMinutes * 60,
     secondsLeft: isUntimed ? 0 : durationMinutes * 60,
@@ -1829,6 +1831,7 @@ function closeConfirmFinishModal() {
 function finishExam() {
   stopTTS();
   closeConfirmFinishModal();
+  recordQuestionTimeSpent();
   if (currentExam.timerInterval) clearInterval(currentExam.timerInterval);
   currentExam.isFinished = true;
   localStorage.removeItem('cat_ongoing_session');
@@ -2010,7 +2013,8 @@ function calculateResultsWithOfficialRules(saveSession = true) {
     correctQuestionIds: correctQuestionIds,
     questionIds: currentExam.questions.map(q => q.id),
     answers: { ...currentExam.answers },
-    ragu: { ...currentExam.ragu }
+    ragu: { ...currentExam.ragu },
+    timeSpent: { ...(currentExam.timeSpent || {}) }
   };
 
   const isPracticeOnly = ['twk_only', 'tiu_only', 'tkp_only'].includes(currentExam.packetType) || currentExam.packetType.startsWith('drill_');
@@ -2112,6 +2116,7 @@ function renderReviewList() {
   const listContainer = document.getElementById('review-cards-list');
   const filter = document.getElementById('review-filter').value;
   if (!listContainer) return;
+  const sesTime = window.lastReviewedSessionTime || '';
 
   listContainer.innerHTML = '';
 
@@ -2148,6 +2153,15 @@ function renderReviewList() {
           </span>
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${q.category}</span>
           ${hotsBadge}
+          ${(currentExam.timeSpent && currentExam.timeSpent[q.id]) ? `
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 font-semibold flex items-center gap-1">
+              <i class="ph-bold ph-timer text-xs text-sky-500"></i> ${currentExam.timeSpent[q.id]} dtk
+            </span>
+          ` : (sesTime ? `
+            <span class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 font-medium flex items-center gap-1">
+              <i class="ph-bold ph-clock text-xs text-slate-400"></i> Sesi ${sesTime}
+            </span>
+          ` : '')}
         </div>
         <div class="flex items-center gap-2">
           ${statusPill}
@@ -2599,7 +2613,13 @@ async function saveProgressToBackend() {
         mastered_questions: Object.keys(userProgress.masteredQuestions || {}),
         wrong_questions: Object.keys(userProgress.wrongQuestions || {}),
         history: userProgress.history || [],
-        settings: examSettings
+        settings: {
+          ...examSettings,
+          name: userProfile.name || 'Calon ASN',
+          displayName: userProfile.name || 'Calon ASN',
+          instansi: userProfile.instansi || (userProfile.formasi === 'DISABILITAS' ? 'Formasi Disabilitas' : 'Formasi Umum'),
+          avatar: userProfile.avatar || ''
+        }
       })
     });
   } catch (err) {
@@ -3126,6 +3146,8 @@ function viewPastSessionResult(historyIndex) {
 
   // Jika sesi memiliki answers lengkap, hitung ulang untuk merender review list
   calculateResultsWithOfficialRules(false);
+  const sesDateObj = new Date(ses.date);
+  window.lastReviewedSessionTime = !isNaN(sesDateObj.getTime()) ? sesDateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB' : '';
 
   // OVERRIDE DENGAN SKOR ASLI TERCATAT DARI SESI (Agar 100% akurat untuk sesi baru maupun lawas)
   const totalScore = ses.totalScore !== undefined ? ses.totalScore : 0;
@@ -3336,7 +3358,7 @@ function renderLeaderboard() {
             ${avatarHtml}
             <div>
               <div class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <span>${user.name}</span>
+                <span>${escapeHtml(user.name && user.name.includes('@') ? user.name.split('@')[0].substring(0, 3) + '***' : user.name)}</span>
                 ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white font-bold">Anda</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-400 flex items-center gap-2">
