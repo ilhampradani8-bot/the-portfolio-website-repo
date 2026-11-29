@@ -55,6 +55,35 @@ export async function onRequest(context) {
     return context.env.ASSETS.fetch(url);
   }
 
+  // 5. Amazon Book Direct Redirects (Optimized for Instagram Bio / Story without 3rd-party shortener issues)
+  const AMAZON_BOOK_URL = "https://a.co/d/0hJJ36Rg";
+  const directAmzPaths = [
+    "/amazon", "/amazon/",
+    "/amz", "/amz/",
+    "/kindle", "/kindle/",
+    "/buy", "/buy/",
+    "/book", "/book/",
+    "/ig", "/ig/",
+    "/ig/buku", "/ig/buku/",
+    "/buku/buy", "/buku/buy/",
+    "/buku/amazon", "/buku/amazon/"
+  ];
+  if (directAmzPaths.includes(url.pathname.toLowerCase())) {
+    return Response.redirect(AMAZON_BOOK_URL, 302);
+  }
+
+  // If visiting /buku or /ebook with parameter like ?buy=1 or ?go=amazon or ?amz=1
+  if ((url.pathname === "/buku" || url.pathname === "/buku/" || url.pathname === "/ebook" || url.pathname === "/ebook/") &&
+      (url.searchParams.has("buy") || url.searchParams.has("amazon") || url.searchParams.has("go") || url.searchParams.has("amz"))) {
+    return Response.redirect(AMAZON_BOOK_URL, 302);
+  }
+
+  // 6. Direct clean URL alias: /buku or /ebook -> /buku.html
+  if (url.pathname === "/buku" || url.pathname === "/buku/" || url.pathname === "/ebook" || url.pathname === "/ebook/") {
+    url.pathname = "/buku.html";
+    return context.env.ASSETS.fetch(url);
+  }
+
   return context.next();
 }
 

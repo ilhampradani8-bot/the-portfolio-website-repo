@@ -1,6 +1,31 @@
+# Core Clean URLs & Admin
 /tryout           /tryout/index.html       200
 /tryout/          /tryout/index.html       200
 /admin            /admin-portfolio.html    200
 /admin/           /admin-portfolio.html    200
 /dashboard        /admin-portfolio.html    200
 /dashboard/       /admin-portfolio.html    200
+
+# Buku & E-Book Official Landing Page
+/buku             /buku.html               200
+/buku/            /buku.html               200
+/ebook            /buku.html               200
+/ebook/           /buku.html               200
+
+# Direct Shortlinks to Amazon Kindle (for IG Bio / Story)
+/amazon           https://a.co/d/0hJJ36Rg  302
+/amazon/          https://a.co/d/0hJJ36Rg  302
+/amz              https://a.co/d/0hJJ36Rg  302
+/amz/             https://a.co/d/0hJJ36Rg  302
+/kindle           https://a.co/d/0hJJ36Rg  302
+/kindle/          https://a.co/d/0hJJ36Rg  302
+/buy              https://a.co/d/0hJJ36Rg  302
+/buy/             https://a.co/d/0hJJ36Rg  302
+/book             https://a.co/d/0hJJ36Rg  302
+/book/            https://a.co/d/0hJJ36Rg  302
+/ig               https://a.co/d/0hJJ36Rg  302
+/ig/              https://a.co/d/0hJJ36Rg  302
+/ig/buku          https://a.co/d/0hJJ36Rg  302
+/ig/buku/         https://a.co/d/0hJJ36Rg  302
+/buku/buy         https://a.co/d/0hJJ36Rg  302
+/buku/amazon      https://a.co/d/0hJJ36Rg  302
