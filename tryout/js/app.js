@@ -97,15 +97,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function handleHashNavigation() {
-  const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (hash === 'konfirmasi') {
-    openPreExamModal(pendingPreExamPacket || 'full_simulation');
-  } else if (['simulasi', 'peringkat', 'riwayat', 'analitik', 'pengaturan'].includes(hash)) {
-    const confirmScreen = document.getElementById('screen-confirmation');
-    if (confirmScreen && !confirmScreen.classList.contains('hidden')) {
-      switchToScreen('lobby');
+  let cleanRoute = window.location.hash.replace(/^[#/]+/, '').toLowerCase();
+  if (!cleanRoute) {
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const lastPart = parts[parts.length - 1] || '';
+    if (['simulasi', 'peringkat', 'riwayat', 'analitik', 'pengaturan'].includes(lastPart)) {
+      cleanRoute = lastPart;
     }
-    switchView(hash);
+  }
+
+  if (cleanRoute === 'konfirmasi') {
+    openPreExamModal(pendingPreExamPacket || 'full_simulation');
+  } else if (['simulasi', 'peringkat', 'riwayat', 'analitik', 'pengaturan'].includes(cleanRoute)) {
+    switchToScreen('lobby');
+    switchView(cleanRoute);
   }
 }
 
@@ -113,6 +118,12 @@ let activeLobbyView = 'simulasi';
 
 function switchView(viewName) {
   activeLobbyView = viewName;
+
+  // Pastikan layar selalu berpindah ke lobby (bisa diklik dari page hasil / konfirmasi / mana pun)
+  const lobby = document.getElementById('screen-lobby');
+  if (lobby && lobby.classList.contains('hidden')) {
+    switchToScreen('lobby');
+  }
 
   const views = {
     simulasi: document.getElementById('view-simulasi'),
@@ -173,7 +184,7 @@ function switchView(viewName) {
 
   // Update URL hash without jumping
   if (window.location.hash.replace('#', '') !== viewName) {
-    history.replaceState(null, '', `#${viewName}`);
+    try { history.replaceState(null, '', `#${viewName}`); } catch (e) {}
   }
 
   // Trigger data reload if entering dynamic views
@@ -2993,6 +3004,9 @@ function viewPastSessionResult(historyIndex) {
   if (!userProgress.history || !userProgress.history[historyIndex]) return;
   const ses = userProgress.history[historyIndex];
 
+  // Selalu pastikan layar kembali aktif dari result
+  switchToScreen('result');
+
   let sessionQuestions = [];
   if (ses.questionIds && Array.isArray(ses.questionIds) && bankData && bankData.questions) {
     const qMap = new Map(bankData.questions.map(q => [q.id, q]));
@@ -3019,7 +3033,57 @@ function viewPastSessionResult(historyIndex) {
     startTime: new Date(ses.date).getTime()
   };
 
+  // Jika sesi memiliki answers lengkap, hitung ulang untuk merender review list
   calculateResultsWithOfficialRules();
+
+  // OVERRIDE DENGAN SKOR ASLI TERCATAT DARI SESI (Agar 100% akurat untuk sesi baru maupun lawas)
+  const totalScore = ses.totalScore !== undefined ? ses.totalScore : 0;
+  const twkScore = ses.twkScore !== undefined ? ses.twkScore : 0;
+  const tiuScore = ses.tiuScore !== undefined ? ses.tiuScore : 0;
+  const tkpScore = ses.tkpScore !== undefined ? ses.tkpScore : 0;
+  const isAllPassed = !!ses.isAllPassed;
+
+  document.getElementById('result-total-score').textContent = totalScore;
+  document.getElementById('twk-score-value').textContent = twkScore;
+  document.getElementById('tiu-score-value').textContent = tiuScore;
+  document.getElementById('tkp-score-value').textContent = tkpScore;
+
+  document.getElementById('twk-progress-bar').style.width = `${Math.min(100, (twkScore / 150) * 100)}%`;
+  document.getElementById('tiu-progress-bar').style.width = `${Math.min(100, (tiuScore / 175) * 100)}%`;
+  document.getElementById('tkp-progress-bar').style.width = `${Math.min(100, (tkpScore / 225) * 100)}%`;
+
+  const twkPass = twkScore >= 65;
+  const tiuPass = tiuScore >= (userProfile.formasi === 'DISABILITAS' ? 60 : 80);
+  const tkpPass = tkpScore >= 166;
+
+  setSubtestBadge('twk-status-badge', twkPass);
+  setSubtestBadge('tiu-status-badge', tiuPass);
+  setSubtestBadge('tkp-status-badge', tkpPass);
+
+  const resultCard = document.getElementById('result-status-card');
+  const badgeEl = document.getElementById('result-badge');
+  const headEl = document.getElementById('result-headline');
+  const subEl = document.getElementById('result-subtext');
+
+  if (isAllPassed) {
+    resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-600 to-green-700';
+    badgeEl.textContent = 'LULUS PASSING GRADE SKD';
+    headEl.textContent = `Selamat, ${userProfile.name}! Anda Memenuhi Syarat.`;
+    subEl.textContent = `Skor kumulatif Anda: ${totalScore} (TWK: ${twkScore}, TIU: ${tiuScore}, TKP: ${tkpScore}). Status: LULUS PASSING GRADE.`;
+  } else {
+    resultCard.className = 'rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-gradient-to-br from-rose-700 via-rose-600 to-orange-700';
+    badgeEl.textContent = 'BELUM MEMENUHI PASSING GRADE';
+    headEl.textContent = `Hasil Sesi: ${ses.packetName || ses.packetType}`;
+    subEl.textContent = `Skor kumulatif Anda: ${totalScore} (TWK: ${twkScore}, TIU: ${tiuScore}, TKP: ${tkpScore}).`;
+  }
+
+  // Tampilkan container review pembahasan
+  const reviewContainer = document.getElementById('review-section-container');
+  if (reviewContainer) {
+    reviewContainer.classList.remove('hidden');
+    renderReviewList();
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
