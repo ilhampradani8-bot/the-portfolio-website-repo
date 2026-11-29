@@ -3965,12 +3965,12 @@
 
                         <!-- Top Action Hub -->
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <!-- Shortlink Bio IG Button -->
+                            <!-- Share Link Button -->
                             <button type="button" onclick="copyShortlinkDirect('https://ilhampradani.me/buku')"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ecf0f3] rounded-xl shadow-[3px_3px_6px_#b8bec9,-3px_-3px_6px_#ffffff] hover:shadow-[inset_2px_2px_4px_#b8bec9,inset_-2px_-2px_4px_#ffffff] border border-pink-500/30 text-gray-800 transition-all text-xs font-mono font-bold group"
-                                title="Salin shortlink untuk Bio Instagram: ilhampradani.me/buku">
-                                <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-600"></i>
-                                <span>Link Bio IG</span>
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ecf0f3] rounded-xl shadow-[3px_3px_6px_#b8bec9,-3px_-3px_6px_#ffffff] hover:shadow-[inset_2px_2px_4px_#b8bec9,inset_-2px_-2px_4px_#ffffff] border border-blue-500/30 text-gray-800 transition-all text-xs font-semibold group"
+                                title="Bagikan tautan buku">
+                                <i data-lucide="share-2" class="w-3.5 h-3.5 text-blue-600"></i>
+                                <span>Bagikan</span>
                             </button>
 
                             <!-- Beli di Amazon Direct -->
@@ -4096,14 +4096,13 @@
                                         </a>
                                     </div>
 
-                                    <!-- Quick IG copy button -->
+                                    <!-- Quick share button -->
                                     <div class="inline-flex items-center gap-1.5 text-xs text-gray-500 font-medium">
-                                        <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-600"></i>
-                                        <span>Bio IG:</span>
                                         <button type="button" onclick="copyShortlinkDirect('https://ilhampradani.me/buku')"
-                                                class="px-2 py-0.5 rounded bg-white border border-gray-200 font-mono font-bold text-blue-600 hover:text-blue-800 hover:border-blue-400 active:scale-95 transition-all text-[11px]"
-                                                title="Klik untuk menyalin link bio IG">
-                                            ilhampradani.me/buku
+                                                class="px-2.5 py-1 rounded-lg bg-white border border-gray-200 font-mono font-bold text-blue-600 hover:text-blue-800 hover:border-blue-400 active:scale-95 transition-all text-[11px] flex items-center gap-1.5"
+                                                title="Salin tautan resmi buku">
+                                            <i data-lucide="share-2" class="w-3 h-3 text-blue-600"></i>
+                                            <span>ilhampradani.me/buku</span>
                                         </button>
                                     </div>
                                 </div>
@@ -4976,12 +4975,12 @@
             }
         })();
 
-        // Copy Shortlink Helper for IG & Book
+        // Copy Link Helper for Book
         window.copyShortlinkDirect = function(url) {
             const cleanUrl = url || 'https://ilhampradani.me/buku';
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(cleanUrl).then(() => {
-                    alert('Tautan disalin: ' + cleanUrl + '\nSiap dipasang di bio atau story Instagram Anda!');
+                    alert('Tautan disalin: ' + cleanUrl);
                 }).catch(() => fallbackCopyPrompt(cleanUrl));
             } else {
                 fallbackCopyPrompt(cleanUrl);
@@ -4998,9 +4997,9 @@
             ta.select();
             try {
                 document.execCommand('copy');
-                alert('Tautan disalin: ' + text + '\nSiap dipasang di bio atau story Instagram Anda!');
+                alert('Tautan disalin: ' + text);
             } catch (e) {
-                prompt('Salin link untuk Instagram:', text);
+                prompt('Salin tautan:', text);
             }
             document.body.removeChild(ta);
         }
