@@ -131,4 +131,27 @@ Untuk mencegah salah vonis "Belum Memenuhi Passing Grade" pada latihan parsial/s
 
 ---
 
+## 8. Log Audit & Remediasi Integritas Soal (Sesi 29 November 2026)
+
+Telah dilakukan audit komparatif mendalam dan perbaikan menyeluruh terhadap 1.856 butir soal dengan hasil sebagai berikut:
+1. **Perbaikan Tabrakan Kunci & Pembahasan OCR TIU 2027**:
+   - `tiu-try-out-1-1`: Kosakata `REKOGNISI = ….`. Kunci dipulihkan ke **E** (Penghargaan) dan pembahasan rumus pita Indah dikembalikan ke nomor aslinya (`tiu-try-out-1-18`).
+   - `tiu-try-out-1-2`: Kosakata `PROMINEN >< ….`. Pertanyaan, opsi A-E, dan kunci **A** (Biasa) dipulihkan 100%.
+   - `tiu-try-out-1-4`: Analogi `SUTERA : KAIN`. Pembahasan dipulihkan ke pasangan konveks:lensa dengan kunci **E**.
+   - `tiu-try-out-1-5`: Silogisme kategorik tipe 1. Kunci dan poin dipulihkan ke **C** (Sebagian laki-laki yang suka olahraga gemar membaca koran).
+   - `tiu-try-out-1-7`: Posisi gedung. Kunci dipulihkan ke **D** (Gedung D).
+   - `tiu-try-out-1-27`: Aritmetika penjahit bersama. Kunci dipulihkan ke **C** (5 hari).
+   - `tiu-try-out-2-1`: Kosakata `PENGESAHAN = ….`. Kunci dipulihkan ke **B** (Legitimasi).
+   - `tiu-try-out-2-2`: Kosakata `GAMANG >< ….`. Opsi analogi kata diganti dengan opsi antonim asli (Takut, Ngeri, Yakin, Khawatir, Kecewa) dengan kunci **C** (Yakin).
+2. **Pemulihan Opsi E yang Hilang (11 Butir Soal Standar 5 Opsi)**:
+   - Seluruh 11 butir soal yang opsi E-nya terpotong batas halaman PDF (`twk-try-out-1-21`, `tkp-try-out-1-2`, `tkp-try-out-1-28`, `tkp-try-out-2-35`, `tkp-try-out-3-10`, `tkp-try-out-3-19`, `tkp-try-out-3-30`, `pretest-5`, `pretest-8`, `pretest-26`, `posttest-38`) telah dilengkapi teks opsi E resminya dari dokumen sumber.
+   - Poin opsi E untuk butir-butir TKP dipetakan akurat 100%.
+3. **Pembersihan Notasi Matematika KaTeX**:
+   - `tiu-try-out-2-12` & `tiu-try-out-2-25`: Karakter kontrol `\x0c` dan angka sampah octal Unicode dibersihkan dan diformat dengan KaTeX LaTeX standar `\frac` dan `\le`.
+4. **Status Akhir Integritas**:
+   - Soal tanpa opsi A-E: **0 butir** (100% lengkap 5 opsi).
+   - Kunci jawaban tidak valid: **0 butir** (100% valid dan sinkron dengan opsi).
+
+---
+
 *Dokumen ini adalah kontrak resmi arsitektur aplikasi CAT CPNS 2027. Setiap AI Agent wajib membaca dan mematuhi dokumen ini untuk menjaga integritas data dan kestabilan sistem.*

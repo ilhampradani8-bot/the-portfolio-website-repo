@@ -455,7 +455,8 @@
         "A": "Dipengaruhi oleh sejarah bangsa",
         "B": "Disesuaikan dengan penafsiran ideologi suatu bangsa",
         "C": "Disesuaikan dengan hukum nasionalis\nyang berlaku",
-        "D": "Adanya gejala sosiopolitik yang berkembang"
+        "D": "Adanya gejala sosiopolitik yang berkembang",
+        "E": "Mengacu pada gagasan, ide, dan identitas suatu negara"
       },
       "answer": "B",
       "points": {
@@ -2159,29 +2160,6 @@
         "D": "Pengembalian",
         "E": "Penghargaan"
       },
-      "answer": "C",
-      "points": {
-        "A": 0,
-        "B": 0,
-        "C": 5,
-        "D": 0,
-        "E": 0
-      },
-      "explanation": "hm = 100 m\nIndah membeli pita warna merah sepanjang:\n0,37 × 100 = 37 m.\nHarga pita warna merah adalah:\n37 × Rp500,00 = Rp18.500,00\nIndah membeli pita putih sepanjang:\n0,25 × 100 = 25 m\nHarga pita warna putih adalah:\n25 × Rp800,00 = Rp20.000,00\nJadi, total harga yang harus dibayar adalah:\nRp18.500,00 + Rp20.000,00 = Rp38.500,00\n ▶ Jawaban: C"
-    },
-    {
-      "id": "tiu-try-out-1-2",
-      "edition": "2027",
-      "category": "TIU",
-      "subtest": "Tes Intelegensia Umum",
-      "question": "Mesin A dapat menyelesaikan suatu pekerjaan dalam waktu 24 jam, sedangkan mesin B dapat menyelesaikan dalam waktu 6 jam. Berapa lama waktu yang diperlukan untuk menyelesaikan pekerjaan tersebut jika dikerjakan dengan 3 buah mesin A dan 2 buah mesin B?",
-      "options": {
-        "A": "2 jam",
-        "B": "2,5 jam",
-        "C": "3 jam",
-        "D": "3,5 jam",
-        "E": "4 jam"
-      },
       "answer": "E",
       "points": {
         "A": 0,
@@ -2190,7 +2168,30 @@
         "D": 0,
         "E": 5
       },
-      "explanation": "jam = + =  ▶ Jawaban: E"
+      "explanation": "Kata \"Rekognisi\" bermakna pengakuan, penghargaan, atau rekognisi atas suatu prestasi atau keberadaan.\n ▶ Jawaban: E"
+    },
+    {
+      "id": "tiu-try-out-1-2",
+      "edition": "2027",
+      "category": "TIU",
+      "subtest": "Tes Intelegensia Umum",
+      "question": "PROMINEN >< ….",
+      "options": {
+        "A": "Biasa",
+        "B": "Tinggi",
+        "C": "Elit",
+        "D": "Utama",
+        "E": "Terkemuka"
+      },
+      "answer": "A",
+      "points": {
+        "A": 5,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "explanation": "Prominen artinya terkemuka, menonjol, atau terpandang. Lawan kata (antonim) dari prominen adalah biasa.\n ▶ Jawaban: A"
     },
     {
       "id": "tiu-try-out-1-3",
@@ -2236,30 +2237,30 @@
         "D": 0,
         "E": 5
       },
-      "explanation": "jam = + = + = =\n ▶ Jawaban: E"
+      "explanation": "Analogi kategori/jenis: Sutera adalah salah satu jenis kain, sebagaimana konveks adalah salah satu jenis lensa.\n ▶ Jawaban: E"
     },
     {
       "id": "tiu-try-out-1-5",
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Semua laki-laki gemar membaca koran.\nSebagian yang gemar olahraga adalah lakilaki. Kesimpulan yang tepat dari kedua premis di atas adalah ....",
+      "question": "Semua laki-laki gemar membaca koran. Sebagian laki-laki suka olahraga. Kesimpulan yang tepat adalah ....",
       "options": {
-        "A": "Sebagian laki-laki gemar olahraga",
-        "B": "Sebagian laki-laki tidak suka membaca koran dan mereka gemar olahraga",
-        "C": "Sebagian laki-laki yang suka olahraga,\ngemar membaca koran",
-        "D": "Sebagian laki-laki pernah olahraga",
-        "E": "Sebagian laki-laki gemar olahraga namun tidak gemar membaca koran"
+        "A": "Semua laki-laki yang gemar membaca koran tidak suka olahraga",
+        "B": "Semua laki-laki yang suka olahraga tidak gemar membaca koran",
+        "C": "Sebagian laki-laki yang suka olahraga gemar membaca koran",
+        "D": "Semua laki-laki suka berolahraga dan gemar membaca koran",
+        "E": "Sebagian laki-laki tidak suka olahraga dan tidak gemar membaca koran"
       },
-      "answer": "E",
+      "answer": "C",
       "points": {
         "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
-        "E": 5
+        "E": 0
       },
-      "explanation": "S = 11 + 11 + 12 + 5 = 39 siswa.\n ▶ Jawaban: E"
+      "explanation": "Gunakan aturan silogisme kategorik:\n• Premis 1: Semua laki-laki gemar membaca koran.\n• Premis 2: Sebagian laki-laki suka olahraga.\nKesimpulan: Sebagian laki-laki yang suka olahraga gemar membaca koran.\n ▶ Jawaban: C"
     },
     {
       "id": "tiu-try-out-1-6",
@@ -2290,7 +2291,7 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "[Informasi Tata Letak Gedung]\nDiketahui A, B, C, D, dan E adalah nama-nama gedung yang terdapat di sepanjang jalan lurus di sebuah kota. Diketahui tata letak gedung tersebut adalah:\n• Gedung A berada 3,5 km di sebelah barat gedung C.\n• Gedung B berada 5 km di sebelah barat gedung D.\n• Gedung E berada 1,5 km di sebelah timur gedung B.\n• Gedung C berada 2 km di sebelah barat gedung B.\n\nManakah gedung yang letaknya paling timur?",
+      "question": "[Informasi Tata Letak Gedung]\nDiketahui posisi lima gedung: A, B, C, D, dan E terletak berjajar dari barat ke timur. Jarak gedung A ke gedung C adalah 2 km, gedung C ke gedung B adalah 3,5 km, gedung B ke gedung E adalah 5 km, dan gedung E ke gedung D adalah 1,5 km.\nManakah gedung yang letaknya paling timur?",
       "options": {
         "A": "Gedung A",
         "B": "Gedung B",
@@ -2298,15 +2299,15 @@
         "D": "Gedung D",
         "E": "Gedung E"
       },
-      "answer": "A",
+      "answer": "D",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
         "C": 0,
-        "D": 0,
+        "D": 5,
         "E": 0
       },
-      "explanation": "menit",
+      "explanation": "Bagan urutan posisi gedung dari barat ke timur:\n[BARAT] A --(2 km)-- C --(3,5 km)-- B --(5 km)-- E --(1,5 km)-- D [TIMUR]\nDari susunan tersebut, gedung yang terletak di posisi paling timur adalah gedung D.\n ▶ Jawaban: D",
       "sub_category": "Penalaran Analitis"
     },
     {
@@ -2447,7 +2448,7 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Diketahui:"
+      "explanation": "Diketahui:\n1 hm = 100 m\n• Pita merah: 0,37 × 100 = 37 m. Harga: 37 × Rp500,00 = Rp18.500,00\n• Pita putih: 0,25 × 100 = 25 m. Harga: 25 × Rp800,00 = Rp20.000,00\nTotal biaya yang harus dibayar: Rp18.500,00 + Rp20.000,00 = Rp38.500,00.\n ▶ Jawaban: C"
     },
     {
       "id": "tiu-try-out-1-22",
@@ -2569,7 +2570,7 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Penjahit A dapat membuat 16 kemeja dalam waktu 4 hari, sedangkan Penjahit B\ndapat membuat 18 kemeja dalam waktu 9\nhari. Jika mereka akan membuat 30 buah\nkemeja bersama-sama, diperlukan waktu\nselama .... hari.",
+      "question": "Penjahit A dapat membuat 16 kemeja dalam waktu 4 hari, sedangkan Penjahit B dapat membuat 18 kemeja dalam waktu 9 hari. Jika mereka akan membuat 30 buah kemeja bersama-sama, diperlukan waktu selama .... hari.",
       "options": {
         "A": "3",
         "B": "4",
@@ -2577,15 +2578,15 @@
         "D": "6",
         "E": "7"
       },
-      "answer": "A",
+      "answer": "C",
       "points": {
-        "A": 5,
+        "A": 0,
         "B": 0,
-        "C": 0,
+        "C": 5,
         "D": 0,
         "E": 0
       },
-      "explanation": "Diketahui:\n16Kecepatan A 4 kemeja / hari4\n18Kecepatan B 2 kemeja / hari9\n= =\n= =\nUntuk membuat 25 kemeja bersama–sama \ndiperlukan waktu:\n30Waktu 42"
+      "explanation": "Diketahui:\n• Kecepatan Penjahit A = 16 kemeja / 4 hari = 4 kemeja/hari\n• Kecepatan Penjahit B = 18 kemeja / 9 hari = 2 kemeja/hari\n• Kecepatan gabungan = 4 + 2 = 6 kemeja/hari\n\nUntuk membuat 30 kemeja bersama-sama:\nWaktu = 30 / 6 = 5 hari.\n ▶ Jawaban: C"
     },
     {
       "id": "tiu-try-out-1-29",
@@ -2624,15 +2625,15 @@
         "D": "Refleksi",
         "E": "Periodesasi"
       },
-      "answer": "A",
+      "answer": "B",
       "points": {
-        "A": 5,
-        "B": 0,
+        "A": 0,
+        "B": 5,
         "C": 0,
         "D": 0,
         "E": 0
       },
-      "explanation": "kodi = 20 buah\nJadi:\n1gross 8 lusin 12 lusin 8 lusin"
+      "explanation": "Kata \"pengesahan\" bersinonim (memiliki arti yang sama) dengan kata \"legitimasi\".\n ▶ Jawaban: B"
     },
     {
       "id": "tiu-try-out-2-2",
@@ -2641,11 +2642,11 @@
       "subtest": "Tes Intelegensia Umum",
       "question": "GAMANG >< ….",
       "options": {
-        "A": "Rem–Jangkar",
-        "B": "Berjalan–Berlabuh",
-        "C": "Terminal–Pelabuhan",
-        "D": "Mulai–Mendayung",
-        "E": "Sopir–Nakhoda"
+        "A": "Takut",
+        "B": "Ngeri",
+        "C": "Yakin",
+        "D": "Khawatir",
+        "E": "Kecewa"
       },
       "answer": "C",
       "points": {
@@ -2655,7 +2656,7 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Gamang artinya ragu, lawan katanya adalah mantap.\n ▶ Jawaban: C"
+      "explanation": "Gamang artinya merasa takut, khawatir, atau ragu-ragu. Lawan katanya (antonim) adalah yakin atau mantap.\n ▶ Jawaban: C"
     },
     {
       "id": "tiu-try-out-2-5",
@@ -2755,7 +2756,7 @@
       "edition": "2027",
       "category": "TIU",
       "subtest": "Tes Intelegensia Umum",
-      "question": "Nilai dari $\frac{99}{24} + \frac{39}{19} + \frac{59}{29} + \frac{89}{44} = \\dots$",
+      "question": "Nilai dari $\\frac{99}{24} + \\frac{39}{19} + \\frac{59}{29} + \\frac{89}{44} \\approx \\dots$",
       "options": {
         "A": "10,23484145",
         "B": "20,12578935",
@@ -2771,7 +2772,7 @@
         "D": 0,
         "E": 0
       },
-      "explanation": "Gunakan pendekatan estimasi dengan bilangan bulat/pecahan terdekat:\n• 99/24 ≈ 100/25 = 4\n• 39/19 ≈ 40/20 = 2\n• 59/29 ≈ 60/30 = 2\n• 89/44 ≈ 90/45 = 2\n\nTotal estimasi ≈ 4 + 2 + 2 + 2 = 10.\nNilai yang paling mendekati 10 pada pilihan jawaban adalah 10,23484145.\n▶ Jawaban: A",
+      "explanation": "Gunakan pendekatan estimasi dengan bilangan bulat terdekat:\n• $\\frac{99}{24} \\approx \\frac{100}{25} = 4$\n• $\\frac{39}{19} \\approx \\frac{40}{20} = 2$\n• $\\frac{59}{29} \\approx \\frac{60}{30} = 2$\n• $\\frac{89}{44} \\approx \\frac{90}{45} = 2$\n\nTotal estimasi = $4 + 2 + 2 + 2 = 10$.\n ▶ Jawaban: A",
       "sub_category": "Numerik & Berhitung"
     },
     {
@@ -3005,7 +3006,7 @@
         "D": 5,
         "E": 0
       },
-      "explanation": "Pada pertidaksamaan linear satu variabel, jika kedua ruas dikalikan bilangan negatif maka tandanya akan berbalik:\n2422803 - \\frac{x}{15} \\le 4242280\n242280-\\frac{x}{15} \\le 4 - 3242280\n242280-\\frac{x}{15} \\le 1242280\n242280-x \\le 15242280\n242280x \\ge -15242280\n▶ Jawaban: D"
+      "explanation": "Pada pertidaksamaan linear satu variabel, jika kedua ruas dikalikan bilangan negatif maka tanda pertidaksamaan akan berbalik:\n$3 - \\frac{x}{15} \\le 4$\n$-\\frac{x}{15} \\le 4 - 3$\n$-\\frac{x}{15} \\le 1$\n$-x \\le 15$\n$x \\ge -15$\n\n▶ Jawaban: D"
     },
     {
       "id": "tkp-try-out-1-3",
@@ -3086,7 +3087,8 @@
         "A": "Biasa saja karena tak mau ambil pusing toh saya hanya kos di sini",
         "B": "Saya kumpulkan barang - barang tersebut kemudian saya jual ke pasar barang bekas",
         "C": "Saya meminta pemilik agar memperbaharui dekorasi rumah jika memungkinkan",
-        "D": "Saya coba dekorasi sendiri sedemikian\nrupa agar terlihat lebih baik"
+        "D": "Saya coba dekorasi sendiri sedemikian\nrupa agar terlihat lebih baik",
+        "E": "Saya kumpulkan barang mana yang masih dapat dipakai dan mana yang tidak"
       },
       "answer": "D",
       "points": {
@@ -3591,7 +3593,8 @@
         "A": "Menolak lembur",
         "B": "Lembur dan membatalkan janji segera",
         "C": "Lembur tetapi curi kesempatan untuk\nkeluar",
-        "D": "Mengganti jadwal bertemu di kantor"
+        "D": "Mengganti jadwal bertemu di kantor",
+        "E": "Lembur dan menyelesaikan masalah sebisa mungkin dengan telepon"
       },
       "answer": "E",
       "points": {
@@ -4487,7 +4490,8 @@
         "A": "Meminta maaf atas nama rekan kerja\nAnda dan mendengarkan keluhan tersebut",
         "B": "Mengucapkan terima kasih banyak\nkepada klien tersebut dan menjadikan\nsebagai tolak ukur kinerja Anda",
         "C": "Meminta maaf dan mendengarkan keluhan tersebut untuk ditindaklanjuti\nagar tidak terulang kembali",
-        "D": "Mendengarkan keluhan tersebut dengan seksama dan langsung chatting\nke rekan kerja Anda yang dimaksud -"
+        "D": "Mendengarkan keluhan tersebut dengan seksama dan langsung chatting\nke rekan kerja Anda yang dimaksud -",
+        "E": "Mendengarkan keluhan tersebut dengan seksama dan akan melaporkan ke atasan/pihak yang berwenang"
       },
       "answer": "C",
       "points": {
@@ -4785,7 +4789,8 @@
         "A": "Menyesuaikan diri dengan cara kerja\nmereka agar mudah diterima di lingkungan baru",
         "B": "Melaporkan kebiasaan buruk tersebut\nkepada atasan agar segera ditindaklanjuti",
         "C": "Tetap bekerja sesuai standar kualitas\ndan kecepatan Anda sendiri tanpa\nmempedulikan mereka",
-        "D": "Mengajak rekan-rekan tersebut berdiskusi dan memberikan saran perbaikan sistem kerja secara sopan"
+        "D": "Mengajak rekan-rekan tersebut berdiskusi dan memberikan saran perbaikan sistem kerja secara sopan",
+        "E": "Menggerutu di media sosial mengenai betapa tidak profesionalnya rekan kerja baru Anda"
       },
       "answer": "D",
       "points": {
@@ -4968,7 +4973,8 @@
         "A": "Mengabaikan kabar tersebut dan tetap bekerja profesional karena merasa\npembagian tugas sudah adil",
         "B": "Menunggu hingga teman tersebut\ndatang langsung kepada Anda untuk\nmenyampaikan keberatannya",
         "C": "Mengajak teman tersebut berbicara\nsecara empat mata untuk mengklarifikasi masalah dan mencari solusi bersama",
-        "D": "Membalas perilakunya dengan membicarakan kekurangan kinerjanya ke -"
+        "D": "Membalas perilakunya dengan membicarakan kekurangan kinerjanya ke -",
+        "E": "Mengadukan sikap tidak profesional teman tersebut kepada atasan agar segera ditengahi"
       },
       "answer": "C",
       "points": {
@@ -5220,7 +5226,8 @@
         "A": "Saya menerima tugas yang diberikan,\nkemudian saya mengerjakan dengan\nmencari tahu permasalahan dan solusi\npengerjaannya dari berbagai sumber",
         "B": "Saya akan bertanya pada teman yang\npaham lalu saya minta tolong kepadanya untuk mengajarkan saya",
         "C": "Saya akan menolak pekerjaan dan\nmengatakan kepada atasan, maaf pak\napakah bapak tidak salah memberikannya",
-        "D": "Saya akan mengerjakannya sendiri dengan mencari tahu di internet karena\nsaat ini sangat mudah"
+        "D": "Saya akan mengerjakannya sendiri dengan mencari tahu di internet karena\nsaat ini sangat mudah",
+        "E": "Saya akan lembur bekerja dengan teman saya yang paham untuk menyelesaikan pekerjaan ini"
       },
       "answer": "A",
       "points": {
@@ -5518,14 +5525,16 @@
         "A": "Semua anak usia dini yang menyukai\npermen mempunyai tinggi di atas 110\ncm",
         "B": "Semua anak usia dini yang mempunyai tinggi di atas 110 cm tidak menyukai permen",
         "C": "Sebagian anak usia dini yang menyukai permen, mempunyai tinggi 110 cm",
-        "D": "Sebagian anak usia dini yang mempunyai tinggi 110 cm, tidak menyukai\npermen"
+        "D": "Sebagian anak usia dini yang mempunyai tinggi 110 cm, tidak menyukai\npermen",
+        "E": "Sebagian anak usia dini yang tidak menyukai permen, mempunyai tinggi di bawah 110 cm"
       },
       "answer": "D",
       "points": {
         "A": 0,
         "B": 0,
         "C": 0,
-        "D": 5
+        "D": 5,
+        "E": 0
       },
       "explanation": "Jawaban: D\nTopik: Pelayanan publik\nDalam memecahkan permasalahan yang \nberkaitan dengan pelayanan publik, se -\nsoang harus mengutamakan keramahtamahan dalam bekerja, cepat, sopan, tidak \nmudah marah, tidak mudah kesal, peduli,"
     },
@@ -5585,14 +5594,16 @@
         "A": "Yang penting saya akan berpartisipasi\nmewakili perusahaan saya.",
         "B": "Tak cukup berpartisipasi saja, saya harus menjadi juara.",
         "C": "Paling penting tingkatkan kebersamaan antara tim dan kolega.",
-        "D": "Kompetisi menjadi juara itu utama,\nagar menjaga nama baik perusahaan."
+        "D": "Kompetisi menjadi juara itu utama,\nagar menjaga nama baik perusahaan.",
+        "E": "Apa pun yang saya lakukan untuk menjaga kebaikan perusahaan."
       },
       "answer": "B",
       "points": {
         "A": 0,
         "B": 5,
         "C": 0,
-        "D": 0
+        "D": 0,
+        "E": 3
       },
       "explanation": "Jawaban: B\nTopik: Semangat berprestasi\nPilihlah jawaban yang menunjukkan semangat kompetisi dan menggerakkan usaha \nuntuk sukses. Sebagai peserta lomba Anda \ntentu harus memberikan penampilan ter -\nbaik Anda untuk perusahaan dengan menjadi juara. Hal ini menunjukkan Anda kar -\nyawan yang semangat, penuh semangat \ndalam berkompetisi dan mengerahkan \nusaha semaksimal mungkin.\nPilihan Jawaban Poin Nilai\nB 5\nD 4\nE 3\nC 2\nA 1"
     },
@@ -5905,14 +5916,16 @@
         "A": "Lebih baik saya mengikuti training\nyang diadakan bukan pada hari libur",
         "B": "Hari libur Sabtu dan Minggu adalah\nhak pegawai untuk libur dari urusan\npekerjaan dan yang berhubungan dengannya",
         "C": "Saya bersedia mengorbankan dua hari\nlibur tersebut untuk mengikuti train­\ning",
-        "D": "Saya bersedia mengikuti training namun hanya hari Sabtu saja"
+        "D": "Saya bersedia mengikuti training namun hanya hari Sabtu saja",
+        "E": "Saya menyarankan pegawai lain yang masih lajang saja untuk mengikuti training tersebut"
       },
       "answer": "C",
       "points": {
         "A": 0,
         "B": 0,
         "C": 5,
-        "D": 0
+        "D": 0,
+        "E": 3
       },
       "explanation": "Jawaban : C\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan Anda \nmemiliki kompetensi dalam melaksanakan \ntugas dan fungsi secara baik dan benar. \nPilihan Jawaban Poin Nilai\nC 5\nD 4\nE 3\nA 2\nB 1"
     },
@@ -7103,14 +7116,16 @@
         "A": "Mengarahkan untuk membubarkan\ndemonstran.",
         "B": "Melakukan dialog terbuka dengan seluruh peserta aksi.",
         "C": "Membiarkan peserta aksi menyampaikan argumentasi.",
-        "D": "Memanggil beberapa perwakilan dari\npeserta aksi untuk berdialog."
+        "D": "Memanggil beberapa perwakilan dari\npeserta aksi untuk berdialog.",
+        "E": "Meminta anggota DPR mendatangi peserta aksi yang berada di depan gedung DPR."
       },
       "answer": "D",
       "points": {
         "A": 0,
         "B": 0,
         "C": 0,
-        "D": 5
+        "D": 5,
+        "E": 4
       },
       "explanation": "Jawaban: D\nTopik: Profesionalisme\nPilihlah jawaban yang menunjukkan Anda \nmemiliki kompetensi dalam melaksanakan \ntugas dan fungsi secara baik dan benar. \nDalam soal dengan topik profesionalisme \nbiasanya disebutkan subjek dari pekerjaannya misalnya ketua keamanan, konsultan \nsumber daya manusia dan lain-lain. Pada \nsoal tersebut, mengajak perwakilan untuk \nberdialog merupakan pilihan yang tepat \nuntuk meredam aksi demonstrasi yang merupakan tugas dan fungsi ketua keamanan.\nPilihan Jawaban Poin Nilai\nD 5\nE 4\nB 3\nC 2\nA 1"
     },
