@@ -1564,11 +1564,18 @@ function renderCurrentQuestion() {
   });
 
   // Prev / Next button state
-  document.getElementById('btn-prev-question').disabled = currentExam.currentIndex === 0;
-  document.getElementById('btn-next-question').innerHTML = 
-    currentExam.currentIndex === totalQ - 1 
-      ? `<span>Periksa Selesai</span> <i class="ph-bold ph-check"></i>`
-      : `<span>Selanjutnya</span> <i class="ph-bold ph-caret-right"></i>`;
+  const prevBtn = document.getElementById('btn-prev-question');
+  const nextBtn = document.getElementById('btn-next-question');
+  if (prevBtn) prevBtn.disabled = currentExam.currentIndex === 0;
+  if (nextBtn) {
+    if (currentExam.currentIndex === totalQ - 1) {
+      nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center gap-2';
+      nextBtn.innerHTML = `<span>Selesai & Kumpulkan</span> <i class="ph-bold ph-check-circle"></i>`;
+    } else {
+      nextBtn.className = 'px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition flex items-center gap-2';
+      nextBtn.innerHTML = `<span>Selanjutnya</span> <i class="ph-bold ph-caret-right"></i>`;
+    }
+  }
 
   renderNavigation();
   updateProgressStats();
@@ -1639,15 +1646,31 @@ function toggleRaguRagu() {
   renderMathSafe(document.getElementById('options-container'));
 }
 
+function recordQuestionTimeSpent() {
+  if (!currentExam || !currentExam.questions || !currentExam.questions[currentExam.currentIndex]) return;
+  const q = currentExam.questions[currentExam.currentIndex];
+  if (!currentExam.timeSpent) currentExam.timeSpent = {};
+  const now = Date.now();
+  const last = currentExam.lastQuestionTimestamp || now;
+  const elapsed = Math.max(1, Math.round((now - last) / 1000));
+  currentExam.timeSpent[q.id] = (currentExam.timeSpent[q.id] || 0) + elapsed;
+  currentExam.lastQuestionTimestamp = now;
+}
+
 function navigateQuestion(offset) {
+  try { recordQuestionTimeSpent(); } catch (e) {}
   const newIndex = currentExam.currentIndex + offset;
   if (newIndex >= 0 && newIndex < currentExam.questions.length) {
     currentExam.currentIndex = newIndex;
     renderCurrentQuestion();
+  } else if (newIndex >= currentExam.questions.length && offset > 0) {
+    // Tombol selesai di ujung soal membuka modal konfirmasi pengumpulan
+    openConfirmFinishModal();
   }
 }
 
 function jumpToQuestion(index) {
+  try { recordQuestionTimeSpent(); } catch (e) {}
   if (index >= 0 && index < currentExam.questions.length) {
     currentExam.currentIndex = index;
     renderCurrentQuestion();
@@ -1881,7 +1904,11 @@ function closeConfirmFinishModal() {
 function finishExam() {
   stopTTS();
   closeConfirmFinishModal();
-  recordQuestionTimeSpent();
+  try {
+    recordQuestionTimeSpent();
+  } catch (err) {
+    console.warn('Record time spent error:', err);
+  }
   if (currentExam.timerInterval) clearInterval(currentExam.timerInterval);
   currentExam.isFinished = true;
   localStorage.removeItem('cat_ongoing_session');
@@ -3472,7 +3499,7 @@ function viewPastSessionResult(historyIndex) {
   }
 
   // Tampilkan container review pembahasan
-  const reviewContainer = document.getElementById('review-section-container');
+  const reviewContainer = document.getElementById('section-review-container') || document.getElementById('review-section-container');
   if (reviewContainer) {
     reviewContainer.classList.remove('hidden');
     renderReviewList();
