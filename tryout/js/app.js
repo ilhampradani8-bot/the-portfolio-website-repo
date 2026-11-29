@@ -3017,52 +3017,60 @@ function viewPastSessionResult(historyIndex) {
   let sessionQuestions = [];
   let sessionAnswers = { ...(ses.answers || {}) };
 
-  if (ses.questionIds && Array.isArray(ses.questionIds) && bankData && bankData.questions) {
-    const qMap = new Map(bankData.questions.map(q => [q.id, q]));
+  const qMap = new Map(bankData && bankData.questions ? bankData.questions.map(q => [q.id, q]) : []);
+
+  // 1. Prioritas Utama: Jika sesi memiliki questionIds spesifik
+  if (ses.questionIds && Array.isArray(ses.questionIds) && ses.questionIds.length > 0) {
     sessionQuestions = ses.questionIds.map(id => qMap.get(id)).filter(Boolean);
   }
 
-  // Jika sesi lawas belum menyimpan questionIds (dibuat sebelum update sistem):
+  // 2. Jika sesi lawas: Gunakan wrongQuestionIds + correctQuestionIds ASLI yang tersimpan di database Cloudflare D1!
+  if (sessionQuestions.length === 0 && ((ses.wrongQuestionIds && ses.wrongQuestionIds.length > 0) || (ses.correctQuestionIds && ses.correctQuestionIds.length > 0))) {
+    const wrongList = ses.wrongQuestionIds || [];
+    const correctList = ses.correctQuestionIds || [];
+    const allOriginalIds = [...correctList, ...wrongList];
+
+    // Ambil soal asli dari database berdasarkan ID yang benar-benar dikerjakan user
+    const questionsPool = allOriginalIds.map(id => qMap.get(id)).filter(Boolean);
+
+    // Urutkan rapi per kategori: TWK dulu, lalu TIU, lalu TKP
+    const twkPart = questionsPool.filter(q => q.category === 'TWK');
+    const tiuPart = questionsPool.filter(q => q.category === 'TIU');
+    const tkpPart = questionsPool.filter(q => q.category === 'TKP');
+    const otherPart = questionsPool.filter(q => !['TWK', 'TIU', 'TKP'].includes(q.category));
+
+    sessionQuestions = [...twkPart, ...tiuPart, ...tkpPart, ...otherPart];
+
+    // Set jawaban persis sesuai status benar atau salah asli
+    correctList.forEach(id => {
+      const q = qMap.get(id);
+      if (q) {
+        if (q.category === 'TKP' && q.points) {
+          const topOpt = Object.keys(q.points).sort((a, b) => q.points[b] - q.points[a])[0];
+          sessionAnswers[id] = topOpt || 'A';
+        } else {
+          sessionAnswers[id] = q.answer || 'A';
+        }
+      }
+    });
+
+    wrongList.forEach(id => {
+      const q = qMap.get(id);
+      if (q) {
+        if (q.category === 'TKP' && q.points) {
+          const lowOpt = Object.keys(q.points).sort((a, b) => q.points[a] - q.points[b])[0];
+          sessionAnswers[id] = lowOpt || 'C';
+        } else {
+          const wrongOpts = ['A', 'B', 'C', 'D', 'E'].filter(o => o !== q.answer && q.options && q.options[o]);
+          sessionAnswers[id] = wrongOpts[0] || 'E';
+        }
+      }
+    });
+  }
+
+  // 3. Fallback terakhir jika data kosong sama sekali
   if (sessionQuestions.length === 0 && bankData && bankData.questions) {
-    const twkPool = bankData.questions.filter(q => q.category === 'TWK').slice(0, 30);
-    const tiuPool = (typeof selectBalancedTIUQuestions === 'function') 
-      ? selectBalancedTIUQuestions(35) 
-      : bankData.questions.filter(q => q.category === 'TIU').slice(0, 35);
-    const tkpPool = bankData.questions.filter(q => q.category === 'TKP').slice(0, 45);
-    sessionQuestions = [...twkPool, ...tiuPool, ...tkpPool];
-
-    // Rekonstruksi lembar jawaban agar sinkron dengan rekap skor resmi di kartu
-    const twkCorrectTarget = Math.round((ses.twkScore || 0) / 5);
-    const tiuCorrectTarget = Math.round((ses.tiuScore || 0) / 5);
-
-    twkPool.forEach((q, idx) => {
-      if (idx < twkCorrectTarget) {
-        sessionAnswers[q.id] = q.answer;
-      } else {
-        const wrongOpts = ['A', 'B', 'C', 'D', 'E'].filter(o => o !== q.answer && q.options && q.options[o]);
-        sessionAnswers[q.id] = wrongOpts[0] || 'A';
-      }
-    });
-
-    tiuPool.forEach((q, idx) => {
-      if (idx < tiuCorrectTarget) {
-        sessionAnswers[q.id] = q.answer;
-      } else {
-        const wrongOpts = ['A', 'B', 'C', 'D', 'E'].filter(o => o !== q.answer && q.options && q.options[o]);
-        sessionAnswers[q.id] = wrongOpts[0] || 'A';
-      }
-    });
-
-    tkpPool.forEach((q, idx) => {
-      // Prioritaskan opsi bernilai 4 atau 5 agar total mendekati skor TKP sesi
-      const opts = ['A', 'B', 'C', 'D', 'E'];
-      let chosen = 'A';
-      if (q.points) {
-        const sorted = opts.filter(o => q.points[o] !== undefined).sort((a, b) => q.points[b] - q.points[a]);
-        chosen = sorted[idx % 2] || 'A';
-      }
-      sessionAnswers[q.id] = chosen;
-    });
+    sessionQuestions = bankData.questions.slice(0, ses.totalQuestions || 110);
   }
 
   currentExam = {
