@@ -20,6 +20,11 @@ export async function onRequest(context) {
       url.pathname = "/tryout/index.html";
       return context.env.ASSETS.fetch(url);
     }
+    // Clean URL for sumber / pustaka PDF
+    if (url.pathname === "/sumber" || url.pathname === "/sumber/" || url.pathname === "/pustaka" || url.pathname === "/pustaka/") {
+      url.pathname = "/tryout/sumber.html";
+      return context.env.ASSETS.fetch(url);
+    }
     // Clean URLs for tabs without #
     const cleanTabs = ["/simulasi", "/peringkat", "/riwayat", "/analitik", "/pengaturan", "/konfirmasi", "/hasil"];
     if (cleanTabs.includes(url.pathname) || cleanTabs.some(t => url.pathname === t + "/")) {
@@ -37,6 +42,10 @@ export async function onRequest(context) {
   // 2. Direct clean URL alias: /tryout or /tryout/
   if (url.pathname === "/tryout" || url.pathname === "/tryout/") {
     url.pathname = "/tryout/index.html";
+    return context.env.ASSETS.fetch(url);
+  }
+  if (url.pathname === "/tryout/sumber" || url.pathname === "/tryout/sumber/" || url.pathname === "/tryout/pustaka") {
+    url.pathname = "/tryout/sumber.html";
     return context.env.ASSETS.fetch(url);
   }
 
