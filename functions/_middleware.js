@@ -14,42 +14,13 @@ export async function onRequest(context) {
     return context.next();
   }
 
-  // 1. If accessed via tryout subdomain (e.g. tryout.ilhampradani.me)
-  if (hostname.startsWith("tryout.")) {
-    if (url.pathname === "/" || url.pathname === "") {
-      url.pathname = "/tryout/index.html";
-      return context.env.ASSETS.fetch(url);
-    }
-    // Clean URL for sumber / pustaka PDF
-    if (url.pathname === "/sumber" || url.pathname === "/sumber/" || url.pathname === "/pustaka" || url.pathname === "/pustaka/") {
-      url.pathname = "/tryout/sumber.html";
-      return context.env.ASSETS.fetch(url);
-    }
-    // Clean URLs for tabs without #
-    const cleanTabs = ["/simulasi", "/peringkat", "/riwayat", "/analitik", "/pengaturan", "/konfirmasi", "/hasil"];
-    if (cleanTabs.includes(url.pathname) || cleanTabs.some(t => url.pathname === t + "/")) {
-      url.pathname = "/tryout/index.html";
-      return context.env.ASSETS.fetch(url);
-    }
-
-    // If relative assets accessed from root on tryout subdomain
-    if (!url.pathname.startsWith("/tryout/")) {
-      url.pathname = "/tryout" + url.pathname;
-      return context.env.ASSETS.fetch(url);
-    }
+  // 1. Redirect clean URL alias /tryout or /tryout/* to standalone subdomain tryout.ilhampradani.me
+  if (url.pathname === "/tryout" || url.pathname.startsWith("/tryout/")) {
+    const targetSubPath = url.pathname.replace(/^\/tryout\/?/, "/");
+    return Response.redirect(`https://tryout.ilhampradani.me${targetSubPath}${url.search}`, 301);
   }
 
-  // 2. Direct clean URL alias: /tryout or /tryout/
-  if (url.pathname === "/tryout" || url.pathname === "/tryout/") {
-    url.pathname = "/tryout/index.html";
-    return context.env.ASSETS.fetch(url);
-  }
-  if (url.pathname === "/tryout/sumber" || url.pathname === "/tryout/sumber/" || url.pathname === "/tryout/pustaka") {
-    url.pathname = "/tryout/sumber.html";
-    return context.env.ASSETS.fetch(url);
-  }
-
-  // 3. If accessed via admin subdomain (e.g. admin.ilhampradani.me)
+  // 2. If accessed via admin subdomain (e.g. admin.ilhampradani.me)
   if (hostname.startsWith("admin.")) {
     // If root or /admin, rewrite directly to /admin-portfolio.html
     if (url.pathname === "/" || url.pathname === "" || url.pathname === "/admin" || url.pathname === "/admin/") {
