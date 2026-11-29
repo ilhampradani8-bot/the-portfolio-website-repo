@@ -45,3 +45,15 @@ Repositori ini berisi *source code* untuk platform portofolio dan jurnal teknis 
  ┣ 📜 robots.txt       # Aturan crawling untuk Search Engine
  ┣ 📜 sitemap.xml      # Peta situs struktural
  ┗ 📜 README.md        # Dokumentasi Proyek
+```
+
+---
+
+## 🌐 Subdomain & Micro-Site Architecture
+
+Situs utama ini berfokus pada portofolio dan profil resmi. Layanan mandiri dikelola di repositori dan subdomain terpisah:
+- **Simulasi CAT CPNS 2027**: [https://tryout.ilhampradani.me/](https://tryout.ilhampradani.me/)
+  - Repositori: [`ilhampradani8-bot/cpns-tryout-2027`](https://github.com/ilhampradani8-bot/cpns-tryout-2027)
+  - Cloudflare Pages: `cpns-tryout`
+  - Lalu lintas dari path legacy `/tryout` dialihkan via `functions/_middleware.js` dengan HTTP 301 ke subdomain `tryout.ilhampradani.me`.
+
