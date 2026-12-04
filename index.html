@@ -1125,6 +1125,7 @@
             max-width: 700px;
             height: 680px;
             position: relative;
+            z-index: 1;
             transform-style: preserve-3d;
             transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             overflow: visible;
@@ -1423,17 +1424,17 @@
                 display: flex;
                 position: absolute;
                 left: 50%;
-                transform: translateX(-50%) translateZ(120px);
-                width: 44px;
-                height: 44px;
+                transform: translateX(-50%);
+                width: 46px;
+                height: 46px;
                 margin: 0;
-                z-index: 50;
+                z-index: 60;
                 pointer-events: auto !important;
                 touch-action: manipulation;
             }
 
             #portofolio .carousel-container .nav-arrow:hover {
-                transform: translateX(-50%) translateZ(120px) scale(1.12);
+                transform: translateX(-50%) scale(1.12);
             }
 
             #portofolio .carousel-container .nav-arrow.up {
@@ -1610,8 +1611,11 @@
             .product-stack-card:not(:first-child) {
                 margin-left: -45px;
             }
+            .product-stack-card:hover {
+                transform: none;
+            }
             .product-stack-card:hover ~ .product-stack-card {
-                left: 48px;
+                left: 0;
             }
         }
 
@@ -1944,7 +1948,7 @@
                 flex-direction: row;
                 overflow-x: auto;
                 overflow-y: hidden;
-                scroll-snap-type: x mandatory;
+                scroll-snap-type: x proximity;
                 scroll-behavior: smooth;
                 -webkit-overflow-scrolling: touch;
                 height: auto;
@@ -2689,7 +2693,7 @@
             </div>
             <div class="section-inner w-full relative z-10">
                 <!-- Section Header (Aligned to Max-W-7XL Grid) -->
-                <div class="max-w-7xl mx-auto px-6 w-full flex flex-col justify-center min-h-0 py-2">
+                <div class="max-w-7xl mx-auto px-6 w-full flex flex-col justify-center min-h-0 py-2 relative z-30">
                     <div class="flex flex-row items-center justify-between gap-4 mb-2 reveal-el">
                         <h2 class="text-sm sm:text-base md:text-2xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap mb-0"
                             data-t="service_title">Our Products & Services.</h2>
@@ -3179,7 +3183,7 @@
         <section id="partnership" class="scroll-section relative z-20">
             <div class="section-inner px-4 sm:px-6">
                 <div class="max-w-7xl mx-auto w-full flex flex-col justify-center min-h-0 py-2">
-                    <div class="flex flex-row md:items-center justify-between gap-4 mb-2 md:mb-4 reveal-el">
+                    <div class="flex flex-row md:items-center justify-between gap-4 mb-2 md:mb-4 reveal-el relative z-30">
                         <div>
                             <h2 class="text-xl sm:text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-1"
                                 data-t="partnership_title">Sinergi Strategis.</h2>
@@ -4866,7 +4870,7 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="js/main.js?v=20261129_perf_60fps_v1"></script>
-    <script src="js/index.js?v=20261204_arrows_slide_fix"></script>
+    <script src="js/index.js?v=20261204_arrows_v2"></script>
 
         <!-- Inline Immediate Fallback Helpers for Product & Services Deck -->
     <script>

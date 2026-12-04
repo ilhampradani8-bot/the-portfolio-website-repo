@@ -429,8 +429,13 @@ window.nextPillarOption = function(direction) {
     window.selectPillarOption(options[nextIdx]);
     if (container && window.innerWidth <= 768) {
         const target = options[nextIdx];
-        const left = target.offsetLeft - (container.clientWidth - target.clientWidth) / 2;
-        container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        const left = Math.max(0, target.offsetLeft - (container.clientWidth - target.clientWidth) / 2);
+        container.style.scrollSnapType = 'none';
+        container.scrollTo({ left: left, behavior: 'smooth' });
+        clearTimeout(container.__snapTimer);
+        container.__snapTimer = setTimeout(() => {
+            container.style.scrollSnapType = 'x proximity';
+        }, 450);
     }
 };
 
