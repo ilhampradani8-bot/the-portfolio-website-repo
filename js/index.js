@@ -419,16 +419,18 @@ function initOptionsAccordion() {
 }
 
 window.nextPillarOption = function(direction) {
+    const container = document.querySelector('#partnership .options');
     const options = Array.from(document.querySelectorAll('.options .option'));
     if (!options.length) return;
     const activeIdx = options.findIndex(o => o.classList.contains('active'));
     let nextIdx = (activeIdx === -1 ? 0 : activeIdx) + direction;
     if (nextIdx < 0) nextIdx = options.length - 1;
     if (nextIdx >= options.length) nextIdx = 0;
-    options.forEach(o => o.classList.remove('active'));
-    options[nextIdx].classList.add('active');
-    if (window.innerWidth <= 768) {
-        options[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.selectPillarOption(options[nextIdx]);
+    if (container && window.innerWidth <= 768) {
+        const target = options[nextIdx];
+        const left = target.offsetLeft - (container.clientWidth - target.clientWidth) / 2;
+        container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
     }
 };
 
@@ -449,17 +451,17 @@ window.scrollActiveDeck = function(direction) {
     const wrapper = isServices ? document.getElementById('servicesDeckWrapper') : document.getElementById('productDeckWrapper');
     if (!wrapper) return;
 
-    const step = 320 * direction;
+    const step = (window.innerWidth <= 768 ? 190 : 280) * direction;
     const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
 
     if (maxScroll <= 10) {
         const track = wrapper.querySelector('.product-stack-track');
-        if (track) {
-            track.style.transition = 'transform 0.25s ease';
-            track.style.transform = 'translateX(' + (-20 * direction) + 'px)';
-            setTimeout(() => {
-                track.style.transform = 'none';
-            }, 250);
+        if (track && track.children.length > 1) {
+            if (direction > 0) {
+                track.appendChild(track.firstElementChild);
+            } else {
+                track.insertBefore(track.lastElementChild, track.firstElementChild);
+            }
         }
         return;
     }
@@ -473,10 +475,11 @@ window.scrollActiveDeck = function(direction) {
         return;
     }
 
+    const target = Math.max(0, Math.min(maxScroll, wrapper.scrollLeft + step));
     try {
-        wrapper.scrollBy({ left: step, behavior: 'smooth' });
+        wrapper.scrollTo({ left: target, behavior: 'smooth' });
     } catch (e) {
-        wrapper.scrollLeft += step;
+        wrapper.scrollLeft = target;
     }
 };
 
@@ -1084,21 +1087,25 @@ function initSideCarousel() {
 
         setTimeout(() => {
             isCarouselAnimating = false;
-        }, 700);
+        }, 280);
     }
+
+    window.stepPortfolioCarousel = (dir) => {
+        updateCarousel(currentCarouselIndex + dir);
+    };
 
     // Bind arrows
     upArrows.forEach(arrow => {
         arrow.onclick = (e) => {
             e.preventDefault();
-            updateCarousel(currentCarouselIndex - 1);
+            window.stepPortfolioCarousel(-1);
         };
     });
 
     downArrows.forEach(arrow => {
         arrow.onclick = (e) => {
             e.preventDefault();
-            updateCarousel(currentCarouselIndex + 1);
+            window.stepPortfolioCarousel(1);
         };
     });
 
@@ -1443,6 +1450,7 @@ function runInitApp() {
     // 2. UI Interactive Components (isolated in try-catch so one never breaks another)
     try { initServicesTabs(); } catch (e) { console.warn(e); }
     try { initOptionsAccordion(); } catch (e) { console.warn(e); }
+    try { initSideCarousel(); } catch (e) { console.warn(e); }
     try { initClassicSwipers(); } catch (e) { console.warn(e); }
     try { initClassicScrollSpy(); } catch (e) { console.warn(e); }
     try { initScrollAnimations(); } catch (e) { console.warn(e); }

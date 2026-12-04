@@ -1423,15 +1423,17 @@
                 display: flex;
                 position: absolute;
                 left: 50%;
-                transform: translateX(-50%);
+                transform: translateX(-50%) translateZ(120px);
                 width: 44px;
                 height: 44px;
                 margin: 0;
-                z-index: 30;
+                z-index: 50;
+                pointer-events: auto !important;
+                touch-action: manipulation;
             }
 
             #portofolio .carousel-container .nav-arrow:hover {
-                transform: translateX(-50%) scale(1.12);
+                transform: translateX(-50%) translateZ(120px) scale(1.12);
             }
 
             #portofolio .carousel-container .nav-arrow.up {
@@ -1939,19 +1941,31 @@
 
         @media (max-width: 768px) {
             .options {
-                flex-direction: column;
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scroll-snap-type: x mandatory;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
                 height: auto;
-                gap: 8px;
+                gap: 12px;
                 border-radius: 20px;
-                padding: 4px 0;
+                padding: 8px 4px 14px 4px;
                 position: relative;
                 z-index: 20;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            .options::-webkit-scrollbar {
+                display: none;
             }
             .options .option {
-                min-width: 100%;
-                height: 62px;
+                flex: 0 0 84%;
+                min-width: 84%;
+                height: 225px;
                 flex-grow: 0;
-                border-radius: 16px;
+                scroll-snap-align: center;
+                border-radius: 20px;
                 position: relative;
                 z-index: 20;
                 pointer-events: auto !important;
@@ -1962,35 +1976,25 @@
                 pointer-events: none !important;
             }
             .options .option.active {
-                height: 205px;
+                height: 225px;
                 flex-grow: 0;
-                border-radius: 20px;
+                border-radius: 22px;
             }
-            .options .option .shadow {
-                background: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.6) 65%, rgba(15, 23, 42, 0.35) 100%);
-            }
+            .options .option .shadow,
             .options .option.active .shadow {
                 background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.58) 55%, rgba(15, 23, 42, 0.2) 100%);
             }
-            .options .option .label {
-                top: 50%;
-                bottom: auto;
-                left: 14px;
-                right: 14px;
-                height: auto;
-                transform: translateY(-50%);
-            }
+            .options .option .label,
             .options .option.active .label {
                 top: auto;
                 bottom: 16px;
+                left: 14px;
+                right: 14px;
+                height: auto;
                 transform: none;
                 align-items: flex-start;
             }
-            .options .option .icon {
-                width: 36px;
-                height: 36px;
-                min-width: 36px;
-            }
+            .options .option .icon,
             .options .option.active .icon {
                 width: 40px;
                 height: 40px;
@@ -2003,21 +2007,13 @@
                 min-width: 0;
                 flex: 1;
             }
-            .options .option .info .main {
-                font-size: 12.5px;
-                margin-bottom: 0;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
+            .options .option .info .main,
             .options .option.active .info .main {
-                font-size: 14px;
+                font-size: 13.5px;
                 margin-bottom: 4px;
                 white-space: normal;
             }
-            .options .option .info .sub {
-                display: none;
-            }
+            .options .option .info .sub,
             .options .option.active .info .sub {
                 display: -webkit-box;
                 -webkit-line-clamp: 3;
@@ -3403,7 +3399,7 @@
                     <div class="main-container">
                         <div class="carousel-section">
                             <div class="carousel-container">
-                                <button class="nav-arrow up" aria-label="Previous">
+                                <button type="button" onclick="window.stepPortfolioCarousel && window.stepPortfolioCarousel(-1)" class="nav-arrow up relative z-50" aria-label="Previous">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
                                 </button>
                                 <div class="carousel-track" id="portofolio-container">
@@ -3432,7 +3428,7 @@
                                         <div class="card-badge">Aplikasi Offline</div>
                                     </div>
                                 </div>
-                                <button class="nav-arrow down" aria-label="Next">
+                                <button type="button" onclick="window.stepPortfolioCarousel && window.stepPortfolioCarousel(1)" class="nav-arrow down relative z-50" aria-label="Next">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                                 </button>
                             </div>
@@ -3440,10 +3436,10 @@
 
                         <div class="controls-section">
                             <div class="nav-controls">
-                                <button class="nav-arrow up" aria-label="Previous">
+                                <button type="button" onclick="window.stepPortfolioCarousel && window.stepPortfolioCarousel(-1)" class="nav-arrow up relative z-50" aria-label="Previous">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
                                 </button>
-                                <button class="nav-arrow down" aria-label="Next">
+                                <button type="button" onclick="window.stepPortfolioCarousel && window.stepPortfolioCarousel(1)" class="nav-arrow down relative z-50" aria-label="Next">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                                 </button>
                             </div>
@@ -4870,7 +4866,7 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="js/main.js?v=20261129_perf_60fps_v1"></script>
-    <script src="js/index.js?v=20261204_mobile_btn_fix"></script>
+    <script src="js/index.js?v=20261204_arrows_slide_fix"></script>
 
         <!-- Inline Immediate Fallback Helpers for Product & Services Deck -->
     <script>
@@ -4880,17 +4876,17 @@
             var wrapper = isServices ? document.getElementById('servicesDeckWrapper') : document.getElementById('productDeckWrapper');
             if (!wrapper) return;
 
-            var step = 320 * direction;
+            var step = (window.innerWidth <= 768 ? 190 : 280) * direction;
             var maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
 
             if (maxScroll <= 10) {
                 var track = wrapper.querySelector('.product-stack-track');
-                if (track) {
-                    track.style.transition = 'transform 0.25s ease';
-                    track.style.transform = 'translateX(' + (-20 * direction) + 'px)';
-                    setTimeout(function() {
-                        track.style.transform = 'none';
-                    }, 250);
+                if (track && track.children.length > 1) {
+                    if (direction > 0) {
+                        track.appendChild(track.firstElementChild);
+                    } else {
+                        track.insertBefore(track.lastElementChild, track.firstElementChild);
+                    }
                 }
                 return;
             }
@@ -4904,10 +4900,11 @@
                 return;
             }
 
+            var target = Math.max(0, Math.min(maxScroll, wrapper.scrollLeft + step));
             try {
-                wrapper.scrollBy({ left: step, behavior: 'smooth' });
+                wrapper.scrollTo({ left: target, behavior: 'smooth' });
             } catch (e) {
-                wrapper.scrollLeft += step;
+                wrapper.scrollLeft = target;
             }
         };
         window.scrollProductDeck = function(direction) {
@@ -4947,6 +4944,7 @@
         };
         if (typeof window.nextPillarOption !== 'function') {
             window.nextPillarOption = function(direction) {
+                var container = document.querySelector('#partnership .options');
                 var options = Array.prototype.slice.call(document.querySelectorAll('.options .option'));
                 if (!options.length) return;
                 var activeIdx = options.findIndex(function(o) { return o.classList.contains('active'); });
@@ -4954,6 +4952,11 @@
                 if (nextIdx < 0) nextIdx = options.length - 1;
                 if (nextIdx >= options.length) nextIdx = 0;
                 window.selectPillarOption(options[nextIdx]);
+                if (container && window.innerWidth <= 768) {
+                    var target = options[nextIdx];
+                    var left = target.offsetLeft - (container.clientWidth - target.clientWidth) / 2;
+                    container.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+                }
             };
         }
 
