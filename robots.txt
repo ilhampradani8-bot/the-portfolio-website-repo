@@ -3,8 +3,10 @@ Allow: /
 Disallow: /data/
 Disallow: /data/*.json
 Disallow: /api/
+Disallow: /admin
+Disallow: /admin-portfolio
+Disallow: /dashboard
 Disallow: /tryout/data/
 Disallow: /tryout/data/*.json
 
 Sitemap: https://ilhampradani.me/sitemap.xml
-Sitemap: https://tryout.ilhampradani.me/sitemap.xml

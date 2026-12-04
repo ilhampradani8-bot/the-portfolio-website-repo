@@ -338,7 +338,7 @@ document.addEventListener('click', function (e) {
         const urlBeforeHash = rawHref.substring(0, hashIndex);
         if (urlBeforeHash === '' || urlBeforeHash === 'index.html' || urlBeforeHash === '/' || urlBeforeHash.endsWith('index.html')) {
             e.preventDefault();
-            window.location.href = 'index.html#' + targetId;
+            window.location.href = '/#' + targetId;
         }
     }
 });

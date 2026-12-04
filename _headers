@@ -36,3 +36,19 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   X-Robots-Tag: noindex, nofollow, noarchive
 
+# Admin & Dashboard - strictly noindex
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin-portfolio
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin-portfolio.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/dashboard
+  X-Robots-Tag: noindex, nofollow, noarchive
+
