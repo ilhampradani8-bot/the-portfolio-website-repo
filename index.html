@@ -1836,7 +1836,7 @@
             background-size: cover;
             background-position: center;
             cursor: pointer;
-            transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease, border-radius 0.5s ease;
+            transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1), height 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease, border-radius 0.5s ease;
             flex-grow: 1;
             border-radius: 24px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
@@ -1936,26 +1936,77 @@
             .options {
                 flex-direction: column;
                 height: auto;
-                gap: 10px;
+                gap: 8px;
+                border-radius: 20px;
+                padding: 4px 0;
             }
             .options .option {
                 min-width: 100%;
-                height: 68px;
+                height: 62px;
                 flex-grow: 0;
-                border-radius: 18px;
+                border-radius: 16px;
             }
             .options .option.active {
-                height: 190px;
+                height: 205px;
                 flex-grow: 0;
-                border-radius: 22px;
+                border-radius: 20px;
+            }
+            .options .option .shadow {
+                background: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.6) 65%, rgba(15, 23, 42, 0.35) 100%);
+            }
+            .options .option.active .shadow {
+                background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.58) 55%, rgba(15, 23, 42, 0.2) 100%);
             }
             .options .option .label {
-                bottom: 14px;
+                top: 50%;
+                bottom: auto;
                 left: 14px;
                 right: 14px;
+                height: auto;
+                transform: translateY(-50%);
+            }
+            .options .option.active .label {
+                top: auto;
+                bottom: 16px;
+                transform: none;
+                align-items: flex-start;
+            }
+            .options .option .icon {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+            }
+            .options .option.active .icon {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+            }
+            .options .option .info {
+                opacity: 1;
+                transform: none;
+                margin-left: 12px;
+                min-width: 0;
+                flex: 1;
+            }
+            .options .option .info .main {
+                font-size: 12.5px;
+                margin-bottom: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .options .option.active .info .main {
+                font-size: 14px;
+                margin-bottom: 4px;
+                white-space: normal;
+            }
+            .options .option .info .sub {
+                display: none;
             }
             .options .option.active .info .sub {
+                display: -webkit-box;
                 -webkit-line-clamp: 3;
+                font-size: 11px;
             }
         }
 
@@ -3115,7 +3166,7 @@
         </section>
 
         <section id="partnership" class="scroll-section">
-            <div class="section-inner px-6">
+            <div class="section-inner px-4 sm:px-6">
                 <div class="max-w-7xl mx-auto w-full flex flex-col justify-center min-h-0 py-2">
                     <div class="flex flex-row md:items-center justify-between gap-4 mb-2 md:mb-4 reveal-el">
                         <div>
