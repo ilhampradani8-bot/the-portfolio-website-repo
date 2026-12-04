@@ -1944,12 +1944,22 @@
                 gap: 8px;
                 border-radius: 20px;
                 padding: 4px 0;
+                position: relative;
+                z-index: 20;
             }
             .options .option {
                 min-width: 100%;
                 height: 62px;
                 flex-grow: 0;
                 border-radius: 16px;
+                position: relative;
+                z-index: 20;
+                pointer-events: auto !important;
+                cursor: pointer;
+                touch-action: manipulation;
+            }
+            .options .option * {
+                pointer-events: none !important;
             }
             .options .option.active {
                 height: 205px;
@@ -3170,7 +3180,7 @@
             </div>
         </section>
 
-        <section id="partnership" class="scroll-section">
+        <section id="partnership" class="scroll-section relative z-20">
             <div class="section-inner px-4 sm:px-6">
                 <div class="max-w-7xl mx-auto w-full flex flex-col justify-center min-h-0 py-2">
                     <div class="flex flex-row md:items-center justify-between gap-4 mb-2 md:mb-4 reveal-el">
@@ -3199,7 +3209,7 @@
                 <!-- Expanding Accordion Cards (7 Pilar Sinergi Strategis) -->
                 <div class="options w-full mb-4">
                     <!-- Pilar 01 -->
-                    <div class="option active" style="--optionBackground: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop'); --themeColor: #2563eb;">
+                    <div class="option active" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop'); --themeColor: #2563eb;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -3213,7 +3223,7 @@
                     </div>
 
                     <!-- Pilar 02 -->
-                    <div class="option" style="--optionBackground: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop'); --themeColor: #0284c7;">
+                    <div class="option" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop'); --themeColor: #0284c7;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -3227,7 +3237,7 @@
                     </div>
 
                     <!-- Pilar 03 -->
-                    <div class="option" style="--optionBackground: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop'); --themeColor: #9333ea;">
+                    <div class="option" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop'); --themeColor: #9333ea;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -3241,7 +3251,7 @@
                     </div>
 
                     <!-- Pilar 04 -->
-                    <div class="option" style="--optionBackground: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop'); --themeColor: #d97706;">
+                    <div class="option" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop'); --themeColor: #d97706;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -3255,7 +3265,7 @@
                     </div>
 
                     <!-- Pilar 05 -->
-                    <div class="option" style="--optionBackground: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop'); --themeColor: #16a34a;">
+                    <div class="option" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop'); --themeColor: #16a34a;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -3269,7 +3279,7 @@
                     </div>
 
                     <!-- Pilar 06 -->
-                    <div class="option" style="--optionBackground: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop'); --themeColor: #4f46e5;">
+                    <div class="option" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop'); --themeColor: #4f46e5;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -3283,7 +3293,7 @@
                     </div>
 
                     <!-- Pilar 07 -->
-                    <div class="option" style="--optionBackground: url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop'); --themeColor: #e11d48;">
+                    <div class="option" role="button" tabindex="0" onclick="selectPillarOption(this)" style="--optionBackground: url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop'); --themeColor: #e11d48;">
                         <div class="shadow"></div>
                         <div class="label">
                             <div class="icon">
@@ -4928,20 +4938,23 @@
             }
             if (window.lucide) lucide.createIcons();
         };
-        // Expanding Options Accordion Handler
-        function initOptionsAccordion() {
+        // Expanding Options Accordion Handler (Global, Touch & iOS-safe)
+        window.selectPillarOption = function(el) {
+            if (!el) return;
             var options = document.querySelectorAll('.options .option');
-            options.forEach(function(opt) {
-                opt.addEventListener('click', function() {
-                    options.forEach(function(o) { o.classList.remove('active'); });
-                    this.classList.add('active');
-                });
-            });
-        }
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initOptionsAccordion);
-        } else {
-            initOptionsAccordion();
+            options.forEach(function(o) { o.classList.remove('active'); });
+            el.classList.add('active');
+        };
+        if (typeof window.nextPillarOption !== 'function') {
+            window.nextPillarOption = function(direction) {
+                var options = Array.prototype.slice.call(document.querySelectorAll('.options .option'));
+                if (!options.length) return;
+                var activeIdx = options.findIndex(function(o) { return o.classList.contains('active'); });
+                var nextIdx = (activeIdx === -1 ? 0 : activeIdx) + direction;
+                if (nextIdx < 0) nextIdx = options.length - 1;
+                if (nextIdx >= options.length) nextIdx = 0;
+                window.selectPillarOption(options[nextIdx]);
+            };
         }
 
     </script>

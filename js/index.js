@@ -394,20 +394,27 @@ window.switchPartnerTab = function(tab) {
     }
 };
 
+window.selectPillarOption = function(el) {
+    if (!el) return;
+    const options = document.querySelectorAll('.options .option');
+    options.forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+};
+
 function initOptionsAccordion() {
     const options = document.querySelectorAll('.options .option');
     if (!options.length) return;
     const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
     options.forEach(opt => {
-        const activate = () => {
-            if (opt.classList.contains('active')) return;
-            options.forEach(o => o.classList.remove('active'));
-            opt.classList.add('active');
-        };
         if (canHover) {
-            opt.addEventListener('mouseenter', activate);
+            opt.addEventListener('mouseenter', () => window.selectPillarOption(opt));
         }
-        opt.addEventListener('click', activate);
+        opt.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.selectPillarOption(opt);
+            }
+        });
     });
 }
 
