@@ -2228,9 +2228,9 @@
         <div class="parallax-section relative z-10 bg-white">
 
         <!-- Section Partner (Section 2 - Putih Bersih Bawah Awan) -->
-        <section id="cooperation" class="scroll-section bg-white text-gray-900">
-            <div class="section-inner px-4 sm:px-6 pt-10 pb-6">
-                <div class="max-w-7xl mx-auto w-full flex flex-col justify-center min-h-0">
+        <section id="cooperation" class="scroll-section bg-white text-gray-900 w-full overflow-hidden">
+            <div class="section-inner pt-10 pb-6 w-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full flex flex-col justify-center min-h-0">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 reveal-el">
                         <div>
                             <h2 class="text-xl sm:text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-1"
@@ -2252,17 +2252,17 @@
                             Legalitas
                         </button>
                     </div>
+                </div>
 
-                    <!-- Strategic Partners Grid / Marquee (1 Line - Tanpa Card & Warna Asli) -->
-                                        <!-- Strategic Partners: Expanding Accordion Cards (CodePen Design) -->
-                    <div id="partner-grid-strategic" class="partner-grid overflow-hidden py-4 w-full relative">
-                        <!-- Mask gradient overlay for premium fade-out effect on the edges -->
-                        <div
-                            class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#ecf0f3] to-transparent z-10 pointer-events-none">
-                        </div>
-                        <div
-                            class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#ecf0f3] to-transparent z-10 pointer-events-none">
-                        </div>
+                <!-- Strategic Partners Full-Width Running Marquee -->
+                <div id="partner-grid-strategic" class="partner-grid overflow-hidden py-4 w-full relative">
+                    <!-- Mask gradient overlay for smooth fade-out effect on the edges -->
+                    <div
+                        class="absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute inset-y-0 right-0 w-12 sm:w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none">
+                    </div>
 
                         <div class="animate-marquee flex gap-8 sm:gap-12 md:gap-14 items-center py-3">
                             <!-- Group 1 -->
@@ -2586,9 +2586,9 @@
                     </div>
 
                     <!-- Legalitas Grid (Hidden by default - Tanpa Card & Warna Asli) -->
-
-                    <div id="partner-grid-legalitas"
-                        class="partner-grid hidden grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 py-4 items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+                        <div id="partner-grid-legalitas"
+                            class="partner-grid hidden grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 py-4 items-center">
                         <!-- OSS Pemerintah -->
                         <div
                             class="flex items-center justify-center p-2 hover:scale-105 transition-transform duration-300">
@@ -2616,8 +2616,8 @@
                             <img src="documents/Logo/kememnkeu-logo.png" alt="Kemenkeu"
                                 class="max-h-16 md:max-h-20 max-w-[85%] object-contain" loading="lazy" decoding="async">
                         </div>
+                        </div>
                     </div>
-                </div>
             </div>
         </section>
 
