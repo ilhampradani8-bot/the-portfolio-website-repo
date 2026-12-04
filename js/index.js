@@ -360,18 +360,53 @@ function initCategoryDetailsTabs(tabsListId, contentPanelId, bgImages) {
     }, { passive: true });
 }
 
+window.switchPartnerTab = function(tab) {
+    const strategicGrid = document.getElementById('partner-grid-strategic');
+    const legalitasGrid = document.getElementById('partner-grid-legalitas');
+    const btnStrategic = document.getElementById('partner-tab-strategic');
+    const btnLegalitas = document.getElementById('partner-tab-legalitas');
+
+    const activeClasses = ['bg-blue-50', 'text-blue-600', 'border-transparent', 'shadow-sm'];
+    const inactiveClasses = ['bg-gray-50', 'text-gray-600', 'border-gray-200', 'hover:bg-gray-100'];
+
+    if (tab === 'legalitas') {
+        if (strategicGrid) strategicGrid.classList.add('hidden');
+        if (legalitasGrid) legalitasGrid.classList.remove('hidden');
+        if (btnLegalitas) {
+            btnLegalitas.classList.remove(...inactiveClasses);
+            btnLegalitas.classList.add(...activeClasses);
+        }
+        if (btnStrategic) {
+            btnStrategic.classList.remove(...activeClasses);
+            btnStrategic.classList.add(...inactiveClasses);
+        }
+    } else {
+        if (legalitasGrid) legalitasGrid.classList.add('hidden');
+        if (strategicGrid) strategicGrid.classList.remove('hidden');
+        if (btnStrategic) {
+            btnStrategic.classList.remove(...inactiveClasses);
+            btnStrategic.classList.add(...activeClasses);
+        }
+        if (btnLegalitas) {
+            btnLegalitas.classList.remove(...activeClasses);
+            btnLegalitas.classList.add(...inactiveClasses);
+        }
+    }
+};
+
 function initOptionsAccordion() {
     const options = document.querySelectorAll('.options .option');
     if (!options.length) return;
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
     options.forEach(opt => {
         const activate = () => {
             if (opt.classList.contains('active')) return;
             options.forEach(o => o.classList.remove('active'));
             opt.classList.add('active');
         };
-        // Auto open when cursor hovers over card
-        opt.addEventListener('mouseenter', activate);
-        // Also support click (for mobile/touch devices)
+        if (canHover) {
+            opt.addEventListener('mouseenter', activate);
+        }
         opt.addEventListener('click', activate);
     });
 }
@@ -1125,7 +1160,7 @@ function initPageNavIndicator() {
     if (!container) {
         container = document.createElement('div');
         container.id = 'page-nav-indicator';
-        container.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex gap-1.5 px-2.5 py-1 bg-[#ecf0f3]/50 backdrop-blur-md rounded-full border border-white/30 shadow-[0_4px_12px_rgba(0,0,0,0.05)] items-center justify-center pointer-events-auto transition-opacity duration-300';
+        container.className = 'fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] flex gap-0.5 sm:gap-1.5 px-2.5 py-1 sm:py-1 bg-[#ecf0f3]/80 backdrop-blur-md rounded-full border border-white/50 shadow-[0_4px_12px_rgba(0,0,0,0.08)] items-center justify-center pointer-events-auto transition-opacity duration-300 max-w-[92vw] touch-manipulation';
         document.body.appendChild(container);
     }
 
@@ -1189,7 +1224,7 @@ function initPageNavIndicator() {
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'group relative p-1 focus:outline-none flex items-center justify-center';
+        btn.className = 'group relative px-1.5 py-2 sm:p-1.5 focus:outline-none flex items-center justify-center cursor-pointer touch-manipulation';
         btn.setAttribute('aria-label', name);
         
         const dot = document.createElement('span');

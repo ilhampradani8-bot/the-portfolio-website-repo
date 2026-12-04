@@ -309,6 +309,11 @@
             pointer-events: none;
         }
 
+        button, [role="button"], .options .option {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         /* Mode Standar / Classic Flow (Tanpa Parallax & Tanpa Tumpukan Sticky) */
         html,
         body {
@@ -2294,12 +2299,12 @@
 
                     <!-- Tab Buttons -->
                     <div class="flex flex-wrap gap-2 mb-6 reveal-el">
-                        <button onclick="switchPartnerTab('strategic')" id="partner-tab-strategic"
-                            class="partner-tab-btn px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest bg-blue-50 text-blue-600 rounded-full transition-all border border-transparent shadow-sm">
+                        <button type="button" onclick="switchPartnerTab('strategic')" id="partner-tab-strategic"
+                            class="partner-tab-btn px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest bg-blue-50 text-blue-600 rounded-full transition-all border border-transparent shadow-sm relative z-20 cursor-pointer">
                             Strategic Partner
                         </button>
-                        <button onclick="switchPartnerTab('legalitas')" id="partner-tab-legalitas"
-                            class="partner-tab-btn px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest bg-gray-50 text-gray-600 rounded-full transition-all border border-gray-200 hover:bg-gray-100">
+                        <button type="button" onclick="switchPartnerTab('legalitas')" id="partner-tab-legalitas"
+                            class="partner-tab-btn px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest bg-gray-50 text-gray-600 rounded-full transition-all border border-gray-200 hover:bg-gray-100 relative z-20 cursor-pointer">
                             Legalitas
                         </button>
                     </div>
@@ -3177,13 +3182,13 @@
                                 dan keamanan siber.</p>
                         </div>
                                             <!-- Swiper Navigation Arrows converted to Pillar Step Buttons -->
-                    <div class="flex gap-3 shrink-0">
-                        <button onclick="nextPillarOption(-1)"
+                    <div class="flex gap-3 shrink-0 relative z-20">
+                        <button type="button" onclick="nextPillarOption(-1)"
                             class="partnership-prev w-9 h-9 rounded-full bg-[#ecf0f3] shadow-[3px_3px_6px_#b8bec9,-3px_-3px_6px_#ffffff] hover:shadow-[inset_2px_2px_4px_#b8bec9,inset_-2px_-2px_4px_#ffffff] active:scale-95 flex items-center justify-center text-gray-700 transition-all cursor-pointer"
                             aria-label="Previous Pillar">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="nextPillarOption(1)"
+                        <button type="button" onclick="nextPillarOption(1)"
                             class="partnership-next w-9 h-9 rounded-full bg-[#ecf0f3] shadow-[3px_3px_6px_#b8bec9,-3px_-3px_6px_#ffffff] hover:shadow-[inset_2px_2px_4px_#b8bec9,inset_-2px_-2px_4px_#ffffff] active:scale-95 flex items-center justify-center text-gray-700 transition-all cursor-pointer"
                             aria-label="Next Pillar">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -4855,7 +4860,7 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="js/main.js?v=20261129_perf_60fps_v1"></script>
-    <script src="js/index.js?v=20261129_perf_60fps_v1"></script>
+    <script src="js/index.js?v=20261204_mobile_btn_fix"></script>
 
         <!-- Inline Immediate Fallback Helpers for Product & Services Deck -->
     <script>
