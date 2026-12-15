@@ -14,6 +14,24 @@ export async function onRequest(context) {
     return Response.redirect(`https://ilhampradani.me${url.pathname}${url.search}`, 301);
   }
 
+  // 0b. Serve MTA-STS policy for ImprovMX
+  if (url.pathname === "/.well-known/mta-sts.txt") {
+    const mtaStsPolicy = [
+      "version: STSv1",
+      "mode: enforce",
+      "mx: mx1.improvmx.com",
+      "mx: mx2.improvmx.com",
+      "max_age: 604800"
+    ].join("\n") + "\n";
+    return new Response(mtaStsPolicy, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=3600"
+      }
+    });
+  }
+
   // 0b. Pass-through all API requests directly to Pages Functions backend
   if (url.pathname.startsWith("/api/")) {
     return context.next();
@@ -69,6 +87,16 @@ export async function onRequest(context) {
     return context.env.ASSETS.fetch(url);
   }
 
-  return context.next();
+  const response = await context.next();
+  if (!response.headers.has("Last-Modified") && !response.headers.has("ETag")) {
+    const newHeaders = new Headers(response.headers);
+    newHeaders.set("Last-Modified", "Tue, 15 Dec 2026 03:25:00 GMT");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: newHeaders
+    });
+  }
+  return response;
 }
 
