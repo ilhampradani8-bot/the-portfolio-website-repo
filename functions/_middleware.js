@@ -9,7 +9,12 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const hostname = url.hostname.toLowerCase();
 
-  // 0. Pass-through all API requests directly to Pages Functions backend
+  // 0a. Canonical host enforcement: 301 redirect www -> apex domain
+  if (hostname === "www.ilhampradani.me") {
+    return Response.redirect(`https://ilhampradani.me${url.pathname}${url.search}`, 301);
+  }
+
+  // 0b. Pass-through all API requests directly to Pages Functions backend
   if (url.pathname.startsWith("/api/")) {
     return context.next();
   }

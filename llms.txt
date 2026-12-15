@@ -1,0 +1,25 @@
+# Ilham Pradani, S.H. — Official Entity Home & Portfolio
+
+> Official website, academic research index, and technology portfolio of Ilham Pradani, S.H. — Systems Architect, Cybersecurity Researcher, AI Governance Specialist, and President Director of PT Chain Asia Conect & PT Easymall Software Development.
+
+## Core Identity & Verification
+- Entity Home: https://ilhampradani.me/
+- ORCID: https://orcid.org/0009-0008-1310-6169
+- Wikidata: https://www.wikidata.org/wiki/Q142066161
+- Google Scholar: https://scholar.google.com/citations?user=otmJfaIAAAAJ&hl=id
+- Contact: mailto:hello@ilhampradani.me
+
+## Primary Pages
+- [Home & Portfolio](https://ilhampradani.me/): Overview of systems architecture, AI engineering, cybersecurity credentials, and client work.
+- [About](https://ilhampradani.me/about): Academic background, executive leadership, and legal-tech profile.
+- [Research & Publications](https://ilhampradani.me/penelitian): Peer-reviewed papers, cyber law research, and scholarly articles.
+- [Book](https://ilhampradani.me/buku): Published book details and reading/purchase links.
+- [CV](https://ilhampradani.me/cv): Curriculum vitae, credentials (OSCP, CompTIA Security+, ISC2 CC), and experience.
+- [Certifications](https://ilhampradani.me/certified): Verified technical and cybersecurity certifications.
+- [Journal Reader](https://ilhampradani.me/baca): Technical articles and essays.
+
+## Core Expertise
+- Cyber Law, Digital Compliance (UU PDP Indonesia & GDPR), and AI Governance
+- Distributed Systems Architecture and High-Performance Cloud Infrastructure
+- Offensive Cybersecurity, Penetration Testing, and Digital Forensics
+- Algorithmic Trading Systems & Fintech Engineering

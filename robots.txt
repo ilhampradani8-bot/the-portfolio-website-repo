@@ -1,3 +1,27 @@
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /data/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-portfolio
+Disallow: /dashboard
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /data/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-portfolio
+Disallow: /dashboard
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /data/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-portfolio
+Disallow: /dashboard
+
 User-agent: *
 Allow: /
 Disallow: /data/

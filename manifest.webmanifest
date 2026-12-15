@@ -1,0 +1,21 @@
+{
+  "name": "Ilham Pradani, S.H. | Systems Architect & AI Specialist",
+  "short_name": "Ilham Pradani",
+  "description": "Situs resmi portofolio teknologi, riset akademik, dan kepatuhan hukum siber Ilham Pradani, S.H.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ecf0f3",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/image/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/image/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
