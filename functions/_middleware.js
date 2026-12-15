@@ -88,15 +88,14 @@ export async function onRequest(context) {
   }
 
   const response = await context.next();
-  if (!response.headers.has("Last-Modified") && !response.headers.has("ETag")) {
-    const newHeaders = new Headers(response.headers);
+  const newHeaders = new Headers(response.headers);
+  if (!newHeaders.has("Last-Modified")) {
     newHeaders.set("Last-Modified", "Tue, 15 Dec 2026 03:25:00 GMT");
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers: newHeaders
-    });
   }
-  return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: newHeaders
+  });
 }
 
