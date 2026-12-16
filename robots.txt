@@ -1,4 +1,20 @@
+User-agent: GPTBot
+Allow: /
+Disallow: /data/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-portfolio
+Disallow: /dashboard
+
 User-agent: OAI-SearchBot
+Allow: /
+Disallow: /data/
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-portfolio
+Disallow: /dashboard
+
+User-agent: ClaudeBot
 Allow: /
 Disallow: /data/
 Disallow: /api/
